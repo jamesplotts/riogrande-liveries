@@ -1,0 +1,117 @@
+{
+  "objects": [
+    {
+      "identifier": "jamesplotts/rgw-boxcar-rio-grande",
+      "metadata": {
+        "name": "Rio Grande",
+        "description": "Black with yellow lettering and the flying Rio Grande",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "161616",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "161616",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "F2C200",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-flying.png",
+            "color": "F2C200",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-moffat",
+      "metadata": {
+        "name": "Rio Grande - Moffat Tunnel Route",
+        "description": "Boxcar red with white lettering and the Moffat Tunnel Route herald",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande - Moffat Tunnel Route",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "6B2A22",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "6B2A22",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "F4F4F0",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-moffat.png",
+            "color": "F4F4F0",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-royal-gorge",
+      "metadata": {
+        "name": "Rio Grande - Royal Gorge Route",
+        "description": "Aspen gold and silver with three black stripes and the Royal Gorge Route herald",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande - Royal Gorge Route",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "E3A21A",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "metallic(#B9BDC2, 0.6)",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "141414",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-royal-gorge.png",
+            "color": "141414",
+            "customize-color": "Herald"
+          },
+          "Decal.rgwStripes": {
+            "image": "jamesplotts/rgw-stripes.png",
+            "color": "141414",
+            "customize-color": "Stripes"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>RioGrande</AssemblyName>
+    <RootNamespace>RioGrande</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameAssembly Include="Railroader.Modding" />
+    <GameAssembly Include="Railroader" />
+    <GameAssembly Include="Core" />
+    <GameAssembly Include="UnityEngine" />
+    <GameAssembly Include="UnityEngine.CoreModule" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 0Harmony.dll ships beside RioGrande.dll; it is not listed in Info.json. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The data half of the mod: schemes, the car patches that add the decals, and the pictures. -->
+  <ItemGroup>
+    <ModContent Include="$(MSBuildProjectDirectory)/Definitions.json" Dest="" />
+    <ModContent Include="$(MSBuildProjectDirectory)/Scripts/*.rl" Dest="Scripts/" />
+    <ModContent Include="$(MSBuildProjectDirectory)/Data/*.json" Dest="Data/" />
+    <ModContent Include="$(MSBuildProjectDirectory)/Images/*.png" Dest="Images/" />
+  </ItemGroup>
+</Project>

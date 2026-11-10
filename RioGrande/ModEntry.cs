@@ -1,0 +1,27 @@
+using Railroader.Modding;
+
+namespace RioGrande
+{
+    // Entry point for Railroader's built-in mod loader (0.6+). The paint schemes and the
+    // decals they fill are plain data; this assembly only hands the game the pictures.
+    // This class must not touch Harmony types: they only resolve after HarmonyResolver is installed.
+    public sealed class ModEntry : IModEntryPoint
+    {
+        internal static IModLogger Log;
+
+        public void OnModLoad(IModContext context)
+        {
+            Log = context.Log;
+            HarmonyResolver.Install(context.ModDirectory);
+            DecalImages.Load(context.ModDirectory);
+            Patcher.Patch(context.ModIdentifier);
+        }
+
+        public void OnModUnload()
+        {
+            Patcher.Unpatch();
+            DecalImages.Unload();
+            Log = null;
+        }
+    }
+}

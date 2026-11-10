@@ -1,0 +1,11 @@
+{
+  "identifier": "jamesplotts/riogrande",
+  "version": "__VERSION__",
+  "name": "Rio Grande Liveries",
+  "author": "jamesplotts",
+  "description": "Denver & Rio Grande Western paint schemes in the Customize window: plain Rio Grande, Moffat Tunnel Route and Royal Gorge Route, with heralds.",
+  "assemblies": ["RioGrande.dll"],
+  "dependencies": {
+    "required": ["rr/game >=0.6.0", "rr/xm-1937-aar-40ft"]
+  }
+}

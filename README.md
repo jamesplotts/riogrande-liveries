@@ -2,9 +2,12 @@
 
 Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **Paint Scheme** list in a car's Customize window:
 
-- **Rio Grande**: black, yellow lettering, the flying Rio Grande.
-- **Rio Grande - Moffat Tunnel Route**: boxcar red, white lettering, the Moffat Tunnel Route herald.
-- **Rio Grande - Royal Gorge Route**: aspen gold with a silver roof, three black stripes along the waist, the Royal Gorge Route herald.
+- **Rio Grande 1926 Scenic Line**: boxcar red, the tricolor Royal Gorge Route herald.
+- **Rio Grande 1936 Royal Gorge & Moffat Tunnel**: boxcar red, the 1936 herald naming both routes.
+- **Rio Grande 1939 Flying**: boxcar red, the leaning "flying" Rio Grande in white.
+- **Rio Grande 1948 Main Line**: aspen gold with a silver roof, three black waist stripes, the Main Line Thru the Rockies emblem.
+- **Rio Grande 1967 Action Road**: orange, the "the ACTION road" herald in black.
+- **Rio Grande Speed Lettering**: black, the big-G Rio Grande in gold.
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 

@@ -4,3 +4,4 @@ Paths.user
 *.user
 .vs/
 .vscode/
+reference/

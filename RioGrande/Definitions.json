@@ -1,63 +1,27 @@
 {
   "objects": [
     {
-      "identifier": "jamesplotts/rgw-boxcar-rio-grande",
+      "identifier": "jamesplotts/rgw-boxcar-1926",
       "metadata": {
-        "name": "Rio Grande",
-        "description": "Black with yellow lettering and the flying Rio Grande",
+        "name": "Rio Grande 1926 Scenic Line",
+        "description": "Boxcar red with the tricolor Royal Gorge Route herald",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande",
+        "name": "Rio Grande 1926 Scenic Line",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/xm-1937-aar-40ft"
         ],
         "styles": {
           "Renderer.body": {
-            "color": "161616",
+            "color": "5E2620",
             "customize-color": "Body"
           },
           "Renderer.roof": {
-            "color": "161616",
-            "customize-color": "Roof"
-          },
-          "Decal.lettering": {
-            "color": "F2C200",
-            "customize-color": "Lettering"
-          },
-          "Decal.rgwHerald": {
-            "image": "jamesplotts/rgw-flying.png",
-            "color": "F2C200",
-            "customize-color": "Herald"
-          }
-        }
-      }
-    },
-    {
-      "identifier": "jamesplotts/rgw-boxcar-moffat",
-      "metadata": {
-        "name": "Rio Grande - Moffat Tunnel Route",
-        "description": "Boxcar red with white lettering and the Moffat Tunnel Route herald",
-        "tags": [],
-        "credits": "jamesplotts"
-      },
-      "definition": {
-        "kind": "CarStyle",
-        "name": "Rio Grande - Moffat Tunnel Route",
-        "reportingMark": "D&RGW",
-        "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
-        ],
-        "styles": {
-          "Renderer.body": {
-            "color": "6B2A22",
-            "customize-color": "Body"
-          },
-          "Renderer.roof": {
-            "color": "6B2A22",
+            "color": "5E2620",
             "customize-color": "Roof"
           },
           "Decal.lettering": {
@@ -65,7 +29,79 @@
             "customize-color": "Lettering"
           },
           "Decal.rgwHerald": {
-            "image": "jamesplotts/rgw-moffat.png",
+            "image": "jamesplotts/rgw-1926-tricolor.png",
+            "color": "FFFFFF",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-1936",
+      "metadata": {
+        "name": "Rio Grande 1936 Royal Gorge & Moffat Tunnel",
+        "description": "Boxcar red with the Royal Gorge / Moffat Tunnel herald",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande 1936 Royal Gorge & Moffat Tunnel",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "5E2620",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "5E2620",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "F4F4F0",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1936-royal-moffat.png",
+            "color": "FFFFFF",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-1939",
+      "metadata": {
+        "name": "Rio Grande 1939 Flying",
+        "description": "Boxcar red with the flying Rio Grande in white",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande 1939 Flying",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "5E2620",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "5E2620",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "F4F4F0",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
             "color": "F4F4F0",
             "customize-color": "Herald"
           }
@@ -73,23 +109,23 @@
       }
     },
     {
-      "identifier": "jamesplotts/rgw-boxcar-royal-gorge",
+      "identifier": "jamesplotts/rgw-boxcar-1948",
       "metadata": {
-        "name": "Rio Grande - Royal Gorge Route",
-        "description": "Aspen gold and silver with three black stripes and the Royal Gorge Route herald",
+        "name": "Rio Grande 1948 Main Line",
+        "description": "Aspen gold and silver with black waist stripes and the Main Line Thru the Rockies emblem",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande - Royal Gorge Route",
+        "name": "Rio Grande 1948 Main Line",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/xm-1937-aar-40ft"
         ],
         "styles": {
           "Renderer.body": {
-            "color": "E3A21A",
+            "color": "E8A21A",
             "customize-color": "Body"
           },
           "Renderer.roof": {
@@ -97,18 +133,90 @@
             "customize-color": "Roof"
           },
           "Decal.lettering": {
-            "color": "141414",
+            "color": "161616",
             "customize-color": "Lettering"
           },
           "Decal.rgwHerald": {
-            "image": "jamesplotts/rgw-royal-gorge.png",
-            "color": "141414",
+            "image": "jamesplotts/rgw-1948-main-line.png",
+            "color": "FFFFFF",
             "customize-color": "Herald"
           },
           "Decal.rgwStripes": {
             "image": "jamesplotts/rgw-stripes.png",
-            "color": "141414",
+            "color": "161616",
             "customize-color": "Stripes"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-1967",
+      "metadata": {
+        "name": "Rio Grande 1967 Action Road",
+        "description": "Orange with the ACTION road herald in black",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande 1967 Action Road",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "E8901A",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "E8901A",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "161616",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1967-action-road.png",
+            "color": "161616",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-speed",
+      "metadata": {
+        "name": "Rio Grande Speed Lettering",
+        "description": "Black with the big-G Rio Grande in gold",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Speed Lettering",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "161616",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "161616",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "F0A81C",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-speed-lettering.png",
+            "color": "F0A81C",
+            "customize-color": "Herald"
           }
         }
       }

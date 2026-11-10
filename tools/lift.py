@@ -43,7 +43,17 @@ def components(mask, min_px):
     return keep
 
 
-def lift(photo, quad, size, threshold, min_px, out, light=True, upscale=4, blur=2.2, close=0, mode="light"):
+def directional_close(mask, n, axis):
+    grown = mask.copy()
+    for k in range(1, n // 2 + 1):
+        grown |= np.roll(mask, k, axis) | np.roll(mask, -k, axis)
+    shrunk = grown.copy()
+    for k in range(1, n // 2 + 1):
+        shrunk &= np.roll(grown, k, axis) & np.roll(grown, -k, axis)
+    return shrunk | mask
+
+
+def lift(photo, quad, size, threshold, min_px, out, light=True, upscale=4, blur=2.2, close=0, mode="light", seams=0):
     im = Image.open(photo).convert("RGB")
     w, h = size
     c = coeffs(quad, [(0, 0), (w, 0), (w, h), (0, h)])
@@ -59,6 +69,10 @@ def lift(photo, quad, size, threshold, min_px, out, light=True, upscale=4, blur=
         m = Image.fromarray((mask * 255).astype(np.uint8))
         m = m.filter(ImageFilter.MaxFilter(close)).filter(ImageFilter.MinFilter(close))
         mask = np.asarray(m) > 127
+    if seams:
+        # Bridge thin straight gaps (body panel seams) one direction at a time, so small
+        # round counters inside letters stay open.
+        mask = directional_close(directional_close(mask, seams, 1), seams, 0)
     mask = components(mask, min_px)
     big = Image.fromarray((mask * 255).astype(np.uint8)).resize((w * upscale, h * upscale), Image.BICUBIC)
     big = big.filter(ImageFilter.GaussianBlur(blur * upscale / 2))

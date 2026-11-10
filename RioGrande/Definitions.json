@@ -4,13 +4,49 @@
       "identifier": "jamesplotts/rgw-boxcar-1926",
       "metadata": {
         "name": "Rio Grande 1926 Scenic Line",
-        "description": "Boxcar red with the tricolor Royal Gorge Route herald",
+        "description": "Rio Grande 1926 Scenic Line: boxcar red with the Royal Gorge Route herald stencilled in white",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
         "name": "Rio Grande 1926 Scenic Line",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/xm-1937-aar-40ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "5E2620",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "5E2620",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "F4F4F0",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1926-stencil.png",
+            "color": "F4F4F0",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-boxcar-1926-tricolor",
+      "metadata": {
+        "name": "Rio Grande 1926 Scenic Line (painted herald)",
+        "description": "Boxcar red with the herald painted blue, red and white",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande 1926 Scenic Line (painted herald)",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/xm-1937-aar-40ft"
@@ -40,7 +76,7 @@
       "identifier": "jamesplotts/rgw-boxcar-1936",
       "metadata": {
         "name": "Rio Grande 1936 Royal Gorge & Moffat Tunnel",
-        "description": "Boxcar red with the Royal Gorge / Moffat Tunnel herald",
+        "description": "Boxcar red with the Royal Gorge / Moffat Tunnel herald stencilled in white",
         "tags": [],
         "credits": "jamesplotts"
       },
@@ -66,7 +102,7 @@
           },
           "Decal.rgwHerald": {
             "image": "jamesplotts/rgw-1936-royal-moffat.png",
-            "color": "FFFFFF",
+            "color": "F4F4F0",
             "customize-color": "Herald"
           }
         }

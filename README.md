@@ -28,4 +28,14 @@ The heralds are original drawings in the spirit of the D&RGW's, not copies.
 
 ## Sources
 
-The 1939 flying Rio Grande is lifted from a photo of D&RGW 499's tender and redrawn as clean outlines (`tools/lift.py`, `tools/trace.py`): "Denver & Rio Grande Western Railroad - 499 steam locomotive's tender", Wikimedia Commons, CC BY 2.0. Herald history: Rio Grande Modeling & Historical Society, *D&RGW Heralds and Slogans*.
+Each herald is rebuilt from a real reference, not copied:
+
+- **1926 Royal Gorge Route / Scenic Line**: rebuilt to Robert L. Hundman's scale drawing in *Mainline Modeler*, May 1985 ("A Denver & Rio Grande Western Caboose", John Maxwell), whose drawings may be copied for non-commercial use. Painted colours from restored equipment.
+- **1936 Royal Gorge / Moffat Tunnel**: laid out from a 1943 photo of a stencilled boxcar (Library of Congress via Wikimedia Commons, public domain).
+- **1939 flying Rio Grande**: traced from a photo of D&RGW 499's tender (Wikimedia Commons, CC BY 2.0).
+- **1948 Main Line Thru the Rockies**: laid out from Athearn's Genesis model of caboose 01500, with the flying Rio Grande above.
+- **Big-G speed lettering and the 1967 Action Road**: traced from Athearn's model of SD40T-2 5400; the Action Road frame follows photos of stencilled cabooses (Wikimedia Commons).
+- Herald history: Rio Grande Modeling & Historical Society, *D&RGW Heralds and Slogans*.
+
+Fonts: Libre Franklin and Oswald (SIL Open Font License) in `tools/fonts`.
+`tools/heralds.py` draws the badges; `tools/lift.py` and `tools/trace.py` lift lettering from photos.

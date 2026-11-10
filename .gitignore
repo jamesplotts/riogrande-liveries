@@ -5,3 +5,4 @@ Paths.user
 .vs/
 .vscode/
 reference/
+.venv/

@@ -25,3 +25,7 @@ Needs Preferences > Features > Experimental > *Allow Unsafe DLL Mods* (the mod c
 - `RioGrande.dll`: the game only loads decal pictures from Unity asset bundles, so this hands it the PNGs instead.
 
 The heralds are original drawings in the spirit of the D&RGW's, not copies.
+
+## Sources
+
+The 1939 flying Rio Grande is lifted from a photo of D&RGW 499's tender and redrawn as clean outlines (`tools/lift.py`, `tools/trace.py`): "Denver & Rio Grande Western Railroad - 499 steam locomotive's tender", Wikimedia Commons, CC BY 2.0. Herald history: Rio Grande Modeling & Historical Society, *D&RGW Heralds and Slogans*.

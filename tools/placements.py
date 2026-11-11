@@ -128,7 +128,7 @@ def components(x, herald, stripes):
 
 def main():
     data_dir = os.path.join(MOD, "Data")
-    placements, merges, appends = {}, [], []
+    placements, merges = {}, []
     boxcars, open_cars = [], []
     for pack, (ident, top, half, door) in BOXCARS.items():
         d = definition(pack)
@@ -144,12 +144,10 @@ def main():
         open_cars.append((pack, ident, d, components(round(side_x(d), 3), herald, None)))
     for pack, ident, d, comps in boxcars + open_cars:
         name = ident.split("/")[1]
-        if isinstance(d["components"], dict):
-            body = {"definition": {"components": comps}}
-            merges.append((ident, name))
-        else:
-            body = list(comps.values())
-            appends.append((ident, name))
+        # Once loaded, every car's components are keyed by name (the game turns the older
+        # cars' lists into the same shape), so a merge adds ours alongside.
+        body = {"definition": {"components": comps}}
+        merges.append((ident, name))
         with open(os.path.join(data_dir, name + ".json"), "w") as f:
             json.dump(body, f, indent=2)
             f.write("\n")
@@ -159,20 +157,7 @@ def main():
              "func modifyDefinitions(definitions) {"]
     for ident, name in merges:
         lines.append(f'    definitions.merge("{ident}", json.load("Data/{name}.json"))')
-    for ident, name in appends:
-        lines.append(f'    addComponents(definitions, "{ident}", "Data/{name}.json")')
-    lines += ["}", "",
-              "// Older cars keep their components in a list, which a merge would replace, so",
-              "// these are appended to it instead.",
-              "func addComponents(definitions, identifier, path) {",
-              "    var added = json.load(path)",
-              "    definitions.modify(identifier, (d) => {",
-              '        var list = d["definition"]["components"]',
-              "        for c in added {",
-              "            list.add(c)",
-              "        }",
-              "    })",
-              "}", ""]
+    lines += ["}", ""]
     with open(os.path.join(MOD, "Scripts", "Data.rl"), "w") as f:
         f.write("\n".join(lines))
     # Boxcar schemes go on every boxcar; the flying schemes also go on gondolas and hoppers.

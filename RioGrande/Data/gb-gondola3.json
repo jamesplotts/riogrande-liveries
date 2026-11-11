@@ -1,66 +1,70 @@
-[
-  {
-    "kind": "Decal",
-    "size": [
-      4.0,
-      0.8,
-      0.3
-    ],
-    "content": "Image",
-    "image": null,
-    "styleClass": "rgwHerald",
-    "name": "Rio Grande Herald 1",
-    "transform": {
-      "position": [
-        1.32,
-        1.46,
-        0.0
-      ],
-      "rotation": [
-        0,
-        0.707106769,
-        0,
-        -0.707106769
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "parent": null,
-    "enabled": true
-  },
-  {
-    "kind": "Decal",
-    "size": [
-      4.0,
-      0.8,
-      0.3
-    ],
-    "content": "Image",
-    "image": null,
-    "styleClass": "rgwHerald",
-    "name": "Rio Grande Herald 2",
-    "transform": {
-      "position": [
-        -1.32,
-        1.46,
-        -0.0
-      ],
-      "rotation": [
-        0,
-        0.707106769,
-        0,
-        0.707106769
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "parent": null,
-    "enabled": true
+{
+  "definition": {
+    "components": {
+      "rgw-herald-1": {
+        "kind": "Decal",
+        "size": [
+          4.0,
+          0.8,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwHerald",
+        "name": "Rio Grande Herald 1",
+        "transform": {
+          "position": [
+            1.32,
+            1.46,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-herald-2": {
+        "kind": "Decal",
+        "size": [
+          4.0,
+          0.8,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwHerald",
+        "name": "Rio Grande Herald 2",
+        "transform": {
+          "position": [
+            -1.32,
+            1.46,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      }
+    }
   }
-]
+}

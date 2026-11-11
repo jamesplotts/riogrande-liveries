@@ -129,3 +129,46 @@ def bumblebee_a(pos, used, cab_rear=4.69, lines=((7.51, 2.0), (7.38, 1.67)), str
         black |= (y >= low) & (y < top)
     zone[nose & ~black] = 1
     return zone
+
+
+# The D&RGW "Prospector" passenger F-units (as on 5521 at Glenwood Springs): aspen gold
+# sides, silver roof and lower sides, four thin black lines under the portholes that run
+# down the nose to a V. Zones: 0 gold, 1 silver, 2 black.
+PROSPECTOR_LINES = [(2.27, 2.33), (2.07, 2.13), (1.87, 1.93), (1.67, 1.73)]
+PROSPECTOR_SILVER_TOP = 1.62
+PROSPECTOR_ROOF = 3.72  # the grille openings' top edge
+
+
+def prospector_b(pos, used):
+    x, y, z, half, nose_start = _frame(pos, used)
+    zone = np.zeros(y.shape, np.uint8)
+    zone[used & (y > PROSPECTOR_ROOF)] = 1
+    zone[used & (y < PROSPECTOR_SILVER_TOP)] = 1
+    zone[used & _in(y, PROSPECTOR_LINES) & (x > half - 0.25)] = 2
+    return zone
+
+
+def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, slope=0.35, silver_slope=0.06,
+                 corner=1.2, floor=1.40, number=(6.99, 2.6), box=(0.42, 0.2)):
+    x, y, z, half, nose_start = _frame(pos, used)
+    zone = np.zeros(y.shape, np.uint8)
+    side = x > half - 0.25
+    body = used & (z <= cab_rear)
+    zone[body & (y > PROSPECTOR_ROOF)] = 1
+    zone[body & (y < PROSPECTOR_SILVER_TOP)] = 1
+    field = (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1])
+    zone[body & side & _in(y, PROSPECTOR_LINES) & ~field] = 2
+
+    nose = used & (z > cab_rear)
+    p = z + np.clip(corner - x, 0, None)  # measured around the nose: along the side, then across
+    d = np.clip(p - slope_from, 0, None)
+    # The silver sweeps forward, its top edge falling gently, to a point on the side of the nose.
+    silver = (y + silver_slope * d * d < PROSPECTOR_SILVER_TOP) & (y >= floor)
+    zone[nose & silver] = 1
+    zone[nose & (y < floor)] = 2
+    # The lines fall steadily toward the front and meet in a V at the bottom of the nose.
+    zone[nose & _in(y + slope * d, PROSPECTOR_LINES)] = 2
+    # A black box behind each front number board.
+    nz, ny = number
+    zone[nose & (np.abs(z - nz) < box[0]) & (np.abs(y - ny) < box[1]) & (x > 0.9)] = 2
+    return zone

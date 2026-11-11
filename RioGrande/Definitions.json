@@ -758,6 +758,131 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-f7a-prospector",
+      "metadata": {
+        "name": "Rio Grande Prospector",
+        "description": "Aspen gold, silver roof and lower sides, four black lines down to a V on the nose, as on the Prospector's F7s",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Prospector",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ld-f7a"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "F2B01E",
+            "color1": "metallic(#C0C4C8, 0.6)",
+            "color2": "161616",
+            "color3": "161616",
+            "image": "jamesplotts/rgw-f7a-prospector.png"
+          },
+          "Renderer.grabIrons": {
+            "color": "F2B01E"
+          },
+          "Renderer.rearEnd": {
+            "color": "F2B01E"
+          },
+          "Renderer.sideSkirts": {
+            "color": "metallic(#C0C4C8, 0.6)"
+          },
+          "Renderer.exhausts": {
+            "color": "333333"
+          },
+          "Renderer.underframe": {
+            "color": "333333"
+          },
+          "Renderer.truck": {
+            "color": "4A4C50"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.roadNumber": {
+            "color": "161616",
+            "offset": "0 1.15"
+          },
+          "Renderer.pilot": {
+            "color": "F08C1A"
+          },
+          "Renderer.pilot.belt": {
+            "color": "161616"
+          },
+          "Renderer.pilot.bumper": {
+            "color": "F08C1A"
+          },
+          "Renderer.grabIrons.nose": {
+            "color": "F2B01E"
+          },
+          "Renderer.grabIrons.cab": {
+            "color": "F2B01E"
+          },
+          "Decal.frontNumberboard": {
+            "color": "F2F2F2"
+          },
+          "Decal.rgwStripeScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "161616",
+            "customize-color": "Lettering"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-f7b-prospector",
+      "metadata": {
+        "name": "Rio Grande Prospector",
+        "description": "Aspen gold, silver roof and lower sides, four black lines down to a V on the nose, as on the Prospector's F7s",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Prospector",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ld-f7b"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "F2B01E",
+            "color1": "metallic(#C0C4C8, 0.6)",
+            "color2": "161616",
+            "color3": "161616",
+            "image": "jamesplotts/rgw-f7b-prospector.png"
+          },
+          "Renderer.grabIrons": {
+            "color": "F2B01E"
+          },
+          "Renderer.rearEnd": {
+            "color": "F2B01E"
+          },
+          "Renderer.sideSkirts": {
+            "color": "metallic(#C0C4C8, 0.6)"
+          },
+          "Renderer.exhausts": {
+            "color": "333333"
+          },
+          "Renderer.underframe": {
+            "color": "333333"
+          },
+          "Renderer.truck": {
+            "color": "4A4C50"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.roadNumber": {
+            "color": "161616",
+            "offset": "0 1.15"
+          }
+        }
+      }
     }
   ]
 }

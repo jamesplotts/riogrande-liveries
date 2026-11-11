@@ -16,6 +16,7 @@ PACKS = os.path.expanduser("~/.local/share/Steam/steamapps/common/Railroader/Rai
                            "StreamingAssets/AssetPacks")
 RIGHT = [0, 0.707106769, 0, -0.707106769]  # facing +X
 LEFT = [0, 0.707106769, 0, 0.707106769]    # facing -X
+FRONT = [0, 1, 0, 0]                       # facing +Z
 
 # pack dir: (identifier, kind, top of side, half length of body, door half width)
 # pack dir: (identifier, sill, eave, half length of body, door half width). Sill and eave are
@@ -231,6 +232,9 @@ def main():
             z, y, w, h = BROADWAY_SCRIPT[ident]
             comps["rgw-stripe-script-1"] = decal("Rio Grande Stripe Script 1", "rgwStripeScript", [w, h, 0.3], [x, y, z], RIGHT)
             comps["rgw-stripe-script-2"] = decal("Rio Grande Stripe Script 2", "rgwStripeScript", [w, h, 0.3], [-x, y, z], LEFT)
+            # And small on the nose, under the top headlight and over the hatch, a little wider
+            # than the hatch's handrails.
+            comps["rgw-nose-script"] = decal("Rio Grande Nose Script", "rgwStripeScript", [1.1, 0.22, 0.4], [0, 2.75, 7.35], FRONT)
         tanks.append((pack, ident, None, comps))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]

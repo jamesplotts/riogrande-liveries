@@ -128,6 +128,38 @@
         },
         "parent": null,
         "enabled": true
+      },
+      "rgw-nose-script": {
+        "kind": "Decal",
+        "size": [
+          1.1,
+          0.22,
+          0.4
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwStripeScript",
+        "name": "Rio Grande Nose Script",
+        "transform": {
+          "position": [
+            0,
+            2.75,
+            7.35
+          ],
+          "rotation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
       }
     }
   }

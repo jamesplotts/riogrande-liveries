@@ -91,7 +91,7 @@ def bumblebee_b(pos, used):
     return zone
 
 
-def bumblebee_a(pos, used, cab_rear=4.69, arc_from=7.05, box=0.8, door=0.4):
+def bumblebee_a(pos, used, cab_rear=4.69, lines_from=7.51, stripe_from=7.25, corner=1.2, box=0.8):
     """A unit: as the B unit back to the cab door, with a solid gold field behind it for the
     lettering; forward of the door, gold, with the black porthole band running straight on to
     a rounded end around each number box, the three thin black lines and the wide black stripe
@@ -113,11 +113,18 @@ def bumblebee_a(pos, used, cab_rear=4.69, arc_from=7.05, box=0.8, door=0.4):
     mid, r = (band_lo + band_hi) / 2, (band_hi - band_lo) / 2
     cap = r - np.sqrt(np.clip(r * r - (y - mid) ** 2, 0, None))
     black |= (y >= band_lo) & (y < band_hi) & (x > box + cap)
-    # The lines and the wide stripe, arcs about a centre on the bottom stripe's top edge.
-    d = np.clip(z - arc_from, 0, None)
-    for lo, hi in WHISKERS[:2] + [(bottom_hi, ORANGE_BANDS[2][0])]:
+    # The lines and the wide stripe curve down in arcs measured around the nose: along the side,
+    # then across the front from where it turns (the front is nearly flat, so length alone can't
+    # place anything on it). The thin lines land on the bottom stripe just outside the hatch's
+    # handrails; the wide stripe ends on the side of the nose.
+    p = z + np.clip(corner - x, 0, None)
+    # (start, end of the arc's sweep, stretch): the thin lines sweep twice as wide as they drop.
+    arcs = [(lo, hi, lines_from, 2.0) for lo, hi in WHISKERS] + [(bottom_hi, ORANGE_BANDS[2][0], stripe_from, 1.0)]
+    for lo, hi, start, stretch in arcs:
+        r = hi - bottom_hi
+        d = np.clip(p - (start + r - stretch * r), 0, None) / stretch
         top = bottom_hi + np.sqrt(np.clip((hi - bottom_hi) ** 2 - d * d, 0, None))
         low = bottom_hi + np.sqrt(np.clip((lo - bottom_hi) ** 2 - d * d, 0, None))
-        black |= (y >= low) & (y < top) & (x > door)
+        black |= (y >= low) & (y < top)
     zone[nose & ~black] = 1
     return zone

@@ -272,9 +272,8 @@ def draw_1948():
     return img
 
 
-# 1967 "the ACTION road": the big-G speed lettering (traced from Athearn's SD40T-2 5400)
-# over the slogan inside a leaning dashed parallelogram, as stencilled on the cabooses.
-SPEED = os.path.join(OUT, "rgw-speed-lettering.png")
+# 1967 "the ACTION road": the flying Rio Grande over the slogan inside a leaning dashed
+# parallelogram, as stencilled on the cabooses.
 
 
 def oblique_text(text, f, fill, slant=0.22):
@@ -302,14 +301,17 @@ def draw_1967():
             a, b = pos / length, e / length
             d.line([(s(x0 + (x1 - x0) * a), s(y0 + (y1 - y0) * a)), (s(x0 + (x1 - x0) * b), s(y0 + (y1 - y0) * b))], fill=WHITE, width=s(line))
             pos = e + gap
-    word = Image.open(SPEED).getchannel("A")
+    word = Image.open(FLYING).getchannel("A")
     word = word.crop(word.getbbox())
-    ww = s(W - 2 * lean - 10)
-    wh = int(word.height * ww / word.width)
-    word = word.resize((int(ww), wh), Image.LANCZOS)
+    # Fit the flying lettering above the slogan, centred where the leaning frame is at that height.
+    top, bottom = 70, H - 265
+    k = min(s(W - 2 * lean - 120) / word.width, s(bottom - top) / word.height)
+    word = word.resize((int(word.width * k), int(word.height * k)), Image.LANCZOS)
     paint = Image.new("RGBA", word.size, WHITE)
     paint.putalpha(word)
-    img.alpha_composite(paint, (int(s(lean + 40)), int(s(52))))
+    yc = (top + bottom) / 2
+    xc = s(W / 2 + lean * (0.5 - yc / H))
+    img.alpha_composite(paint, (int(xc - word.width / 2), int(s(yc) - word.height / 2)))
     tag_f = font(FRANKLIN, 128, 750)
     the = oblique_text("the", font(FRANKLIN, 120, 600), WHITE)
     action = oblique_text("ACTION", tag_f, WHITE)

@@ -34,7 +34,7 @@ Each herald is rebuilt from a real reference, not copied:
 - **1936 Royal Gorge / Moffat Tunnel**: laid out from a 1943 photo of a stencilled boxcar (Library of Congress via Wikimedia Commons, public domain).
 - **1939 flying Rio Grande**: traced from a photo of D&RGW 499's tender (Wikimedia Commons, CC BY 2.0).
 - **1948 Main Line Thru the Rockies**: laid out from Athearn's Genesis model of caboose 01500, with the flying Rio Grande above.
-- **Big-G speed lettering and the 1967 Action Road**: traced from Athearn's model of SD40T-2 5400; the Action Road frame follows photos of stencilled cabooses (Wikimedia Commons).
+- **1967 the Action Road**: the flying Rio Grande over the slogan; the frame follows photos of stencilled cabooses (Wikimedia Commons).
 - Herald history: Rio Grande Modeling & Historical Society, *D&RGW Heralds and Slogans*.
 
 Fonts: Libre Franklin and Oswald (SIL Open Font License) in `tools/fonts`.

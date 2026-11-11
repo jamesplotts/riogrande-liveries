@@ -10,7 +10,7 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 - **Rio Grande 1939 Flying (Black)**: black, the flying Rio Grande in gold.
 - **Rio Grande Action Road (Covered Hopper)**: light gray, black lettering, the Rio Grande wordmark over "the ACTION road", as on the ACF covered hoppers (2-bay covered hopper only).
 - **Rio Grande Caboose (Red)**: caboose red, the flying Rio Grande in white where the railroad name goes (all four cabooses).
-- **Rio Grande Main Line Caboose**: aspen gold, silver roof (where the model has a separate roof), four black stripes along the sides (all four cabooses).
+- **Rio Grande Main Line Caboose**: aspen gold, silver roof (where the model has a separate roof), four black stripes along the sides and the flying Rio Grande in black (all four cabooses).
 - **Rio Grande Tank Car (Black)**: black tank, white lettering, the flying Rio Grande on the tank (the three tank cars).
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.

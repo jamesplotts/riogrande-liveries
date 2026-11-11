@@ -4,8 +4,8 @@
       "rgw-herald-1": {
         "kind": "Decal",
         "size": [
-          2.4,
-          0.55,
+          2.5,
+          0.45,
           0.3
         ],
         "content": "Image",
@@ -16,7 +16,7 @@
           "position": [
             1.48,
             2.25,
-            0.0
+            0.42
           ],
           "rotation": [
             0,
@@ -36,8 +36,8 @@
       "rgw-herald-2": {
         "kind": "Decal",
         "size": [
-          2.4,
-          0.55,
+          2.5,
+          0.45,
           0.3
         ],
         "content": "Image",
@@ -48,7 +48,71 @@
           "position": [
             -1.48,
             2.25,
-            -0.0
+            -0.42
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-main-herald-1": {
+        "kind": "Decal",
+        "size": [
+          2.5,
+          0.45,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwCabooseHerald",
+        "name": "Rio Grande Main Line Herald 1",
+        "transform": {
+          "position": [
+            1.48,
+            2.25,
+            0.42
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-main-herald-2": {
+        "kind": "Decal",
+        "size": [
+          2.5,
+          0.45,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwCabooseHerald",
+        "name": "Rio Grande Main Line Herald 2",
+        "transform": {
+          "position": [
+            -1.48,
+            2.25,
+            -0.42
           ],
           "rotation": [
             0,

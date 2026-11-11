@@ -451,7 +451,7 @@
       "identifier": "jamesplotts/rgw-caboose-main-line",
       "metadata": {
         "name": "Rio Grande Main Line Caboose",
-        "description": "Aspen gold, silver roof, four black stripes along the sides",
+        "description": "Aspen gold, silver roof, four black stripes and the flying Rio Grande in black",
         "tags": [],
         "credits": "jamesplotts"
       },
@@ -507,6 +507,11 @@
             "image": "jamesplotts/rgw-stripes4.png",
             "color": "161616",
             "customize-color": "Stripes"
+          },
+          "Decal.rgwCabooseHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "161616",
+            "customize-color": "Herald"
           }
         }
       }

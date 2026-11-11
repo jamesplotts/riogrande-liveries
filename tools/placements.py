@@ -55,8 +55,17 @@ TANKS = {
 CABOOSES = {
     "ne-caboose01": ("rr/ne-caboose01", (0.0, 1.95, 3.0, 0.6), 1.42),
     "ne-caboose02": ("rr/ne-caboose02", (0.0, 1.75, 2.6, 0.6), 1.48),
-    "ne-caboose03": ("rr/ne-caboose03", (0.0, 2.25, 2.4, 0.55), 1.48),
-    "ne-usra-wood": ("rr/ne-usra-wood", (0.0, 2.86, 4.0, 0.6), 1.41),
+    # Between its windows: one side has an extra window just off centre.
+    "ne-caboose03": ("rr/ne-caboose03", (0.42, 2.25, 2.5, 0.45), 1.48),
+    # Under the windows, above the road numbers.
+    "ne-usra-wood": ("rr/ne-usra-wood", (0.0, 1.7, 3.6, 0.5), 1.41),
+}
+# The Main Line cabooses' flying Rio Grande, clear of their stripes: (z, y, w, h).
+CABOOSE_MAIN_HERALD = {
+    "ne-caboose01": (0.0, 2.45, 3.0, 0.55),
+    "ne-caboose02": (0.0, 2.1, 2.6, 0.5),
+    "ne-caboose03": (0.42, 2.25, 2.5, 0.45),
+    "ne-usra-wood": (0.0, 2.88, 2.6, 0.36),  # the letterboard over the windows
 }
 # The Main Line cabooses' four stripes: (centre height, length). Under the windows and clear of
 # the road number; on the late wooden caboose, whose windows come down low, under the number.
@@ -192,10 +201,13 @@ def main():
     for pack, (ident, herald, x) in CABOOSES.items():
         z, y, w, h = herald
         sy, ln = CABOOSE_STRIPES[pack]
+        mz, my, mw, mh = CABOOSE_MAIN_HERALD[pack]
         placements[ident] = {"herald": herald, "stripes": (sy, ln)}
         comps = {
             "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
             "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
+            "rgw-main-herald-1": decal("Rio Grande Main Line Herald 1", "rgwCabooseHerald", [mw, mh, 0.3], [x, my, mz], RIGHT),
+            "rgw-main-herald-2": decal("Rio Grande Main Line Herald 2", "rgwCabooseHerald", [mw, mh, 0.3], [-x, my, -mz], LEFT),
             "rgw-stripes-1": decal("Rio Grande Stripes 1", "rgwCabooseStripes", [ln, 0.36, 0.3], [x, sy, 0], RIGHT),
             "rgw-stripes-2": decal("Rio Grande Stripes 2", "rgwCabooseStripes", [ln, 0.36, 0.3], [-x, sy, 0], LEFT),
         }

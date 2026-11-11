@@ -139,24 +139,44 @@ PROSPECTOR_WIDTH = 0.09
 PROSPECTOR_LINES = [(c - PROSPECTOR_WIDTH / 2, c + PROSPECTOR_WIDTH / 2) for c in PROSPECTOR_CENTRES]
 PROSPECTOR_SILVER_TOP = PROSPECTOR_LINES[-1][0]  # the silver runs up to the bottom line
 PROSPECTOR_ROOF = 3.72  # the grille openings' top edge; the grilles are black decals
+PROSPECTOR_BORDER = 0.035  # the thin black line between the gold and the silver roof
+
+
+def _prospector_roof(zone, used, x, y, z, cab=None, edge=1.4):
+    """The silver roof above the grilles, edged in a thin black line. On the A unit the gold
+    cab roof comes back over it: `cab` is (z at the roof's centreline, z at its sides, which is
+    the cab door's rear edge), the division bowing forward between them."""
+    w = PROSPECTOR_BORDER
+    if cab is None:
+        behind, border = np.ones(y.shape, bool), np.zeros(y.shape, bool)
+    else:
+        centre, sides = cab
+        k = np.clip(x / edge, 0, 1)
+        division = centre - (centre - sides) * k * k
+        ahead = (division - z) * np.sqrt(1 + (2 * (centre - sides) * k / edge) ** 2) ** -1
+        behind = ahead > 0
+        border = behind & (ahead < w) & (y > PROSPECTOR_ROOF)
+    border |= behind & (np.abs(y - PROSPECTOR_ROOF) < w / 2)
+    zone[used & behind & (y > PROSPECTOR_ROOF)] = 1
+    zone[used & border] = 2
 
 
 def prospector_b(pos, used):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
-    zone[used & (y > PROSPECTOR_ROOF)] = 1
+    _prospector_roof(zone, used, x, y, z)
     zone[used & (y < PROSPECTOR_SILVER_TOP)] = 1
     zone[used & _in(y, PROSPECTOR_LINES) & (x > half - 0.25)] = 2
     return zone
 
 
-def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
+def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.6, 3.9), slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
                  number=(6.99, 2.6), box=(0.42, 0.2)):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     side = x > half - 0.25
     body = used & (z <= cab_rear)
-    zone[body & (y > PROSPECTOR_ROOF)] = 1
+    _prospector_roof(zone, used, x, y, z, cab_roof)
     zone[body & (y < PROSPECTOR_SILVER_TOP)] = 1
     field = (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1])
     # The herald's field breaks the top three lines; the bottom one runs on under it.

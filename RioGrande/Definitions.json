@@ -558,7 +558,7 @@
           },
           "Decal.roadNumber": {
             "color": "F0A020",
-            "offset": "0 1.45"
+            "offset": "0 1.15"
           },
           "Renderer.pilot": {
             "color": "F0A020"

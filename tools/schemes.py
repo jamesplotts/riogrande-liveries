@@ -63,10 +63,9 @@ def freight_black_gold_b(pos, used):
 # Lowered 0.07 m from the reference scaling so the top stripe clears the porthole's frame.
 ORANGE_BANDS = [(2.18, 2.33), (1.99, 2.12), (1.81, 1.93), (1.45, 1.60)]
 LOUVER_TRIM = (3.00, 3.72)
-# On the nose: the black wing that carries the number boxes, from the top stripe up this far,
-# and three thin black whiskers where the stripe gaps run onto the orange.
+# The black porthole band's top edge, where it runs on to the number boxes on the nose.
 WING_TOP = 3.01
-WHISKERS = [(2.12, 2.18), (1.93, 1.99), (1.75, 1.81)]
+WHISKERS = [(2.12, 2.18), (1.93, 1.99)]  # the thin black lines between the top three stripes
 # The gold field behind the A unit's cab door that the "Rio Grande" lettering sits in: the
 # three upper stripes filled in solid, half a metre behind the cab door ladder rail and rearward.
 GOLD_FIELD = (0.94, 3.84)
@@ -92,23 +91,33 @@ def bumblebee_b(pos, used):
     return zone
 
 
-def bumblebee_a(pos, used, cab_rear=4.69, droop_from=6.19, droop=0.6, wing_droop=0.9, door=0.35, box=0.55):
+def bumblebee_a(pos, used, cab_rear=4.69, arc_from=7.05, box=0.8, door=0.4):
     """A unit: as the B unit back to the cab door, with a solid gold field behind it for the
-    lettering; the cab and nose orange, with a black wing
-    under the windshield carrying the number boxes and narrowing toward the front, and three
-    thin black whiskers that droop toward the front. Zone 1 is orange."""
+    lettering; forward of the door, gold, with the black porthole band running straight on to
+    a rounded end around each number box, the three thin black lines and the wide black stripe
+    curving down in arcs (all about one centre) to end on the bottom gold stripe, and that
+    stripe running on across the nose with black below it. Zone 1 is gold."""
     x, y, z, half, nose_start = _frame(pos, used)
-    tip = z[used].max()
-    t = np.clip((z - droop_from) / (tip - droop_from), 0, 1)
-    u = y + droop * t * t
     zone = np.zeros(y.shape, np.uint8)
     body = used & (z <= cab_rear)
     zone[body & _sides(y) & (x > half - 0.25)] = 1
     field = body & (x > half - 0.25) & (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1]) \
         & (y >= ORANGE_BANDS[2][0]) & (y < ORANGE_BANDS[0][1])
     zone[field] = 1
+
     nose = used & (z > cab_rear)
-    wing = (u >= ORANGE_BANDS[0][1]) & (y + wing_droop * t * t < WING_TOP) & (x > box)
-    black = wing | (_in(u, WHISKERS) & (x > door))
+    bottom_lo, bottom_hi = ORANGE_BANDS[3]
+    black = y < bottom_lo
+    # The porthole band: straight on, with a rounded end around the number box.
+    band_lo, band_hi = ORANGE_BANDS[0][1], WING_TOP
+    mid, r = (band_lo + band_hi) / 2, (band_hi - band_lo) / 2
+    cap = r - np.sqrt(np.clip(r * r - (y - mid) ** 2, 0, None))
+    black |= (y >= band_lo) & (y < band_hi) & (x > box + cap)
+    # The lines and the wide stripe, arcs about a centre on the bottom stripe's top edge.
+    d = np.clip(z - arc_from, 0, None)
+    for lo, hi in WHISKERS[:2] + [(bottom_hi, ORANGE_BANDS[2][0])]:
+        top = bottom_hi + np.sqrt(np.clip((hi - bottom_hi) ** 2 - d * d, 0, None))
+        low = bottom_hi + np.sqrt(np.clip((lo - bottom_hi) ** 2 - d * d, 0, None))
+        black |= (y >= low) & (y < top) & (x > door)
     zone[nose & ~black] = 1
     return zone

@@ -4,7 +4,7 @@ colour.
 
     blender -b -P tools/paintpreview.py -- <body.obj> <paintmap.png> <out prefix> <base> <c1> <c2> <c3>
 
-Colours are hex (no #). Writes <out prefix>-side.png, -front.png and -rear.png.
+Colours are hex (no #). Writes <out prefix>-side.png, -front.png, -rear.png and -nose.png (straight on).
 """
 import math
 import sys
@@ -91,3 +91,4 @@ def shoot(name, loc, target, lens=35):
 shoot("side", (mid.x + 22, mid.y, mid.z + 1.0), mid, 40)
 shoot("front", (mid.x + 9, hi.y + 9, mid.z + 2.5), (mid.x, hi.y - 3, mid.z), 35)
 shoot("rear", (mid.x - 9, lo.y - 9, mid.z + 2.5), (mid.x, lo.y + 3, mid.z), 35)
+shoot("nose", (mid.x, hi.y + 14, mid.z + 0.3), (mid.x, hi.y, mid.z), 50)

@@ -515,14 +515,14 @@
     {
       "identifier": "jamesplotts/rgw-f7a-freight",
       "metadata": {
-        "name": "Rio Grande Black and Gold",
-        "description": "Black, gold stripes sweeping up the nose, the flying Rio Grande in gold",
+        "name": "Rio Grande Broadway Limited",
+        "description": "Black and orange, as on Broadway Limited's D&RGW F7 models: orange stripes, orange nose and cab with black wings and whiskers",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande Black and Gold",
+        "name": "Rio Grande Broadway Limited",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/ld-f7a"
@@ -530,9 +530,9 @@
         "styles": {
           "Renderer.body": {
             "color": "1A1A1A",
-            "color1": "E8A21A",
-            "color2": "E8A21A",
-            "color3": "E8A21A",
+            "color1": "F0A020",
+            "color2": "F0A020",
+            "color3": "F0A020",
             "image": "jamesplotts/rgw-f7a-freight.png"
           },
           "Renderer.grabIrons": {
@@ -548,33 +548,37 @@
             "color": "1A1A1A"
           },
           "Renderer.underframe": {
-            "color": "222222"
+            "color": "1A1A1A"
           },
           "Renderer.truck": {
             "color": "222222"
           },
-          "Decal.roadNumber": {
-            "color": "E8A21A"
-          },
           "Decal.railroadName": {
             "text": ""
           },
-          "Decal.rgwHerald": {
-            "image": "jamesplotts/rgw-1939-flying.png",
-            "color": "E8A21A",
-            "customize-color": "Herald"
+          "Decal.roadNumber": {
+            "color": "F0A020",
+            "offset": "0 1.45"
           },
           "Renderer.pilot": {
-            "color": "1A1A1A"
+            "color": "F0A020"
           },
           "Renderer.pilot.belt": {
             "color": "1A1A1A"
           },
           "Renderer.grabIrons.nose": {
-            "color": "E8A21A"
+            "color": "F0A020"
+          },
+          "Renderer.grabIrons.cab": {
+            "color": "F0A020"
           },
           "Decal.frontNumberboard": {
-            "color": "DDDDDD"
+            "color": "F2F2F2"
+          },
+          "Decal.rgwStripeScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "1A1A1A",
+            "customize-color": "Lettering"
           }
         }
       }
@@ -649,14 +653,14 @@
     {
       "identifier": "jamesplotts/rgw-f7b-freight",
       "metadata": {
-        "name": "Rio Grande Black and Gold",
-        "description": "Black, gold stripes sweeping up the nose, the flying Rio Grande in gold",
+        "name": "Rio Grande Broadway Limited",
+        "description": "Black and orange, as on Broadway Limited's D&RGW F7 models: orange stripes, orange nose and cab with black wings and whiskers",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande Black and Gold",
+        "name": "Rio Grande Broadway Limited",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/ld-f7b"
@@ -664,9 +668,9 @@
         "styles": {
           "Renderer.body": {
             "color": "1A1A1A",
-            "color1": "E8A21A",
-            "color2": "E8A21A",
-            "color3": "E8A21A",
+            "color1": "F0A020",
+            "color2": "F0A020",
+            "color3": "F0A020",
             "image": "jamesplotts/rgw-f7b-freight.png"
           },
           "Renderer.grabIrons": {
@@ -682,21 +686,17 @@
             "color": "1A1A1A"
           },
           "Renderer.underframe": {
-            "color": "222222"
+            "color": "1A1A1A"
           },
           "Renderer.truck": {
             "color": "222222"
           },
-          "Decal.roadNumber": {
-            "color": "E8A21A"
-          },
           "Decal.railroadName": {
             "text": ""
           },
-          "Decal.rgwHerald": {
-            "image": "jamesplotts/rgw-1939-flying.png",
-            "color": "E8A21A",
-            "customize-color": "Herald"
+          "Decal.roadNumber": {
+            "color": "F0A020",
+            "offset": "0 1.45"
           }
         }
       }

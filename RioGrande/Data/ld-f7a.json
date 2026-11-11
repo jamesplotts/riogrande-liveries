@@ -64,6 +64,70 @@
         },
         "parent": null,
         "enabled": true
+      },
+      "rgw-stripe-script-1": {
+        "kind": "Decal",
+        "size": [
+          3.1,
+          0.5,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwStripeScript",
+        "name": "Rio Grande Stripe Script 1",
+        "transform": {
+          "position": [
+            1.5,
+            2.1,
+            2.95
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-stripe-script-2": {
+        "kind": "Decal",
+        "size": [
+          3.1,
+          0.5,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwStripeScript",
+        "name": "Rio Grande Stripe Script 2",
+        "transform": {
+          "position": [
+            -1.5,
+            2.1,
+            -2.95
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
       }
     }
   }

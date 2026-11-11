@@ -81,6 +81,7 @@ LOCOS = {
     "rr/ld-f7a": ("ld-f7", (0.3, 2.85, 4.8, 0.87), 1.5),
     "rr/ld-f7b": ("ld-f7", (0.96, 2.85, 2.5, 0.46), 1.52),  # between its middle and front portholes
 }
+BROADWAY_SCRIPT = {"rr/ld-f7a": (2.95, 2.1, 3.1, 0.5)}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -219,10 +220,16 @@ def main():
     for ident, (pack, herald, x) in LOCOS.items():
         z, y, w, h = herald
         placements[ident] = {"herald": herald}
-        tanks.append((pack, ident, None, {
+        comps = {
             "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
             "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
-        }))
+        }
+        if ident in BROADWAY_SCRIPT:
+            # The black and orange units' "Rio Grande" sits over the stripes toward the cab.
+            z, y, w, h = BROADWAY_SCRIPT[ident]
+            comps["rgw-stripe-script-1"] = decal("Rio Grande Stripe Script 1", "rgwStripeScript", [w, h, 0.3], [x, y, z], RIGHT)
+            comps["rgw-stripe-script-2"] = decal("Rio Grande Stripe Script 2", "rgwStripeScript", [w, h, 0.3], [-x, y, -z], LEFT)
+        tanks.append((pack, ident, None, comps))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older

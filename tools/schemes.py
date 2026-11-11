@@ -91,7 +91,7 @@ def bumblebee_b(pos, used):
     return zone
 
 
-def bumblebee_a(pos, used, cab_rear=4.69, lines_from=7.51, stripe_from=7.25, corner=1.2, box=0.8):
+def bumblebee_a(pos, used, cab_rear=4.69, lines_from=(7.51, 7.01), stripe_from=7.25, corner=1.2, box=0.8):
     """A unit: as the B unit back to the cab door, with a solid gold field behind it for the
     lettering; forward of the door, gold, with the black porthole band running straight on to
     a rounded end around each number box, the three thin black lines and the wide black stripe
@@ -116,10 +116,10 @@ def bumblebee_a(pos, used, cab_rear=4.69, lines_from=7.51, stripe_from=7.25, cor
     # The lines and the wide stripe curve down in arcs measured around the nose: along the side,
     # then across the front from where it turns (the front is nearly flat, so length alone can't
     # place anything on it). The thin lines land on the bottom stripe just outside the hatch's
-    # handrails; the wide stripe ends on the side of the nose.
+    # handrails (the lower one half a metre further out); the wide stripe ends on the side of the nose.
     p = z + np.clip(corner - x, 0, None)
     # (start, end of the arc's sweep, stretch): the thin lines sweep twice as wide as they drop.
-    arcs = [(lo, hi, lines_from, 2.0) for lo, hi in WHISKERS] + [(bottom_hi, ORANGE_BANDS[2][0], stripe_from, 1.0)]
+    arcs = [(lo, hi, start, 2.0) for (lo, hi), start in zip(WHISKERS, lines_from)] + [(bottom_hi, ORANGE_BANDS[2][0], stripe_from, 1.0)]
     for lo, hi, start, stretch in arcs:
         r = hi - bottom_hi
         d = np.clip(p - (start + r - stretch * r), 0, None) / stretch

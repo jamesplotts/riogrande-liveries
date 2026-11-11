@@ -39,6 +39,8 @@ OPEN_CARS = {
     "hmr-hopper03": ("rr/hmr-hopper03", 3.55, 5.38),  # side top, below the roof edge
     "ht-hopper01": ("rr/ht-hopper01", 3.50, 6.66),
 }
+# Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
+ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 BODY_BOTTOM = 1.0  # boxcar side sill height, near enough on all of them
 
 
@@ -141,7 +143,15 @@ def main():
         d = definition(pack)
         herald, _ = open_layout(pack, top, half, d)
         placements[ident] = {"herald": herald}
-        open_cars.append((pack, ident, d, components(round(side_x(d), 3), herald, None)))
+        comps = components(round(side_x(d), 3), herald, None)
+        if pack in ACTION_ROAD:
+            # The covered hopper's own slot for the wordmark-over-slogan of the gray
+            # Action Road scheme: toward the end away from the reporting marks.
+            x = round(side_x(d), 3)
+            z, y, w, h = ACTION_ROAD[pack]
+            comps["rgw-action-1"] = decal("Rio Grande Action Road 1", "rgwActionHerald", [w, h, 0.3], [x, y, z], RIGHT)
+            comps["rgw-action-2"] = decal("Rio Grande Action Road 2", "rgwActionHerald", [w, h, 0.3], [-x, y, -z], LEFT)
+        open_cars.append((pack, ident, d, comps))
     for pack, ident, d, comps in boxcars + open_cars:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older
@@ -167,6 +177,8 @@ def main():
     box_ids = [b[1] for b in boxcars]
     open_ids = [o[1] for o in open_cars]
     for o in defs["objects"]:
+        if not o["identifier"].startswith("jamesplotts/rgw-boxcar"):
+            continue  # schemes for one kind of car keep their own list
         flying = o["identifier"] in ("jamesplotts/rgw-boxcar-1939", "jamesplotts/rgw-boxcar-speed")
         o["definition"]["carIdentifiers"] = box_ids + (open_ids if flying else [])
     with open(path, "w") as f:

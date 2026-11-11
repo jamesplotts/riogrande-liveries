@@ -285,7 +285,8 @@ def oblique_text(text, f, fill, slant=0.22):
     return tile.transform(tile.size, Image.AFFINE, (1, slant, 0, 0, 1, 0), Image.BICUBIC)
 
 
-def draw_1967():
+def draw_1967(frame=True):
+    """With frame=False: the wordmark over the slogan alone, as on the covered hoppers."""
     W, H = 1600, 660
     img = Image.new("RGBA", (s(W), s(H)), CLEAR)
     d = ImageDraw.Draw(img)
@@ -293,7 +294,7 @@ def draw_1967():
     corners = [(lean + m, m), (W - m, m), (W - lean - m, H - m), (m, H - m)]
     # Dashed outline, the dashes running round each side.
     dash, gap = 62, 26
-    for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]):
+    for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]) if frame else ():
         length = math.hypot(x1 - x0, y1 - y0)
         pos = 0.0
         while pos < length:
@@ -310,7 +311,7 @@ def draw_1967():
     paint = Image.new("RGBA", word.size, WHITE)
     paint.putalpha(word)
     yc = (top + bottom) / 2
-    xc = s(W / 2 + lean * (0.5 - yc / H))
+    xc = s(W / 2 + lean * (0.5 - yc / H)) if frame else s(W / 2)
     img.alpha_composite(paint, (int(xc - word.width / 2), int(s(yc) - word.height / 2)))
     tag_f = font(FRANKLIN, 128, 750)
     the = oblique_text("the", font(FRANKLIN, 120, 600), WHITE)
@@ -337,3 +338,4 @@ if __name__ == "__main__":
         save(draw_1936(), "rgw-1936-royal-moffat")
         save(draw_1948(), "rgw-1948-main-line")
         save(draw_1967(), "rgw-1967-action-road")
+        save(draw_1967(frame=False), "rgw-action-road-plain")

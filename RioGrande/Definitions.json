@@ -316,6 +316,42 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-covered-hopper-action",
+      "metadata": {
+        "name": "Rio Grande Action Road (Covered Hopper)",
+        "description": "Light gray covered hopper, black lettering, Rio Grande over the ACTION road",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Action Road (Covered Hopper)",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/hmr-hopper03"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "C4C4BE",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "C4C4BE",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "161616",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwActionHerald": {
+            "image": "jamesplotts/rgw-action-road-plain.png",
+            "color": "161616",
+            "customize-color": "Herald"
+          }
+        }
+      }
     }
   ]
 }

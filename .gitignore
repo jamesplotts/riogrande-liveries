@@ -6,3 +6,4 @@ Paths.user
 .vscode/
 reference/
 .venv/
+__pycache__/

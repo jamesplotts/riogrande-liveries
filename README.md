@@ -11,7 +11,7 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 
-**This is a test release: only the 1937 AAR 40ft boxcar so far.**
+All six schemes are offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. Cabooses, tenders and locomotives are still to come.
 
 ## Install
 
@@ -20,11 +20,10 @@ Needs Preferences > Features > Experimental > *Allow Unsafe DLL Mods* (the mod c
 ## How it works
 
 - `Definitions.json`: the paint schemes.
-- `Scripts/Data.rl` + `Data/*.json`: add empty herald and stripe decals to each car. They show nothing under any other scheme.
-- `Images/`: the heralds and stripes, drawn white so each scheme tints them (`tools/art.py` draws them).
+- `Scripts/Data.rl` + `Data/*.json`: add empty herald and stripe decals to each car. They show nothing under any other scheme. `tools/placements.py` lays them out from side views of the game's own car models (`tools/sideview.py`).
+- `Images/`: the heralds and stripes, drawn white so each scheme tints them (`tools/heralds.py` draws them).
 - `RioGrande.dll`: the game only loads decal pictures from Unity asset bundles, so this hands it the PNGs instead.
 
-The heralds are original drawings in the spirit of the D&RGW's, not copies.
 
 ## Sources
 

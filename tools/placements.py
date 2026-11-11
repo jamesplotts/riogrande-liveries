@@ -1,0 +1,197 @@
+"""Lays out the herald (and, on boxcars, the waist stripes) for each freight car and writes
+the mod's per-car decal data, its Data.rl and the cars each paint scheme offers itself to.
+
+    python3 tools/placements.py
+
+Car sizes come from tools/sideview.py renders of the game's own models: the top of the
+side, the end of the body, and where the side sits (the X of the car's own lettering
+decals). The herald goes clear of the car's lettering decals on the same side.
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MOD = os.path.join(HERE, "..", "RioGrande")
+PACKS = os.path.expanduser("~/.local/share/Steam/steamapps/common/Railroader/Railroader_Data/"
+                           "StreamingAssets/AssetPacks")
+RIGHT = [0, 0.707106769, 0, -0.707106769]  # facing +X
+LEFT = [0, 0.707106769, 0, 0.707106769]    # facing -X
+
+# pack dir: (identifier, kind, top of side, half length of body, door half width)
+BOXCARS = {
+    "xm-1937-aar-40ft": ("rr/xm-1937-aar-40ft", 4.51, 6.54, 1.0),
+    "xm-boxcar01": ("rr/xm-boxcar01", 4.54, 8.17, 1.3),
+    "xm-boxcar02": ("rr/xm-boxcar02", 4.40, 6.56, 1.0),
+    "xm-boxcar03": ("rr/xm-boxcar03", 4.29, 6.47, 1.0),
+    "xm-boxcar04": ("rr/xm-boxcar04", 4.56, 6.41, 1.0),
+    "xm-boxcar05": ("rr/xm-boxcar05", 3.90, 5.78, 0.9),
+    "xm-sou-class-su-36ft": ("rr/xm-sou-class-su-36ft", 4.10, 5.95, 0.9),
+}
+# Open cars: the flying Rio Grande centred along the side, clear of the lettering.
+OPEN_CARS = {
+    "gb-gondola01": ("rr/gb-gondola1", 2.22, 8.64),
+    "gb-gondola02": ("rr/gb-gondola02", 2.40, 6.34),
+    "gb-gondola03": ("rr/gb-gondola3", 2.16, 5.47),
+    "gb-gondola04": ("rr/gb-gondola04", 2.18, 10.28),
+    "gb-gondola05": ("rr/gb-gondola05", 2.30, 7.66),
+    "gs-gondola06": ("rr/gs-gondola06", 2.59, 5.76),
+    "hm-hopper02": ("rr/hm-hopper02", 3.50, 5.13),
+    "hmr-hopper03": ("rr/hmr-hopper03", 3.55, 5.38),  # side top, below the roof edge
+    "ht-hopper01": ("rr/ht-hopper01", 3.50, 6.66),
+}
+BODY_BOTTOM = 1.0  # boxcar side sill height, near enough on all of them
+
+
+def definition(pack):
+    with open(os.path.join(PACKS, pack, "Definitions.json")) as f:
+        for o in json.load(f)["objects"]:
+            if "carType" in o["definition"]:
+                return o["definition"]
+
+
+def side_decals(d):
+    comps = d["components"]
+    comps = comps.values() if isinstance(comps, dict) else comps
+    return [c for c in comps if c.get("kind") == "Decal" and abs(c["transform"]["position"][0]) > 0.9]
+
+
+def side_x(d):
+    xs = [abs(c["transform"]["position"][0]) for c in side_decals(d)]
+    return max(xs)
+
+
+def rects_right(d):
+    """The car's own lettering on its +X side as (z0, z1, y0, y1)."""
+    out = []
+    for c in side_decals(d):
+        x, y, z = c["transform"]["position"]
+        if x > 0:
+            w, h = c["size"][0], c["size"][1]
+            out.append((z - w / 2, z + w / 2, y - h / 2, y + h / 2))
+    return out
+
+
+def overlap(a, b):
+    dz = min(a[1], b[1]) - max(a[0], b[0])
+    dy = min(a[3], b[3]) - max(a[2], b[2])
+    return max(dz, 0) * max(dy, 0)
+
+
+def boxcar_layout(pack, top, half, door, d):
+    zend, zdoor = half - 0.5, door + 0.25
+    w = min(3.4, zend - zdoor)
+    z = (zend + zdoor) / 2
+    clear = [r for r in rects_right(d) if r[1] > z - w / 2 and r[0] < z + w / 2]
+    lo = max([r[3] for r in clear] + [BODY_BOTTOM]) + 0.12
+    hi = top - 0.4
+    h = min(1.6, hi - lo)
+    y = min(max(top - 1.55, lo + h / 2), hi - h / 2)
+    stripes = (BODY_BOTTOM + 0.28 * (top - BODY_BOTTOM), 2 * half - 0.3)
+    return (z, y, w, h), stripes
+
+
+def open_layout(pack, top, half, d):
+    w, h = min(4.0, 2 * half - 2.4), 0.8
+    y = top - 0.7
+    rects = rects_right(d)
+    best = None
+    steps = int((half - w / 2 - 0.6) * 10)
+    for i in range(-steps, steps + 1):
+        z = i / 10
+        cost = sum(overlap((z - w / 2, z + w / 2, y - h / 2, y + h / 2), r) for r in rects)
+        key = (round(cost, 3), abs(z))
+        if best is None or key < best[0]:
+            best = (key, z)
+    return (best[1], y, w, h), None
+
+
+def decal(name, cls, size, pos, rot):
+    return {"kind": "Decal", "size": size, "content": "Image", "image": None, "styleClass": cls,
+            "name": name, "transform": {"position": pos, "rotation": rot, "scale": [1, 1, 1]},
+            "parent": None, "enabled": True}
+
+
+def components(x, herald, stripes):
+    z, y, w, h = herald
+    out = {
+        "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [round(w, 3), round(h, 3), 0.3],
+                              [x, round(y, 3), round(z, 3)], RIGHT),
+        "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [round(w, 3), round(h, 3), 0.3],
+                              [-x, round(y, 3), round(-z, 3)], LEFT),
+    }
+    if stripes:
+        sy, ln = stripes
+        out["rgw-stripes-1"] = decal("Rio Grande Stripes 1", "rgwStripes", [round(ln, 3), 0.3, 0.3], [x, round(sy, 3), 0], RIGHT)
+        out["rgw-stripes-2"] = decal("Rio Grande Stripes 2", "rgwStripes", [round(ln, 3), 0.3, 0.3], [-x, round(sy, 3), 0], LEFT)
+    return out
+
+
+def main():
+    data_dir = os.path.join(MOD, "Data")
+    placements, merges, appends = {}, [], []
+    boxcars, open_cars = [], []
+    for pack, (ident, top, half, door) in BOXCARS.items():
+        d = definition(pack)
+        herald, stripes = boxcar_layout(pack, top, half, door, d)
+        if ident == "rr/xm-1937-aar-40ft":
+            herald, stripes = (3.6, 2.95, 3.4, 1.6), (1.95, 12.4)  # as approved in game
+        placements[ident] = {"herald": herald, "stripes": stripes}
+        boxcars.append((pack, ident, d, components(round(side_x(d), 3), herald, stripes)))
+    for pack, (ident, top, half) in OPEN_CARS.items():
+        d = definition(pack)
+        herald, _ = open_layout(pack, top, half, d)
+        placements[ident] = {"herald": herald}
+        open_cars.append((pack, ident, d, components(round(side_x(d), 3), herald, None)))
+    for pack, ident, d, comps in boxcars + open_cars:
+        name = ident.split("/")[1]
+        if isinstance(d["components"], dict):
+            body = {"definition": {"components": comps}}
+            merges.append((ident, name))
+        else:
+            body = list(comps.values())
+            appends.append((ident, name))
+        with open(os.path.join(data_dir, name + ".json"), "w") as f:
+            json.dump(body, f, indent=2)
+            f.write("\n")
+    lines = ["import json", "",
+             "// Adds the empty herald (and boxcar stripe) decals to each car. They show nothing",
+             "// until a Rio Grande paint scheme gives them a picture.",
+             "func modifyDefinitions(definitions) {"]
+    for ident, name in merges:
+        lines.append(f'    definitions.merge("{ident}", json.load("Data/{name}.json"))')
+    for ident, name in appends:
+        lines.append(f'    addComponents(definitions, "{ident}", "Data/{name}.json")')
+    lines += ["}", "",
+              "// Older cars keep their components in a list, which a merge would replace, so",
+              "// these are appended to it instead.",
+              "func addComponents(definitions, identifier, path) {",
+              "    var added = json.load(path)",
+              "    definitions.modify(identifier, (d) => {",
+              '        var list = d["definition"]["components"]',
+              "        for c in added {",
+              "            list.add(c)",
+              "        }",
+              "    })",
+              "}", ""]
+    with open(os.path.join(MOD, "Scripts", "Data.rl"), "w") as f:
+        f.write("\n".join(lines))
+    # Boxcar schemes go on every boxcar; the flying schemes also go on gondolas and hoppers.
+    path = os.path.join(MOD, "Definitions.json")
+    with open(path) as f:
+        defs = json.load(f)
+    box_ids = [b[1] for b in boxcars]
+    open_ids = [o[1] for o in open_cars]
+    for o in defs["objects"]:
+        flying = o["identifier"] in ("jamesplotts/rgw-boxcar-1939", "jamesplotts/rgw-boxcar-speed")
+        o["definition"]["carIdentifiers"] = box_ids + (open_ids if flying else [])
+    with open(path, "w") as f:
+        json.dump(defs, f, indent=2)
+        f.write("\n")
+    with open(os.path.join(HERE, "..", "reference", "placements.json"), "w") as f:
+        json.dump(placements, f, indent=1)
+    for k, v in placements.items():
+        print(k, [round(a, 2) for a in v["herald"]], v.get("stripes"))
+
+
+if __name__ == "__main__":
+    main()

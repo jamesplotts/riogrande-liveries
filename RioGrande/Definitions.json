@@ -13,7 +13,13 @@
         "name": "Rio Grande 1926 Scenic Line",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft"
         ],
         "styles": {
           "Renderer.body": {
@@ -49,7 +55,13 @@
         "name": "Rio Grande 1926 Scenic Line (painted herald)",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft"
         ],
         "styles": {
           "Renderer.body": {
@@ -85,7 +97,13 @@
         "name": "Rio Grande 1936 Royal Gorge & Moffat Tunnel",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft"
         ],
         "styles": {
           "Renderer.body": {
@@ -121,7 +139,22 @@
         "name": "Rio Grande 1939 Flying",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft",
+          "rr/gb-gondola1",
+          "rr/gb-gondola02",
+          "rr/gb-gondola3",
+          "rr/gb-gondola04",
+          "rr/gb-gondola05",
+          "rr/gs-gondola06",
+          "rr/hm-hopper02",
+          "rr/hmr-hopper03",
+          "rr/ht-hopper01"
         ],
         "styles": {
           "Renderer.body": {
@@ -157,7 +190,13 @@
         "name": "Rio Grande 1948 Main Line",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft"
         ],
         "styles": {
           "Renderer.body": {
@@ -198,7 +237,13 @@
         "name": "Rio Grande 1967 Action Road",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft"
         ],
         "styles": {
           "Renderer.body": {
@@ -234,7 +279,22 @@
         "name": "Rio Grande 1939 Flying (Black)",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
-          "rr/xm-1937-aar-40ft"
+          "rr/xm-1937-aar-40ft",
+          "rr/xm-boxcar01",
+          "rr/xm-boxcar02",
+          "rr/xm-boxcar03",
+          "rr/xm-boxcar04",
+          "rr/xm-boxcar05",
+          "rr/xm-sou-class-su-36ft",
+          "rr/gb-gondola1",
+          "rr/gb-gondola02",
+          "rr/gb-gondola3",
+          "rr/gb-gondola04",
+          "rr/gb-gondola05",
+          "rr/gs-gondola06",
+          "rr/hm-hopper02",
+          "rr/hmr-hopper03",
+          "rr/ht-hopper01"
         ],
         "styles": {
           "Renderer.body": {

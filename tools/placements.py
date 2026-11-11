@@ -85,6 +85,9 @@ LOCOS = {
 # In the gold field just behind the cab door ladder rail (tools/schemes.py GOLD_FIELD), on both
 # sides: the unit isn't symmetric end to end, so the far side isn't mirrored front to back.
 BROADWAY_SCRIPT = {"rr/ld-f7a": (2.39, 2.07, 2.6, 0.47)}
+# The Prospector's, in the same field but centred on its top three lines (tools/schemes.py
+# PROSPECTOR_LINES), which the bottom line runs on under.
+PROSPECTOR_SCRIPT = {"rr/ld-f7a": (2.39, 2.10, 2.6, 0.47)}
 # The side grilles above the portholes, from the rear to just behind the cab on the A unit and
 # the full length on the B: (z centre, length). They're the same on both sides. The game has no
 # style for them, so the Prospector blacks them with a decal.
@@ -242,7 +245,11 @@ def main():
             comps["rgw-stripe-script-2"] = decal("Rio Grande Stripe Script 2", "rgwStripeScript", [w, h, 0.3], [-x, y, z], LEFT)
             # And small on the nose, under the top headlight and just over the hatch, a little
             # wider than the hatch's handrails.
-            comps["rgw-nose-script"] = decal("Rio Grande Nose Script", "rgwStripeScript", [1.1, 0.22, 0.4], [0, 2.86, 7.33], FRONT)
+            comps["rgw-nose-script"] = decal("Rio Grande Nose Script", "rgwNoseScript", [1.1, 0.22, 0.4], [0, 2.86, 7.33], FRONT)
+        if ident in PROSPECTOR_SCRIPT:
+            z, y, w, h = PROSPECTOR_SCRIPT[ident]
+            comps["rgw-prospector-script-1"] = decal("Rio Grande Prospector Script 1", "rgwProspectorScript", [w, h, 0.3], [x, y, z], RIGHT)
+            comps["rgw-prospector-script-2"] = decal("Rio Grande Prospector Script 2", "rgwProspectorScript", [w, h, 0.3], [-x, y, z], LEFT)
         tanks.append((pack, ident, None, comps))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]

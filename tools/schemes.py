@@ -159,7 +159,9 @@ def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, drop=0.2, wedge_end=7
     zone[body & (y > PROSPECTOR_ROOF)] = 1
     zone[body & (y < PROSPECTOR_SILVER_TOP)] = 1
     field = (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1])
-    zone[body & side & _in(y, PROSPECTOR_LINES) & ~field] = 2
+    # The herald's field breaks the top three lines; the bottom one runs on under it.
+    zone[body & side & _in(y, PROSPECTOR_LINES[:3]) & ~field] = 2
+    zone[body & side & _in(y, PROSPECTOR_LINES[3:])] = 2
 
     nose = used & (z > cab_rear)
     p = z + np.clip(corner - x, 0, None)  # measured around the nose: along the side, then across

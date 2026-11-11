@@ -582,6 +582,11 @@
           },
           "Renderer.pilot.bumper": {
             "color": "1A1A1A"
+          },
+          "Decal.rgwNoseScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "1A1A1A",
+            "customize-color": "Lettering"
           }
         }
       }
@@ -795,7 +800,7 @@
             "color": "333333"
           },
           "Renderer.underframe": {
-            "color": "333333"
+            "color": "metallic(#C0C4C8, 0.6)"
           },
           "Renderer.truck": {
             "color": "4A4C50"
@@ -814,7 +819,7 @@
             "color": "161616"
           },
           "Renderer.pilot.bumper": {
-            "color": "F08C1A"
+            "color": "161616"
           },
           "Renderer.grabIrons.nose": {
             "color": "F2B01E"
@@ -825,15 +830,20 @@
           "Decal.frontNumberboard": {
             "color": "F2F2F2"
           },
-          "Decal.rgwStripeScript": {
-            "image": "jamesplotts/rgw-1939-flying.png",
-            "color": "161616",
-            "customize-color": "Lettering"
-          },
           "Decal.rgwGrilles": {
             "image": "jamesplotts/rgw-stripes-solid.png",
             "color": "161616",
             "customize-color": "Grilles"
+          },
+          "Decal.rgwNoseScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "161616",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwProspectorScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "161616",
+            "customize-color": "Lettering"
           }
         }
       }
@@ -874,7 +884,7 @@
             "color": "333333"
           },
           "Renderer.underframe": {
-            "color": "333333"
+            "color": "metallic(#C0C4C8, 0.6)"
           },
           "Renderer.truck": {
             "color": "4A4C50"

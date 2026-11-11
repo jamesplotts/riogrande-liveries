@@ -202,7 +202,7 @@
         ],
         "content": "Image",
         "image": null,
-        "styleClass": "rgwStripeScript",
+        "styleClass": "rgwNoseScript",
         "name": "Rio Grande Nose Script",
         "transform": {
           "position": [
@@ -215,6 +215,70 @@
             1,
             0,
             0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-prospector-script-1": {
+        "kind": "Decal",
+        "size": [
+          2.6,
+          0.47,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwProspectorScript",
+        "name": "Rio Grande Prospector Script 1",
+        "transform": {
+          "position": [
+            1.5,
+            2.1,
+            2.39
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-prospector-script-2": {
+        "kind": "Decal",
+        "size": [
+          2.6,
+          0.47,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwProspectorScript",
+        "name": "Rio Grande Prospector Script 2",
+        "transform": {
+          "position": [
+            -1.5,
+            2.1,
+            2.39
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
           ],
           "scale": [
             1,

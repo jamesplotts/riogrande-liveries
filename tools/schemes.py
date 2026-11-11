@@ -58,14 +58,15 @@ def freight_black_gold_b(pos, used):
 
 # The D&RGW black and orange freight F-units, as on Broadway Limited's 5561 (F7A) and its
 # B unit. Heights in metres on the F7B model, scaled off the reference and checked in game:
-# the top stripe starts just under the portholes, and the louvre trim lines sit just outside
+# the top stripe starts just under the portholes' frames, and the louvre trim lines sit just outside
 # the grille openings (3.04 to 3.68 m, found as gaps in the B unit's side).
-ORANGE_BANDS = [(2.25, 2.40), (2.06, 2.19), (1.88, 2.00), (1.52, 1.67)]
+# Lowered 0.07 m from the reference scaling so the top stripe clears the porthole's frame.
+ORANGE_BANDS = [(2.18, 2.33), (1.99, 2.12), (1.81, 1.93), (1.45, 1.60)]
 LOUVER_TRIM = (3.00, 3.72)
 # On the nose: the black wing that carries the number boxes, from the top stripe up this far,
 # and three thin black whiskers where the stripe gaps run onto the orange.
 WING_TOP = 3.01
-WHISKERS = [(2.19, 2.25), (2.00, 2.06), (1.82, 1.88)]
+WHISKERS = [(2.12, 2.18), (1.93, 1.99), (1.75, 1.81)]
 # The gold field behind the A unit's cab door that the "Rio Grande" lettering sits in: the
 # three upper stripes filled in solid, half a metre behind the cab door ladder rail and rearward.
 GOLD_FIELD = (0.94, 3.84)

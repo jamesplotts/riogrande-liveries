@@ -29,4 +29,5 @@ func modifyDefinitions(definitions) {
     definitions.merge("rr/ld-f7a", json.load("Data/ld-f7a.json"))
     definitions.merge("rr/ld-f7b", json.load("Data/ld-f7b.json"))
     definitions.merge("rr/ld-gp9", json.load("Data/ld-gp9.json"))
+    definitions.merge("rr/ld-sw1", json.load("Data/ld-sw1.json"))
 }

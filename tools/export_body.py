@@ -3,7 +3,8 @@ its texture coordinates, in the car's frame (as decals are placed), to preview p
 
     .venv/bin/python tools/export_body.py <pack dir> <prefab>[,<prefab>...] <material substring> <out.obj>
 
-Only the most detailed LOD is kept. Further prefabs (the GP9's hood options, which the game hangs
+A material key starting with "=" must match the material's name exactly; otherwise any
+material whose name contains it is taken. Only the most detailed LOD is kept. Further prefabs (the GP9's hood options, which the game hangs
 on the car at its origin) are added in the same frame.
 """
 import os
@@ -35,6 +36,12 @@ def root_transform(env, prefab):
 
 def main(pack, prefab, material_key, out):
     env = UnityPy.load(os.path.join(pack, "Bundle"))
+    if material_key.startswith("="):
+        def wanted(name):
+            return name == material_key[1:]
+    else:
+        def wanted(name):
+            return material_key in name
     verts, uvs, faces = [], [], []
 
     def walk(t, parent):
@@ -54,7 +61,7 @@ def main(pack, prefab, material_key, out):
                             mats.append(mp.read().m_Name)
                         except Exception:
                             mats.append("")
-            if mesh is not None and any(material_key in n for n in mats):
+            if mesh is not None and any(wanted(n) for n in mats):
                 h = MeshHandler(mesh)
                 h.process()
                 v = np.array(h.m_Vertices, dtype=float).reshape(-1, 3)
@@ -64,7 +71,7 @@ def main(pack, prefab, material_key, out):
                 verts.extend(vw.tolist())
                 uvs.extend(uv.tolist())
                 for i, tris in enumerate(h.get_triangles()):
-                    if i < len(mats) and material_key in mats[i]:
+                    if i < len(mats) and wanted(mats[i]):
                         for tri in tris:
                             faces.append([base + k for k in tri])
         for ch in t.m_Children:

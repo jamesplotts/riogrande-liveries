@@ -992,6 +992,93 @@
         },
         "components": {}
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-sw1-switcher",
+      "metadata": {
+        "name": "Rio Grande Switcher",
+        "description": "The D&RGW switcher scheme, black with Aspen Gold end stripes, after NW2 100 in 1963.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Switcher",
+        "reportingMark": "",
+        "carTypeFilter": "",
+        "carIdentifiers": [
+          "rr/ld-sw1"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "161616",
+            "color1": "E8A21A",
+            "color2": "E8A21A",
+            "color3": "E8A21A",
+            "customize-color": "Black",
+            "customize-color3": "Gold"
+          },
+          "Renderer.colorablePaintmap": {
+            "image": "jamesplotts/rgw-sw1-colorable.png"
+          },
+          "Renderer#shell-renderers": {
+            "image": "jamesplotts/rgw-sw1-shell.png"
+          },
+          "Renderer#cab-renderers": {
+            "image": "jamesplotts/rgw-sw1-cab.png"
+          },
+          "Renderer.framePaintmap": {
+            "image": "jamesplotts/rgw-sw1-frame.png",
+            "color1": "E8A21A",
+            "color2": "E8A21A",
+            "color3": "E8A21A",
+            "customize-color1": "Sill"
+          },
+          "Renderer.underframe": {
+            "color": "161616"
+          },
+          "Renderer.frame": {
+            "color": "161616"
+          },
+          "Renderer.truck": {
+            "color": "161616"
+          },
+          "Renderer.piping": {
+            "color": "161616"
+          },
+          "Renderer.grabIrons": {
+            "color": "161616"
+          },
+          "Renderer.handrails": {
+            "color": "161616"
+          },
+          "Renderer.sideHandrails": {
+            "color": "161616"
+          },
+          "Renderer.numberBoard": {
+            "color": "000000"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.roadNumber": {
+            "color": "FFFFFF"
+          },
+          "Decal.roadNumber.cab": {
+            "color": "E8A21A"
+          },
+          "Decal.rgwSw1Script": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "E8A21A",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwSw1Mark": {
+            "image": "jamesplotts/rgw-reporting-mark.png",
+            "color": "E8A21A"
+          }
+        },
+        "components": {}
+      }
     }
   ]
 }

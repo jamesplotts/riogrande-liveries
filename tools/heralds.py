@@ -350,6 +350,14 @@ def stripes_solid():
     print("rgw-stripes-solid", img.size)
 
 
+def reporting_mark():
+    """"D&RGW" in spaced Roman capitals, as under the cab number on the switchers."""
+    f = font(ROMAN, 120)
+    img = Image.new("RGBA", (s(900), s(200)), CLEAR)
+    spaced(ImageDraw.Draw(img), "D&RGW", f, 100, 20, 880, WHITE)
+    save(img, "rgw-reporting-mark")
+
+
 if __name__ == "__main__":
     if "--check" in sys.argv:
         check(sys.argv[-1])
@@ -362,3 +370,4 @@ if __name__ == "__main__":
         save(draw_1967(frame=False), "rgw-action-road-plain")
         stripes4()
         stripes_solid()
+        reporting_mark()

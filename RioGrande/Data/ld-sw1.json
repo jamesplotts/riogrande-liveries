@@ -1,0 +1,134 @@
+{
+  "definition": {
+    "components": {
+      "rgw-sw1-script-1": {
+        "kind": "Decal",
+        "size": [
+          2.3,
+          0.42,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSw1Script",
+        "name": "Rio Grande SW1 Script 1",
+        "transform": {
+          "position": [
+            1.05,
+            2.2,
+            0.6
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-sw1-script-2": {
+        "kind": "Decal",
+        "size": [
+          2.3,
+          0.42,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSw1Script",
+        "name": "Rio Grande SW1 Script 2",
+        "transform": {
+          "position": [
+            -1.05,
+            2.2,
+            0.6
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-sw1-mark-1": {
+        "kind": "Decal",
+        "size": [
+          0.8,
+          0.09,
+          0.1
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSw1Mark",
+        "name": "Rio Grande SW1 Mark 1",
+        "transform": {
+          "position": [
+            1.5,
+            1.99,
+            -3.06
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-sw1-mark-2": {
+        "kind": "Decal",
+        "size": [
+          0.8,
+          0.09,
+          0.1
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSw1Mark",
+        "name": "Rio Grande SW1 Mark 2",
+        "transform": {
+          "position": [
+            -1.5,
+            1.99,
+            -3.06
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      }
+    }
+  }
+}

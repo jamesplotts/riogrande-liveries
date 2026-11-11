@@ -4,7 +4,7 @@ colour.
 
     blender -b -P tools/paintpreview.py -- <body.obj> <paintmap.png> <out prefix> <base> <c1> <c2> <c3>
 
-Colours are hex (no #). Writes <out prefix>-side.png, -front.png, -rear.png and -nose.png (straight on).
+Colours are hex (no #). Several bodies and maps may be given comma-separated, in pairs. Writes <out prefix>-side.png, -front.png, -rear.png and -nose.png (straight on).
 """
 import math
 import sys
@@ -22,41 +22,49 @@ def lin(c):
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.wm.obj_import(filepath=OBJ, forward_axis="Y", up_axis="Z")
-body = bpy.context.selected_objects[0]
 
-m = bpy.data.materials.new("paint")
-m.use_nodes = True
-nt = m.node_tree
-for n in list(nt.nodes):
-    nt.nodes.remove(n)
-out = nt.nodes.new("ShaderNodeOutputMaterial")
-bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-bsdf.inputs["Roughness"].default_value = 0.5
-tex = nt.nodes.new("ShaderNodeTexImage")
-tex.image = bpy.data.images.load(MAP)
-tex.image.colorspace_settings.name = "Non-Color"
-sep = nt.nodes.new("ShaderNodeSeparateColor")
-nt.links.new(tex.outputs["Color"], sep.inputs["Color"])
-# base, then lay each zone colour over it by its channel.
-prev = nt.nodes.new("ShaderNodeRGB")
-prev.outputs[0].default_value = lin(COLOURS[0])
-prev_out = prev.outputs[0]
-for i, ch in enumerate(("Red", "Green", "Blue")):
-    rgb = nt.nodes.new("ShaderNodeRGB")
-    rgb.outputs[0].default_value = lin(COLOURS[i + 1])
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    nt.links.new(sep.outputs[ch], mix.inputs["Factor"])
-    nt.links.new(prev_out, mix.inputs[6])
-    nt.links.new(rgb.outputs[0], mix.inputs[7])
-    prev_out = mix.outputs[2]
-nt.links.new(prev_out, bsdf.inputs["Base Color"])
-nt.links.new(bsdf.outputs[0], out.inputs[0])
-body.data.materials.clear()
-body.data.materials.append(m)
-for p in body.data.polygons:
-    p.use_smooth = True
+
+def paint(body, map_path):
+    m = bpy.data.materials.new("paint")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.5
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(map_path)
+    tex.image.colorspace_settings.name = "Non-Color"
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(tex.outputs["Color"], sep.inputs["Color"])
+    # base, then lay each zone colour over it by its channel.
+    prev = nt.nodes.new("ShaderNodeRGB")
+    prev.outputs[0].default_value = lin(COLOURS[0])
+    prev_out = prev.outputs[0]
+    for i, ch in enumerate(("Red", "Green", "Blue")):
+        rgb = nt.nodes.new("ShaderNodeRGB")
+        rgb.outputs[0].default_value = lin(COLOURS[i + 1])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        nt.links.new(sep.outputs[ch], mix.inputs["Factor"])
+        nt.links.new(prev_out, mix.inputs[6])
+        nt.links.new(rgb.outputs[0], mix.inputs[7])
+        prev_out = mix.outputs[2]
+    nt.links.new(prev_out, bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs[0], out.inputs[0])
+    body.data.materials.clear()
+    body.data.materials.append(m)
+    for p in body.data.polygons:
+        p.use_smooth = True
+
+
+bodies = []
+for obj, map_path in zip(OBJ.split(","), MAP.split(",")):
+    bpy.ops.wm.obj_import(filepath=obj, forward_axis="Y", up_axis="Z")
+    bodies.append(bpy.context.selected_objects[0])
+    paint(bodies[-1], map_path)
+body = bodies[0]
 
 w = bpy.data.worlds.new("w")
 bpy.context.scene.world = w

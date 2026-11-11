@@ -251,3 +251,43 @@ def gp9_early(pos, used, front=7.28, corner_from=1.39, face=0.47, wrap_end=0.6, 
     zone[nose & (y < top) & ~black] = 1
     zone[nose & _in(y, GP9_STRIPES)] = 1
     return zone
+
+
+# SW1 switcher stripes, after NW2 100 in 1963: gold diagonals wrapping the hood's front
+# corners and the cab's rear corners, falling away from each end at 45 degrees.
+SW1_HOOD = (1.04, 4.31, 3.46)  # half-width, front face z, top
+SW1_CAB = (1.49, -4.07, 4.23)  # half-width, rear face z, top
+SW1_PITCH = 0.24  # one gold and one black stripe, measured up the side
+
+
+def _end_stripes(x, y, z, half, end, top, band, face, sign):
+    """Stripes on the corners of the end at `end` (sign +1 front, -1 rear), `band` back
+    along the sides and `face` in across the end face."""
+    along = np.clip(sign * (end - z), 0, None)  # back along the side from the end
+    across = np.clip(half - x, 0, None)  # in across the end face from the corner
+    phase = (y + along + across) / SW1_PITCH
+    stripe = (phase % 1) < 0.5
+    # Not the low step boxes standing out past the end.
+    near = (along < band) & (across < face) & (sign * (z - end) < 0.03)
+    return stripe & near
+
+
+def sw1_rio(pos, used, band=(0.62, 0.36), face=(0.26, 0.22)):
+    x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
+    hw, front, htop = SW1_HOOD
+    cw, rear, ctop = SW1_CAB
+    hood = z > -2.1
+    gold = hood & _end_stripes(x, y, z, hw, front, htop + 0.02, band[0], face[0], 1) & (y > 1.32)
+    gold |= ~hood & _end_stripes(x, y, z, cw, rear, ctop, band[1], face[1], -1) & (y > 1.32)
+    zone = np.zeros(x.shape, np.uint8)
+    zone[used & gold] = 3
+    return zone
+
+
+def sw1_rio_frame(pos, used, sill=(0.85, 1.31)):
+    """The frame's side sill and end beams gold."""
+    x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
+    outer = (x > 1.38) | (np.abs(z) > 6.15)
+    zone = np.zeros(x.shape, np.uint8)
+    zone[used & outer & (y > sill[0]) & (y < sill[1])] = 1
+    return zone

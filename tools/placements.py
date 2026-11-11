@@ -187,6 +187,18 @@ def main():
     with open(path, "w") as f:
         json.dump(defs, f, indent=2)
         f.write("\n")
+    # A pack's script only sees definitions from the packs it requires.
+    path = os.path.join(MOD, "Info.json")
+    with open(path) as f:
+        info = json.load(f)
+    packs = []
+    for pack in list(BOXCARS) + list(OPEN_CARS):
+        with open(os.path.join(PACKS, pack, "Info.json")) as f:
+            packs.append(json.load(f)["identifier"])
+    info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs
+    with open(path, "w") as f:
+        json.dump(info, f, indent=2)
+        f.write("\n")
     with open(os.path.join(HERE, "..", "reference", "placements.json"), "w") as f:
         json.dump(placements, f, indent=1)
     for k, v in placements.items():

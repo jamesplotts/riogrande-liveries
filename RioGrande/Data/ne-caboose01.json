@@ -192,35 +192,6 @@
         },
         "parent": null,
         "enabled": true
-      },
-      "rgw-roof": {
-        "kind": "RendererGroup",
-        "styleClass": "rgwRoof",
-        "material": {
-          "materialName": "Caboose_Roof"
-        },
-        "colorGamma": 1.0,
-        "name": "Rio Grande Roof",
-        "transform": {
-          "position": [
-            0,
-            0,
-            0
-          ],
-          "rotation": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            1,
-            1,
-            1
-          ]
-        },
-        "parent": null,
-        "enabled": true
       }
     }
   }

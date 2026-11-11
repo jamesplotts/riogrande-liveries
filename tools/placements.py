@@ -75,8 +75,6 @@ CABOOSE_STRIPES = {
     "ne-caboose03": (1.25, 8.24),
     "ne-usra-wood": (1.72, 7.24),
 }
-# Roof materials to paint, where the model's roof has its own (the game only colours the body).
-CABOOSE_ROOFS = {"ne-caboose01": "Caboose_Roof", "ne-caboose03": "Roof", "ne-usra-wood": "Roof"}
 # Locomotives: the flying Rio Grande on the side between the portholes, in place of the
 # game's railroad-name lettering. identifier: (pack dir, (z, y, w, h) on the +X side, decal X)
 LOCOS = {
@@ -217,11 +215,6 @@ def main():
             "rgw-stripes-1": decal("Rio Grande Stripes 1", "rgwCabooseStripes", [ln, 0.36, 0.3], [x, sy, 0], RIGHT),
             "rgw-stripes-2": decal("Rio Grande Stripes 2", "rgwCabooseStripes", [ln, 0.36, 0.3], [-x, sy, 0], LEFT),
         }
-        if pack in CABOOSE_ROOFS:
-            comps["rgw-roof"] = {"kind": "RendererGroup", "styleClass": "rgwRoof", "material": {"materialName": CABOOSE_ROOFS[pack]},
-                                 "colorGamma": 1.0, "name": "Rio Grande Roof",
-                                 "transform": {"position": [0, 0, 0], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1]},
-                                 "parent": None, "enabled": True}
         tanks.append((pack, ident, None, comps))
     for ident, (pack, herald, x) in LOCOS.items():
         z, y, w, h = herald

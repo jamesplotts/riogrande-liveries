@@ -91,7 +91,7 @@ def bumblebee_b(pos, used):
     return zone
 
 
-def bumblebee_a(pos, used, cab_rear=4.69, lines=((7.51, 2.0), (7.26, 1.36)), stripe_from=7.25, corner=1.2, box=0.8):
+def bumblebee_a(pos, used, cab_rear=4.69, lines=((7.51, 2.0), (7.38, 1.67)), stripe_from=7.25, corner=1.2, box=0.8):
     """A unit: as the B unit back to the cab door, with a solid gold field behind it for the
     lettering; forward of the door, gold, with the black porthole band running straight on to
     a rounded end around each number box, the three thin black lines and the wide black stripe

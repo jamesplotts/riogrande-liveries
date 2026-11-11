@@ -16,7 +16,7 @@ namespace RioGrande
             try
             {
                 _harmony.PatchAll(typeof(Patcher).Assembly);
-                ModEntry.Log?.Info("RioGrande: patched DecalComponentBuilder.ApplyImage.");
+                ModEntry.Log?.Info("RioGrande: patched DecalComponentBuilder.ApplyImage and ImageDecalProjectorHelper.RecomputeFit.");
             }
             catch (Exception ex)
             {
@@ -61,6 +61,39 @@ namespace RioGrande
             material.SetTexture(TextureProperty(helper), texture);
             RecomputeFit(helper);
             return false;
+        }
+    }
+
+    // The game stretches a decal's picture to fill the decal unless the scheme crops it, which
+    // would squash a herald into whatever box a car has room for. Keep each herald's own
+    // proportions, centred in its box; the stripes are meant to stretch the length of the car.
+    [HarmonyPatch(typeof(ImageDecalProjectorHelper), "RecomputeFit")]
+    internal static class RecomputeFitPatch
+    {
+        private static readonly int DestRect = Shader.PropertyToID("_UVDestRect");
+        private static readonly AccessTools.FieldRef<ImageDecalProjectorHelper, Material> HelperMaterial =
+            AccessTools.FieldRefAccess<ImageDecalProjectorHelper, Material>("_material");
+        private static readonly AccessTools.FieldRef<ImageDecalProjectorHelper, int> TextureProperty =
+            AccessTools.FieldRefAccess<ImageDecalProjectorHelper, int>("_seedTextureProperty");
+        private static readonly Func<ImageDecalProjectorHelper, Vector3> DefinitionSize =
+            AccessTools.MethodDelegate<Func<ImageDecalProjectorHelper, Vector3>>(AccessTools.PropertyGetter(typeof(ImageDecalProjectorHelper), "DefinitionSize"));
+
+        private static void Postfix(ImageDecalProjectorHelper __instance)
+        {
+            Material material = HelperMaterial(__instance);
+            if (material == null)
+                return;
+            Texture texture = material.GetTexture(TextureProperty(__instance));
+            if (!DecalImages.KeepsProportions(texture))
+                return;
+            Vector3 size = DefinitionSize(__instance);
+            if (size.x <= 0f || size.y <= 0f)
+                return;
+            float picture = (float)texture.width / texture.height;
+            float box = size.x / size.y;
+            float w = picture >= box ? 1f : picture / box;
+            float h = picture >= box ? box / picture : 1f;
+            material.SetVector(DestRect, new Vector4((1f - w) * 0.5f, (1f - h) * 0.5f, w, h));
         }
     }
 }

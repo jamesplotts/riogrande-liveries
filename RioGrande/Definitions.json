@@ -446,6 +446,70 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-caboose-main-line",
+      "metadata": {
+        "name": "Rio Grande Main Line Caboose",
+        "description": "Aspen gold, silver roof, four black stripes along the sides",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Main Line Caboose",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ne-caboose01",
+          "rr/ne-caboose02",
+          "rr/ne-caboose03",
+          "rr/ne-usra-wood"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "E8A21A",
+            "customize-color": "Body"
+          },
+          "Renderer.cupola": {
+            "color": "E8A21A",
+            "customize-color": "Cupola"
+          },
+          "Renderer.rgwRoof": {
+            "color": "metallic(#B9BDC2, 0.6)",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "161616",
+            "customize-color": "Lettering"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.high-letterboard": {
+            "text": ""
+          },
+          "Decal.low-letterboard": {
+            "text": ""
+          },
+          "Decal.centered-side-numbers": {
+            "color": "161616"
+          },
+          "Decal.low-side-numbers": {
+            "color": "161616"
+          },
+          "Decal.end-numbers": {
+            "color": "161616"
+          },
+          "Decal.data-built": {
+            "color": "161616"
+          },
+          "Decal.rgwCabooseStripes": {
+            "image": "jamesplotts/rgw-stripes4.png",
+            "color": "161616",
+            "customize-color": "Stripes"
+          }
+        }
+      }
     }
   ]
 }

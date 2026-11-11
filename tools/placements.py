@@ -58,6 +58,16 @@ CABOOSES = {
     "ne-caboose03": ("rr/ne-caboose03", (0.0, 2.25, 2.4, 0.55), 1.48),
     "ne-usra-wood": ("rr/ne-usra-wood", (0.0, 2.86, 4.0, 0.6), 1.41),
 }
+# The Main Line cabooses' four stripes: (centre height, length). Under the windows and clear of
+# the road number; on the late wooden caboose, whose windows come down low, under the number.
+CABOOSE_STRIPES = {
+    "ne-caboose01": (1.93, 7.28),
+    "ne-caboose02": (1.62, 8.0),
+    "ne-caboose03": (1.25, 8.24),
+    "ne-usra-wood": (1.72, 7.24),
+}
+# Roof materials to paint, where the model's roof has its own (the game only colours the body).
+CABOOSE_ROOFS = {"ne-caboose01": "Caboose_Roof", "ne-caboose03": "Roof", "ne-usra-wood": "Roof"}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -181,11 +191,20 @@ def main():
         }))
     for pack, (ident, herald, x) in CABOOSES.items():
         z, y, w, h = herald
-        placements[ident] = {"herald": herald}
-        tanks.append((pack, ident, None, {
+        sy, ln = CABOOSE_STRIPES[pack]
+        placements[ident] = {"herald": herald, "stripes": (sy, ln)}
+        comps = {
             "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
             "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
-        }))
+            "rgw-stripes-1": decal("Rio Grande Stripes 1", "rgwCabooseStripes", [ln, 0.36, 0.3], [x, sy, 0], RIGHT),
+            "rgw-stripes-2": decal("Rio Grande Stripes 2", "rgwCabooseStripes", [ln, 0.36, 0.3], [-x, sy, 0], LEFT),
+        }
+        if pack in CABOOSE_ROOFS:
+            comps["rgw-roof"] = {"kind": "RendererGroup", "styleClass": "rgwRoof", "material": {"materialName": CABOOSE_ROOFS[pack]},
+                                 "colorGamma": 1.0, "name": "Rio Grande Roof",
+                                 "transform": {"position": [0, 0, 0], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1]},
+                                 "parent": None, "enabled": True}
+        tanks.append((pack, ident, None, comps))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older

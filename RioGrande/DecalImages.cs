@@ -13,6 +13,7 @@ namespace RioGrande
     internal static class DecalImages
     {
         public const string Domain = "jamesplotts/";
+        private const string TexturePrefix = "RioGrande ";
 
         private static string _directory;
         private static readonly Dictionary<string, Texture2D> Loaded = new Dictionary<string, Texture2D>();
@@ -50,7 +51,7 @@ namespace RioGrande
 
             texture = new Texture2D(2, 2, TextureFormat.RGBA32, true)
             {
-                name = "RioGrande " + file,
+                name = TexturePrefix + file,
                 wrapMode = TextureWrapMode.Clamp,
                 filterMode = FilterMode.Trilinear,
                 anisoLevel = 4,
@@ -65,6 +66,12 @@ namespace RioGrande
             texture.Apply(true, true);
             Loaded[file] = texture;
             return texture;
+        }
+
+        // One of our heralds, as opposed to the stripes (which stretch) or a game picture.
+        public static bool KeepsProportions(Texture texture)
+        {
+            return texture != null && texture.name.StartsWith(TexturePrefix) && !texture.name.Contains("stripes");
         }
 
         public static void Unload()

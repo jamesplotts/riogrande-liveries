@@ -64,6 +64,99 @@
         },
         "parent": null,
         "enabled": true
+      },
+      "rgw-stripes-1": {
+        "kind": "Decal",
+        "size": [
+          7.28,
+          0.36,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwCabooseStripes",
+        "name": "Rio Grande Stripes 1",
+        "transform": {
+          "position": [
+            1.42,
+            1.93,
+            0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-stripes-2": {
+        "kind": "Decal",
+        "size": [
+          7.28,
+          0.36,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwCabooseStripes",
+        "name": "Rio Grande Stripes 2",
+        "transform": {
+          "position": [
+            -1.42,
+            1.93,
+            0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-roof": {
+        "kind": "RendererGroup",
+        "styleClass": "rgwRoof",
+        "material": {
+          "materialName": "Caboose_Roof"
+        },
+        "colorGamma": 1.0,
+        "name": "Rio Grande Roof",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
       }
     }
   }

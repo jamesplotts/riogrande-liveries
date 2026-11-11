@@ -329,6 +329,19 @@ def draw_1967(frame=True):
     return img
 
 
+def stripes4():
+    """Four stripes the length of a caboose, for the gold Main Line cabooses. The decal
+    stretches it to the car, so only the stripes' spacing matters here."""
+    W, H = 2048, 256
+    img = Image.new("RGBA", (W, H), CLEAR)
+    d = ImageDraw.Draw(img)
+    for i in range(4):
+        y0 = H * (0.06 + i * 0.24)
+        d.rectangle([0, y0, W, y0 + H * 0.15], fill=WHITE)
+    img.save(os.path.join(OUT, "rgw-stripes4.png"))
+    print("rgw-stripes4", img.size)
+
+
 if __name__ == "__main__":
     if "--check" in sys.argv:
         check(sys.argv[-1])
@@ -339,3 +352,4 @@ if __name__ == "__main__":
         save(draw_1948(), "rgw-1948-main-line")
         save(draw_1967(), "rgw-1967-action-road")
         save(draw_1967(frame=False), "rgw-action-road-plain")
+        stripes4()

@@ -25,6 +25,15 @@ namespace RioGrande
         public static void Load(string modDirectory)
         {
             _directory = Path.Combine(modDirectory, "Images");
+            // Read every picture now, at startup: reading one while a car was being painted
+            // could hang the game.
+            int count = 0;
+            foreach (string path in Directory.GetFiles(_directory, "*.png"))
+            {
+                if (Find(Domain + Path.GetFileName(path)) != null)
+                    count++;
+            }
+            ModEntry.Log?.Info("RioGrande: loaded " + count + " herald pictures.");
         }
 
         // The picture a scheme names, or null if it isn't one of ours.

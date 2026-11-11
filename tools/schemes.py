@@ -150,7 +150,7 @@ def prospector_b(pos, used):
     return zone
 
 
-def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, drop=0.2, wedge_end=7.0, corner=1.2,
+def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
                  number=(6.99, 2.6), box=(0.42, 0.2)):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
@@ -171,13 +171,17 @@ def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, drop=0.2, wedge_end=7
     t = np.clip((p - slope_from) / (tip - slope_from), 0, 1)
     fall = drop * t * t
     lines = _in(y + fall, PROSPECTOR_LINES)
-    # The silver under them narrows to a point on the side of the nose: its top follows the
-    # bottom line down and its bottom rises from the foot of the nose to meet it.
+    # The silver under them runs forward between the bottom line and the pilot's black belt to
+    # a rounded end on the side of the nose.
     silver_top = PROSPECTOR_SILVER_TOP - fall
-    floor = y[nose].min()
-    point = PROSPECTOR_SILVER_TOP - drop * ((wedge_end - slope_from) / (tip - slope_from)) ** 2
-    silver_bottom = floor + (point - floor) * np.clip((p - slope_from) / (wedge_end - slope_from), 0, 1)
-    zone[nose & (y < silver_top) & (y >= silver_bottom) & (p < wedge_end)] = 1
+    belt_top, belt_from = belt
+    centre = (silver_top + belt_top) / 2
+    r = (silver_top - belt_top) / 2
+    end = silver_end - r + np.sqrt(np.clip(r * r - (y - centre) ** 2, 0, None))
+    zone[nose & (y < silver_top) & (y >= belt_top) & (p < end)] = 1
+    # Under the belt's height the body is silver, then black where the belt (which starts at
+    # 6.45 m) is carried back over the body's sloping foot to a square end.
+    zone[nose & (y < belt_top)] = np.where(z[nose & (y < belt_top)] >= belt_from, 2, 1)
     zone[nose & lines] = 2
     # A black box behind each front number board.
     nz, ny = number

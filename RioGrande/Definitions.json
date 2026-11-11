@@ -224,14 +224,14 @@
     {
       "identifier": "jamesplotts/rgw-boxcar-speed",
       "metadata": {
-        "name": "Rio Grande Speed Lettering",
-        "description": "Black with the big-G Rio Grande in gold",
+        "name": "Rio Grande 1939 Flying (Black)",
+        "description": "Black with the flying Rio Grande in gold",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande Speed Lettering",
+        "name": "Rio Grande 1939 Flying (Black)",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/xm-1937-aar-40ft"
@@ -250,7 +250,7 @@
             "customize-color": "Lettering"
           },
           "Decal.rgwHerald": {
-            "image": "jamesplotts/rgw-speed-lettering.png",
+            "image": "jamesplotts/rgw-1939-flying.png",
             "color": "F0A81C",
             "customize-color": "Herald"
           }

@@ -7,7 +7,7 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 - **Rio Grande 1939 Flying**: boxcar red, the leaning "flying" Rio Grande in white.
 - **Rio Grande 1948 Main Line**: aspen gold with a silver roof, three black waist stripes, the Main Line Thru the Rockies emblem.
 - **Rio Grande 1967 Action Road**: orange, the "the ACTION road" herald in black.
-- **Rio Grande Speed Lettering**: black, the big-G Rio Grande in gold.
+- **Rio Grande 1939 Flying (Black)**: black, the flying Rio Grande in gold.
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 

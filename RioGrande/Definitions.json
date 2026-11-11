@@ -1065,7 +1065,8 @@
             "color": "FFFFFF"
           },
           "Decal.roadNumber.cab": {
-            "color": "E8A21A"
+            "color": "E8A21A",
+            "font-family": "serif"
           },
           "Decal.rgwSw1Script": {
             "image": "jamesplotts/rgw-1939-flying.png",
@@ -1075,6 +1076,11 @@
           "Decal.rgwSw1Mark": {
             "image": "jamesplotts/rgw-reporting-mark.png",
             "color": "E8A21A"
+          },
+          "Decal.rgwFrontNumber": {
+            "text": "#roadNumber",
+            "color": "E8A21A",
+            "font-family": "serif"
           }
         },
         "components": {}

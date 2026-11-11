@@ -127,4 +127,24 @@ namespace RioGrande
             return false;
         }
     }
+
+    // A road number that only our schemes show: the SW1 switcher's number low on its front.
+    // The car's base style blanks its text (tools/placements.py), so other schemes leave it
+    // empty; a scheme that wants it sets the text to NumberMarker, which stands for the number.
+    [HarmonyPatch(typeof(DecalComponentBuilder), "GetStyleText")]
+    internal static class StyleTextPatch
+    {
+        public const string NumberClass = "rgwFrontNumber";
+        public const string NumberMarker = "#roadNumber";
+
+        private static void Postfix(RollingStock.CarStyle style, string styleClass, ref string __result)
+        {
+            if (styleClass == null || !styleClass.Contains(NumberClass))
+                return;
+            if (__result == NumberMarker)
+                __result = null;  // the decal's own content: the road number
+            else if (style == null)
+                __result = "";
+        }
+    }
 }

@@ -1,6 +1,38 @@
 {
   "definition": {
     "components": {
+      "rgw-sw1-front-number": {
+        "kind": "Decal",
+        "size": [
+          0.9,
+          0.46,
+          0.2
+        ],
+        "content": "RoadNumber",
+        "styleClass": "rgwFrontNumber",
+        "name": "Rio Grande Front Number",
+        "transform": {
+          "position": [
+            0,
+            1.61,
+            4.88
+          ],
+          "rotation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true,
+        "contentReference": null
+      },
       "rgw-sw1-script-1": {
         "kind": "Decal",
         "size": [
@@ -128,6 +160,11 @@
         },
         "parent": null,
         "enabled": true
+      }
+    },
+    "styles": {
+      "Decal.rgwFrontNumber": {
+        "text": ""
       }
     }
   }

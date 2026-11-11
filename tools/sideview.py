@@ -15,6 +15,7 @@ import UnityPy
 from PIL import Image, ImageDraw
 
 PX = 80  # pixels per metre
+RECESS = float(os.environ.get("RECESS", "0.12"))  # set back further than this (m) draws darker
 
 
 def trs(t):
@@ -125,7 +126,7 @@ def render(pack_dir, out, placements=None):
         t = tris[i]
         shade = 70 + 120 * abs(n[i, 0]) + 40 * max(n[i, 1], 0)
         depth = side_x - mean_x[i]
-        shade *= 1.0 if depth < 0.12 else max(0.35, 1.0 - depth)
+        shade *= 1.0 if depth < RECESS else max(0.3, 0.75 - depth)
         shade = int(shade)
         dr.polygon([pt(p[2], p[1]) for p in t], fill=(shade, max(shade - 20, 0), max(shade - 30, 0)))
     for c in decals(d):

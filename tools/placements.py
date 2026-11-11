@@ -49,6 +49,15 @@ TANKS = {
     "tm-tankcar02": ("rr/tm-tankcar02", (2.2, 2.05, 3.0, 0.6), 0.98, 0.3),
     "tm-utccicc104": ("rr/tm-utccicc104", (1.98, 2.0, 2.7, 0.6), 1.01, 0.4),
 }
+# Cabooses: the flying Rio Grande takes the place of the game's railroad-name lettering (which
+# the caboose scheme blanks), raised a little to clear the road number under it.
+# pack: (identifier, (z, y, w, h) on the +X side, decal X)
+CABOOSES = {
+    "ne-caboose01": ("rr/ne-caboose01", (0.0, 1.95, 3.0, 0.6), 1.42),
+    "ne-caboose02": ("rr/ne-caboose02", (0.0, 1.75, 2.6, 0.6), 1.48),
+    "ne-caboose03": ("rr/ne-caboose03", (0.0, 2.25, 2.4, 0.55), 1.48),
+    "ne-usra-wood": ("rr/ne-usra-wood", (0.0, 2.86, 4.0, 0.6), 1.41),
+}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -170,6 +179,13 @@ def main():
             "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, depth], [x, y, z], RIGHT),
             "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, depth], [-x, y, -z], LEFT),
         }))
+    for pack, (ident, herald, x) in CABOOSES.items():
+        z, y, w, h = herald
+        placements[ident] = {"herald": herald}
+        tanks.append((pack, ident, None, {
+            "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
+            "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
+        }))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older
@@ -207,7 +223,7 @@ def main():
     with open(path) as f:
         info = json.load(f)
     packs = []
-    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS):
+    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES):
         with open(os.path.join(PACKS, pack, "Info.json")) as f:
             packs.append(json.load(f)["identifier"])
     info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs

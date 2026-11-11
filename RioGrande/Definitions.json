@@ -386,6 +386,66 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-caboose-red",
+      "metadata": {
+        "name": "Rio Grande Caboose (Red)",
+        "description": "Caboose red, the flying Rio Grande in white in place of the railroad name",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Caboose (Red)",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ne-caboose01",
+          "rr/ne-caboose02",
+          "rr/ne-caboose03",
+          "rr/ne-usra-wood"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "6A2A20",
+            "customize-color": "Body"
+          },
+          "Decal.lettering": {
+            "color": "F4F4F0",
+            "customize-color": "Lettering"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.high-letterboard": {
+            "text": ""
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "F4F4F0",
+            "customize-color": "Herald"
+          },
+          "Renderer.cupola": {
+            "color": "6A2A20",
+            "customize-color": "Cupola"
+          },
+          "Decal.low-letterboard": {
+            "text": ""
+          },
+          "Decal.centered-side-numbers": {
+            "color": "F4F4F0"
+          },
+          "Decal.low-side-numbers": {
+            "color": "F4F4F0"
+          },
+          "Decal.end-numbers": {
+            "color": "F4F4F0"
+          },
+          "Decal.data-built": {
+            "color": "F4F4F0"
+          }
+        }
+      }
     }
   ]
 }

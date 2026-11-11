@@ -515,6 +515,250 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-f7a-freight",
+      "metadata": {
+        "name": "Rio Grande Black and Gold",
+        "description": "Black, gold stripes sweeping up the nose, the flying Rio Grande in gold",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Black and Gold",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ld-f7a"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "1A1A1A",
+            "color1": "E8A21A",
+            "color2": "E8A21A",
+            "color3": "E8A21A",
+            "image": "jamesplotts/rgw-f7a-freight.png"
+          },
+          "Renderer.grabIrons": {
+            "color": "1A1A1A"
+          },
+          "Renderer.rearEnd": {
+            "color": "1A1A1A"
+          },
+          "Renderer.sideSkirts": {
+            "color": "1A1A1A"
+          },
+          "Renderer.exhausts": {
+            "color": "1A1A1A"
+          },
+          "Renderer.underframe": {
+            "color": "222222"
+          },
+          "Renderer.truck": {
+            "color": "222222"
+          },
+          "Decal.roadNumber": {
+            "color": "E8A21A"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "E8A21A",
+            "customize-color": "Herald"
+          },
+          "Renderer.pilot": {
+            "color": "1A1A1A"
+          },
+          "Renderer.pilot.belt": {
+            "color": "1A1A1A"
+          },
+          "Renderer.grabIrons.nose": {
+            "color": "E8A21A"
+          },
+          "Decal.frontNumberboard": {
+            "color": "DDDDDD"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-f7a-passenger",
+      "metadata": {
+        "name": "Rio Grande Gold and Silver",
+        "description": "Aspen gold, silver roof, four black stripes, the flying Rio Grande in black",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Gold and Silver",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ld-f7a"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "E8A21A",
+            "color1": "metallic(#B9BDC2, 0.6)",
+            "color2": "161616",
+            "color3": "161616",
+            "image": "jamesplotts/rgw-f7a-passenger.png"
+          },
+          "Renderer.grabIrons": {
+            "color": "E8A21A"
+          },
+          "Renderer.rearEnd": {
+            "color": "E8A21A"
+          },
+          "Renderer.sideSkirts": {
+            "color": "E8A21A"
+          },
+          "Renderer.exhausts": {
+            "color": "222222"
+          },
+          "Renderer.underframe": {
+            "color": "222222"
+          },
+          "Renderer.truck": {
+            "color": "222222"
+          },
+          "Decal.roadNumber": {
+            "color": "161616"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "161616",
+            "customize-color": "Herald"
+          },
+          "Renderer.pilot": {
+            "color": "222222"
+          },
+          "Renderer.pilot.belt": {
+            "color": "E8A21A"
+          },
+          "Renderer.grabIrons.nose": {
+            "color": "161616"
+          },
+          "Decal.frontNumberboard": {
+            "color": "DDDDDD"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-f7b-freight",
+      "metadata": {
+        "name": "Rio Grande Black and Gold",
+        "description": "Black, gold stripes sweeping up the nose, the flying Rio Grande in gold",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Black and Gold",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ld-f7b"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "1A1A1A",
+            "color1": "E8A21A",
+            "color2": "E8A21A",
+            "color3": "E8A21A",
+            "image": "jamesplotts/rgw-f7b-freight.png"
+          },
+          "Renderer.grabIrons": {
+            "color": "1A1A1A"
+          },
+          "Renderer.rearEnd": {
+            "color": "1A1A1A"
+          },
+          "Renderer.sideSkirts": {
+            "color": "1A1A1A"
+          },
+          "Renderer.exhausts": {
+            "color": "1A1A1A"
+          },
+          "Renderer.underframe": {
+            "color": "222222"
+          },
+          "Renderer.truck": {
+            "color": "222222"
+          },
+          "Decal.roadNumber": {
+            "color": "E8A21A"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "E8A21A",
+            "customize-color": "Herald"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-f7b-passenger",
+      "metadata": {
+        "name": "Rio Grande Gold and Silver",
+        "description": "Aspen gold, silver roof, four black stripes, the flying Rio Grande in black",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Gold and Silver",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/ld-f7b"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "E8A21A",
+            "color1": "metallic(#B9BDC2, 0.6)",
+            "color2": "161616",
+            "color3": "161616",
+            "image": "jamesplotts/rgw-f7b-passenger.png"
+          },
+          "Renderer.grabIrons": {
+            "color": "E8A21A"
+          },
+          "Renderer.rearEnd": {
+            "color": "E8A21A"
+          },
+          "Renderer.sideSkirts": {
+            "color": "E8A21A"
+          },
+          "Renderer.exhausts": {
+            "color": "222222"
+          },
+          "Renderer.underframe": {
+            "color": "222222"
+          },
+          "Renderer.truck": {
+            "color": "222222"
+          },
+          "Decal.roadNumber": {
+            "color": "161616"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "161616",
+            "customize-color": "Herald"
+          }
+        }
+      }
     }
   ]
 }

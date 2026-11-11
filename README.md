@@ -13,9 +13,14 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 - **Rio Grande Main Line Caboose**: aspen gold, silver roof (where the model has a separate roof), four black stripes along the sides and the flying Rio Grande in black (all four cabooses).
 - **Rio Grande Tank Car (Black)**: black tank, white lettering, the flying Rio Grande on the tank (the three tank cars).
 
+Locomotives (F7A and F7B):
+
+- **Rio Grande Black and Gold**: black, three gold stripes along the sides that sweep up the nose to a point, the flying Rio Grande in gold.
+- **Rio Grande Gold and Silver**: aspen gold, silver roof, four black stripes at the waist wrapping around the nose, the flying Rio Grande in black.
+
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 
-Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. The tank cars and cabooses have their own schemes. Tenders and locomotives are still to come.
+Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. The tank cars and cabooses have their own schemes. The EMD F7A and F7B have two locomotive schemes (below). Tenders and other locomotives are still to come.
 
 ## Install
 

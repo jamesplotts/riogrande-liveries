@@ -16,7 +16,7 @@ namespace RioGrande
             try
             {
                 _harmony.PatchAll(typeof(Patcher).Assembly);
-                ModEntry.Log?.Info("RioGrande: patched DecalComponentBuilder.ApplyImage and ImageDecalProjectorHelper.RecomputeFit.");
+                ModEntry.Log?.Info("RioGrande: patched decal pictures and paint maps.");
             }
             catch (Exception ex)
             {
@@ -94,6 +94,37 @@ namespace RioGrande
             float w = picture >= box ? 1f : picture / box;
             float h = picture >= box ? box / picture : 1f;
             material.SetVector(DestRect, new Vector4((1f - w) * 0.5f, (1f - h) * 0.5f, w, h));
+        }
+    }
+
+    // Locomotive paint maps: the game's paint script hands a scheme's "image" to
+    // NativeMaterial.setTexture, which (like decals) only loads from asset bundles. Serve ours.
+    [HarmonyPatch]
+    internal static class SetTexturePatch
+    {
+        private static readonly Type NativeMaterialType = AccessTools.TypeByName("Game.Scripting.Modules.Railroader.NativeMaterial");
+        private static readonly Type HandlesType = AccessTools.TypeByName("Game.Scripting.Modules.Railroader.PaintAssetHandles");
+        private static readonly AccessTools.FieldRef<object, Material> MaterialField = AccessTools.FieldRefAccess<Material>(NativeMaterialType, "_material");
+        private static readonly AccessTools.FieldRef<object, GameObject> OwnerField = AccessTools.FieldRefAccess<GameObject>(NativeMaterialType, "_assetOwner");
+        private static readonly System.Reflection.MethodInfo Begin = AccessTools.Method(HandlesType, "Begin");
+
+        private static System.Reflection.MethodBase TargetMethod() => AccessTools.Method(NativeMaterialType, "setTexture");
+
+        private static bool Prefix(object __instance, string name, string assetRef)
+        {
+            Texture2D texture = DecalImages.Find(assetRef);
+            if (texture == null || string.IsNullOrEmpty(name))
+                return true;
+            Material material = MaterialField(__instance);
+            if (material == null)
+                return false;
+            // Cancel any game load still on its way for this property, so it can't land on top.
+            GameObject owner = OwnerField(__instance);
+            Component handles = owner != null ? owner.GetComponent(HandlesType) : null;
+            if (handles != null)
+                Begin.Invoke(handles, new object[] { name });
+            material.SetTexture(Shader.PropertyToID(name), texture);
+            return false;
         }
     }
 }

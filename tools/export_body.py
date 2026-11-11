@@ -1,0 +1,86 @@
+"""Writes a game car's paintable body (the submeshes using a given material) as an OBJ with
+its texture coordinates, in the car's own frame, to preview paint maps on it in Blender.
+
+    .venv/bin/python tools/export_body.py <pack dir> <prefab> <material substring> <out.obj>
+
+Only the most detailed LOD is kept.
+"""
+import os
+import re
+import sys
+
+import numpy as np
+import UnityPy
+from UnityPy.helpers.MeshHelper import MeshHandler
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sideview import trs  # noqa: E402
+
+
+def root_transform(env, prefab):
+    for o in env.objects:
+        if o.type.name != "GameObject":
+            continue
+        g = o.read()
+        if g.m_Name != prefab:
+            continue
+        for c in g.m_Component:
+            ptr = c.component if hasattr(c, "component") else c
+            if ptr.type.name == "Transform":
+                t = ptr.read()
+                if t.m_Father.path_id == 0:
+                    return t
+
+
+def main(pack, prefab, material_key, out):
+    env = UnityPy.load(os.path.join(pack, "Bundle"))
+    verts, uvs, faces = [], [], []
+
+    def walk(t, parent):
+        m = parent @ trs(t)
+        g = t.m_GameObject.read()
+        if not re.search(r"LOD[1-9]", g.m_Name):
+            mesh, mats = None, []
+            for c in g.m_Component:
+                ptr = c.component if hasattr(c, "component") else c
+                if ptr.type.name == "MeshFilter":
+                    mf = ptr.read()
+                    if mf.m_Mesh.path_id:
+                        mesh = mf.m_Mesh.read()
+                elif ptr.type.name == "MeshRenderer":
+                    for mp in ptr.read().m_Materials:
+                        try:
+                            mats.append(mp.read().m_Name)
+                        except Exception:
+                            mats.append("")
+            if mesh is not None and any(material_key in n for n in mats):
+                h = MeshHandler(mesh)
+                h.process()
+                v = np.array(h.m_Vertices, dtype=float).reshape(-1, 3)
+                uv = np.array(h.m_UV0, dtype=float).reshape(-1, 2) if h.m_UV0 else np.zeros((len(v), 2))
+                vw = (m @ np.c_[v, np.ones(len(v))].T).T[:, :3]
+                base = len(verts)
+                verts.extend(vw.tolist())
+                uvs.extend(uv.tolist())
+                for i, tris in enumerate(h.get_triangles()):
+                    if i < len(mats) and material_key in mats[i]:
+                        for tri in tris:
+                            faces.append([base + k for k in tri])
+        for ch in t.m_Children:
+            walk(ch.read(), m)
+
+    walk(root_transform(env, prefab), np.eye(4))
+    with open(out, "w") as f:
+        # Unity is left-handed (X right, Y up, Z forward); write Blender's right-handed
+        # Z-up frame: x, z, y with the winding reversed.
+        for x, y, z in verts:
+            f.write(f"v {x:.5f} {z:.5f} {y:.5f}\n")
+        for u, v in uvs:
+            f.write(f"vt {u:.6f} {v:.6f}\n")
+        for a, b, c in faces:
+            f.write(f"f {a + 1}/{a + 1} {c + 1}/{c + 1} {b + 1}/{b + 1}\n")
+    print(out, len(verts), "vertices", len(faces), "triangles")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])

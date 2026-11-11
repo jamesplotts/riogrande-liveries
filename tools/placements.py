@@ -77,6 +77,12 @@ CABOOSE_STRIPES = {
 }
 # Roof materials to paint, where the model's roof has its own (the game only colours the body).
 CABOOSE_ROOFS = {"ne-caboose01": "Caboose_Roof", "ne-caboose03": "Roof", "ne-usra-wood": "Roof"}
+# Locomotives: the flying Rio Grande on the side between the portholes, in place of the
+# game's railroad-name lettering. identifier: (pack dir, (z, y, w, h) on the +X side, decal X)
+LOCOS = {
+    "rr/ld-f7a": ("ld-f7", (0.3, 2.85, 4.8, 0.87), 1.5),
+    "rr/ld-f7b": ("ld-f7", (0.96, 2.85, 2.5, 0.46), 1.52),  # between its middle and front portholes
+}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -217,6 +223,13 @@ def main():
                                  "transform": {"position": [0, 0, 0], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1]},
                                  "parent": None, "enabled": True}
         tanks.append((pack, ident, None, comps))
+    for ident, (pack, herald, x) in LOCOS.items():
+        z, y, w, h = herald
+        placements[ident] = {"herald": herald}
+        tanks.append((pack, ident, None, {
+            "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
+            "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
+        }))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older
@@ -254,7 +267,7 @@ def main():
     with open(path) as f:
         info = json.load(f)
     packs = []
-    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES):
+    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()}):
         with open(os.path.join(PACKS, pack, "Info.json")) as f:
             packs.append(json.load(f)["identifier"])
     info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs

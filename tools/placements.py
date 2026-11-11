@@ -83,7 +83,7 @@ LOCOS = {
 }
 # In the gold field just behind the cab door ladder rail (tools/schemes.py GOLD_FIELD), on both
 # sides: the unit isn't symmetric end to end, so the far side isn't mirrored front to back.
-BROADWAY_SCRIPT = {"rr/ld-f7a": (1.89, 2.14, 2.6, 0.47)}
+BROADWAY_SCRIPT = {"rr/ld-f7a": (2.39, 2.14, 2.6, 0.47)}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 

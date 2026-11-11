@@ -67,8 +67,8 @@ LOUVER_TRIM = (3.00, 3.72)
 WING_TOP = 3.01
 WHISKERS = [(2.19, 2.25), (2.00, 2.06), (1.82, 1.88)]
 # The gold field behind the A unit's cab door that the "Rio Grande" lettering sits in: the
-# three upper stripes filled in solid, a metre behind the cab door ladder rail and rearward.
-GOLD_FIELD = (0.44, 3.34)
+# three upper stripes filled in solid, half a metre behind the cab door ladder rail and rearward.
+GOLD_FIELD = (0.94, 3.84)
 
 
 def _in(y, bands):

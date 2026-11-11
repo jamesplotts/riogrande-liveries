@@ -65,6 +65,70 @@
         "parent": null,
         "enabled": true
       },
+      "rgw-grilles-1": {
+        "kind": "Decal",
+        "size": [
+          10.8,
+          0.66,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwGrilles",
+        "name": "Rio Grande Grilles 1",
+        "transform": {
+          "position": [
+            1.55,
+            3.353,
+            -1.55
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-grilles-2": {
+        "kind": "Decal",
+        "size": [
+          10.8,
+          0.66,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwGrilles",
+        "name": "Rio Grande Grilles 2",
+        "transform": {
+          "position": [
+            -1.55,
+            3.353,
+            -1.55
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
       "rgw-stripe-script-1": {
         "kind": "Decal",
         "size": [

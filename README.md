@@ -16,7 +16,7 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 Locomotives (F7A and F7B):
 
 - **Rio Grande Prototype**: black and orange, after Broadway Limited's D&RGW F7A 5561 and its B unit: orange stripes along the sides, an orange nose and cab with black wings around the number boxes and black whiskers, and "Rio Grande" in black over the stripes on the A unit.
-- **Rio Grande Prospector**: aspen gold, silver roof and lower sides, four thin black lines that run down the nose to a V, "Rio Grande" in black behind the cab and on the nose, an orange pilot; after a photo of 5521 at Glenwood Springs.
+- **Rio Grande Prospector**: aspen gold, silver roof and lower sides, black grilles, four black lines that curve down the nose to meet in Vs on its centreline, "Rio Grande" in black behind the cab and on the nose, an orange pilot; after a photo of 5521 at Glenwood Springs.
 - **Rio Grande Gold and Silver**: aspen gold, silver roof, four black stripes at the waist wrapping around the nose, the flying Rio Grande in black.
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.

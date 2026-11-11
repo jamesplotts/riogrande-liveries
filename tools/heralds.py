@@ -342,6 +342,14 @@ def stripes4():
     print("rgw-stripes4", img.size)
 
 
+def stripes_solid():
+    """A solid block (it stretches to its decal, as the stripes do), for the black grilles on
+    the Prospector F-units, which the game doesn't let a scheme colour."""
+    img = Image.new("RGBA", (64, 64), WHITE)
+    img.save(os.path.join(OUT, "rgw-stripes-solid.png"))
+    print("rgw-stripes-solid", img.size)
+
+
 if __name__ == "__main__":
     if "--check" in sys.argv:
         check(sys.argv[-1])
@@ -353,3 +361,4 @@ if __name__ == "__main__":
         save(draw_1967(), "rgw-1967-action-road")
         save(draw_1967(frame=False), "rgw-action-road-plain")
         stripes4()
+        stripes_solid()

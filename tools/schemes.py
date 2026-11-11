@@ -132,11 +132,13 @@ def bumblebee_a(pos, used, cab_rear=4.69, lines=((7.51, 2.0), (7.38, 1.67)), str
 
 
 # The D&RGW "Prospector" passenger F-units (as on 5521 at Glenwood Springs): aspen gold
-# sides, silver roof and lower sides, four thin black lines under the portholes that run
-# down the nose to a V. Zones: 0 gold, 1 silver, 2 black.
-PROSPECTOR_LINES = [(2.27, 2.33), (2.07, 2.13), (1.87, 1.93), (1.67, 1.73)]
-PROSPECTOR_SILVER_TOP = 1.62
-PROSPECTOR_ROOF = 3.72  # the grille openings' top edge
+# sides, silver roof and lower sides, four black lines under the portholes that run down the
+# nose to meet in a point on its centreline. Zones: 0 gold, 1 silver, 2 black.
+PROSPECTOR_CENTRES = [2.30, 2.10, 1.90, 1.70]
+PROSPECTOR_WIDTH = 0.09
+PROSPECTOR_LINES = [(c - PROSPECTOR_WIDTH / 2, c + PROSPECTOR_WIDTH / 2) for c in PROSPECTOR_CENTRES]
+PROSPECTOR_SILVER_TOP = PROSPECTOR_LINES[-1][0]  # the silver runs up to the bottom line
+PROSPECTOR_ROOF = 3.72  # the grille openings' top edge; the grilles are black decals
 
 
 def prospector_b(pos, used):
@@ -148,8 +150,8 @@ def prospector_b(pos, used):
     return zone
 
 
-def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, slope=0.35, silver_slope=0.06,
-                 corner=1.2, floor=1.40, number=(6.99, 2.6), box=(0.42, 0.2)):
+def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, drop=0.2, wedge_end=7.0, corner=1.2,
+                 number=(6.99, 2.6), box=(0.42, 0.2)):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     side = x > half - 0.25
@@ -161,13 +163,20 @@ def prospector_a(pos, used, cab_rear=4.69, slope_from=5.6, slope=0.35, silver_sl
 
     nose = used & (z > cab_rear)
     p = z + np.clip(corner - x, 0, None)  # measured around the nose: along the side, then across
-    d = np.clip(p - slope_from, 0, None)
-    # The silver sweeps forward, its top edge falling gently, to a point on the side of the nose.
-    silver = (y + silver_slope * d * d < PROSPECTOR_SILVER_TOP) & (y >= floor)
-    zone[nose & silver] = 1
-    zone[nose & (y < floor)] = 2
-    # The lines fall steadily toward the front and meet in a V at the bottom of the nose.
-    zone[nose & _in(y + slope * d, PROSPECTOR_LINES)] = 2
+    # The lines stay parallel and curve down toward the front, each meeting its mirror on the
+    # centreline in a V, with a strip of gold left under the bottom one.
+    tip = np.median(p[nose & (x < 0.05) & (y < 1.7)])
+    t = np.clip((p - slope_from) / (tip - slope_from), 0, 1)
+    fall = drop * t * t
+    lines = _in(y + fall, PROSPECTOR_LINES)
+    # The silver under them narrows to a point on the side of the nose: its top follows the
+    # bottom line down and its bottom rises from the foot of the nose to meet it.
+    silver_top = PROSPECTOR_SILVER_TOP - fall
+    floor = y[nose].min()
+    point = PROSPECTOR_SILVER_TOP - drop * ((wedge_end - slope_from) / (tip - slope_from)) ** 2
+    silver_bottom = floor + (point - floor) * np.clip((p - slope_from) / (wedge_end - slope_from), 0, 1)
+    zone[nose & (y < silver_top) & (y >= silver_bottom) & (p < wedge_end)] = 1
+    zone[nose & lines] = 2
     # A black box behind each front number board.
     nz, ny = number
     zone[nose & (np.abs(z - nz) < box[0]) & (np.abs(y - ny) < box[1]) & (x > 0.9)] = 2

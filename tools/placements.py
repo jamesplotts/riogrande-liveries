@@ -85,6 +85,11 @@ LOCOS = {
 # In the gold field just behind the cab door ladder rail (tools/schemes.py GOLD_FIELD), on both
 # sides: the unit isn't symmetric end to end, so the far side isn't mirrored front to back.
 BROADWAY_SCRIPT = {"rr/ld-f7a": (2.39, 2.07, 2.6, 0.47)}
+# The side grilles above the portholes, from the rear to just behind the cab on the A unit and
+# the full length on the B: (z centre, length). They're the same on both sides. The game has no
+# style for them, so the Prospector blacks them with a decal.
+GRILLES = {"rr/ld-f7a": (-1.55, 10.80), "rr/ld-f7b": (0.0, 13.90)}
+GRILLE_Y, GRILLE_H, GRILLE_X = 3.353, 0.66, 1.55
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -227,6 +232,9 @@ def main():
             "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
             "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
         }
+        gz, gl = GRILLES[ident]
+        comps["rgw-grilles-1"] = decal("Rio Grande Grilles 1", "rgwGrilles", [gl, GRILLE_H, 0.3], [GRILLE_X, GRILLE_Y, gz], RIGHT)
+        comps["rgw-grilles-2"] = decal("Rio Grande Grilles 2", "rgwGrilles", [gl, GRILLE_H, 0.3], [-GRILLE_X, GRILLE_Y, gz], LEFT)
         if ident in BROADWAY_SCRIPT:
             # The black and orange units' "Rio Grande" sits over the stripes toward the cab.
             z, y, w, h = BROADWAY_SCRIPT[ident]

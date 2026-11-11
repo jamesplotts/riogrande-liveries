@@ -829,6 +829,11 @@
             "image": "jamesplotts/rgw-1939-flying.png",
             "color": "161616",
             "customize-color": "Lettering"
+          },
+          "Decal.rgwGrilles": {
+            "image": "jamesplotts/rgw-stripes-solid.png",
+            "color": "161616",
+            "customize-color": "Grilles"
           }
         }
       }
@@ -880,6 +885,11 @@
           "Decal.roadNumber": {
             "color": "161616",
             "offset": "0 1.15"
+          },
+          "Decal.rgwGrilles": {
+            "image": "jamesplotts/rgw-stripes-solid.png",
+            "color": "161616",
+            "customize-color": "Grilles"
           }
         }
       }

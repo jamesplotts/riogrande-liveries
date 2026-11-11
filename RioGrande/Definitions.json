@@ -352,6 +352,40 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-tank-black",
+      "metadata": {
+        "name": "Rio Grande Tank Car (Black)",
+        "description": "Black tank, white lettering, the flying Rio Grande in white",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Tank Car (Black)",
+        "reportingMark": "D&RGW",
+        "carIdentifiers": [
+          "rr/tm-tankcar01",
+          "rr/tm-tankcar02",
+          "rr/tm-utccicc104"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "161616",
+            "customize-color": "Body"
+          },
+          "Decal.lettering": {
+            "color": "F4F4F0",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwHerald": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "F4F4F0",
+            "customize-color": "Herald"
+          }
+        }
+      }
     }
   ]
 }

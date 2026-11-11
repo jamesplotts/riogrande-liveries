@@ -39,6 +39,14 @@ OPEN_CARS = {
     "hmr-hopper03": ("rr/hmr-hopper03", 3.55, 5.38),  # side top, below the roof edge
     "ht-hopper01": ("rr/ht-hopper01", 3.50, 6.66),
 }
+# Tank cars: the flying Rio Grande on the tank between the dome ladder and the end lettering,
+# on the lettering's own band. (z, y, w, h) on the +X side, and the decal's X and depth, which
+# follow the car's own decals (they project onto the round tank from inside it).
+TANKS = {
+    "tm-tankcar01": ("rr/tm-tankcar01", (1.62, 2.2, 2.0, 0.6), 0.88, 0.5),
+    "tm-tankcar02": ("rr/tm-tankcar02", (2.2, 2.05, 3.0, 0.6), 0.98, 0.3),
+    "tm-utccicc104": ("rr/tm-utccicc104", (1.98, 2.0, 2.7, 0.6), 1.01, 0.4),
+}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 BODY_BOTTOM = 1.0  # boxcar side sill height, near enough on all of them
@@ -152,7 +160,15 @@ def main():
             comps["rgw-action-1"] = decal("Rio Grande Action Road 1", "rgwActionHerald", [w, h, 0.3], [x, y, z], RIGHT)
             comps["rgw-action-2"] = decal("Rio Grande Action Road 2", "rgwActionHerald", [w, h, 0.3], [-x, y, -z], LEFT)
         open_cars.append((pack, ident, d, comps))
-    for pack, ident, d, comps in boxcars + open_cars:
+    tanks = []
+    for pack, (ident, herald, x, depth) in TANKS.items():
+        z, y, w, h = herald
+        placements[ident] = {"herald": herald}
+        tanks.append((pack, ident, None, {
+            "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, depth], [x, y, z], RIGHT),
+            "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, depth], [-x, y, -z], LEFT),
+        }))
+    for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older
         # cars' lists into the same shape), so a merge adds ours alongside.
@@ -189,7 +205,7 @@ def main():
     with open(path) as f:
         info = json.load(f)
     packs = []
-    for pack in list(BOXCARS) + list(OPEN_CARS):
+    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS):
         with open(os.path.join(PACKS, pack, "Info.json")) as f:
             packs.append(json.load(f)["identifier"])
     info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs

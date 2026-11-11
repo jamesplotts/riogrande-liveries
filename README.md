@@ -9,10 +9,11 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 - **Rio Grande 1967 Action Road**: orange, the "the ACTION road" herald in black.
 - **Rio Grande 1939 Flying (Black)**: black, the flying Rio Grande in gold.
 - **Rio Grande Action Road (Covered Hopper)**: light gray, black lettering, the Rio Grande wordmark over "the ACTION road", as on the ACF covered hoppers (2-bay covered hopper only).
+- **Rio Grande Tank Car (Black)**: black tank, white lettering, the flying Rio Grande on the tank (the three tank cars).
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 
-Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. Cabooses, tenders and locomotives are still to come.
+Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. The tank cars have their own black scheme. Cabooses, tenders and locomotives are still to come.
 
 ## Install
 

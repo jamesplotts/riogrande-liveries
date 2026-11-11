@@ -19,4 +19,7 @@ func modifyDefinitions(definitions) {
     definitions.merge("rr/hm-hopper02", json.load("Data/hm-hopper02.json"))
     definitions.merge("rr/hmr-hopper03", json.load("Data/hmr-hopper03.json"))
     definitions.merge("rr/ht-hopper01", json.load("Data/ht-hopper01.json"))
+    definitions.merge("rr/tm-tankcar01", json.load("Data/tm-tankcar01.json"))
+    definitions.merge("rr/tm-tankcar02", json.load("Data/tm-tankcar02.json"))
+    definitions.merge("rr/tm-utccicc104", json.load("Data/tm-utccicc104.json"))
 }

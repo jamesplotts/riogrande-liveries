@@ -81,7 +81,9 @@ LOCOS = {
     "rr/ld-f7a": ("ld-f7", (0.3, 2.85, 4.8, 0.87), 1.5),
     "rr/ld-f7b": ("ld-f7", (0.96, 2.85, 2.5, 0.46), 1.52),  # between its middle and front portholes
 }
-BROADWAY_SCRIPT = {"rr/ld-f7a": (2.95, 2.45, 3.1, 0.5)}  # over the top three stripes (the A model sits 0.31 m higher)
+# In the gold field just behind the cab door ladder rail (tools/schemes.py GOLD_FIELD), on both
+# sides: the unit isn't symmetric end to end, so the far side isn't mirrored front to back.
+BROADWAY_SCRIPT = {"rr/ld-f7a": (2.89, 2.14, 2.6, 0.47)}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -228,7 +230,7 @@ def main():
             # The black and orange units' "Rio Grande" sits over the stripes toward the cab.
             z, y, w, h = BROADWAY_SCRIPT[ident]
             comps["rgw-stripe-script-1"] = decal("Rio Grande Stripe Script 1", "rgwStripeScript", [w, h, 0.3], [x, y, z], RIGHT)
-            comps["rgw-stripe-script-2"] = decal("Rio Grande Stripe Script 2", "rgwStripeScript", [w, h, 0.3], [-x, y, -z], LEFT)
+            comps["rgw-stripe-script-2"] = decal("Rio Grande Stripe Script 2", "rgwStripeScript", [w, h, 0.3], [-x, y, z], LEFT)
         tanks.append((pack, ident, None, comps))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]

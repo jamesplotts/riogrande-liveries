@@ -68,8 +68,8 @@
       "rgw-stripe-script-1": {
         "kind": "Decal",
         "size": [
-          3.1,
-          0.5,
+          2.6,
+          0.47,
           0.3
         ],
         "content": "Image",
@@ -79,8 +79,8 @@
         "transform": {
           "position": [
             1.5,
-            2.45,
-            2.95
+            2.14,
+            2.89
           ],
           "rotation": [
             0,
@@ -100,8 +100,8 @@
       "rgw-stripe-script-2": {
         "kind": "Decal",
         "size": [
-          3.1,
-          0.5,
+          2.6,
+          0.47,
           0.3
         ],
         "content": "Image",
@@ -111,8 +111,8 @@
         "transform": {
           "position": [
             -1.5,
-            2.45,
-            -2.95
+            2.14,
+            2.89
           ],
           "rotation": [
             0,

@@ -41,7 +41,7 @@ def freight_black_gold(pos, used, lower=1.72, rise=1.25):
     return zone
 
 
-def passenger_gold_silver(pos, used, waist=2.2, roof=4.05):
+def passenger_gold_silver(pos, used, waist=2.2, roof=3.75):
     """Aspen gold carbody, silver roof (color1), four black stripes at the waist that wrap
     around the nose (color2)."""
     x, y, z, half, nose_start = _frame(pos, used)
@@ -66,8 +66,9 @@ LOUVER_TRIM = (3.00, 3.72)
 # and three thin black whiskers where the stripe gaps run onto the orange.
 WING_TOP = 3.01
 WHISKERS = [(2.19, 2.25), (2.00, 2.06), (1.82, 1.88)]
-# The F7A model sits higher in its own frame than the F7B: the same paint is this much higher.
-F7A_RISE = 0.31
+# The gold field behind the A unit's cab door that the "Rio Grande" lettering sits in: the
+# three upper stripes filled in solid, from just behind the cab door ladder rail rearward.
+GOLD_FIELD = (1.44, 4.34)
 
 
 def _in(y, bands):
@@ -90,18 +91,21 @@ def bumblebee_b(pos, used):
     return zone
 
 
-def bumblebee_a(pos, used, cab_rear=5.5, droop_from=7.0, droop=0.6, wing_droop=0.9, door=0.35, box=0.55):
-    """A unit: as the B unit back to the cab door; the cab and nose orange, with a black wing
+def bumblebee_a(pos, used, cab_rear=4.69, droop_from=6.19, droop=0.6, wing_droop=0.9, door=0.35, box=0.55):
+    """A unit: as the B unit back to the cab door, with a solid gold field behind it for the
+    lettering; the cab and nose orange, with a black wing
     under the windshield carrying the number boxes and narrowing toward the front, and three
     thin black whiskers that droop toward the front. Zone 1 is orange."""
     x, y, z, half, nose_start = _frame(pos, used)
-    y = y - F7A_RISE
     tip = z[used].max()
     t = np.clip((z - droop_from) / (tip - droop_from), 0, 1)
     u = y + droop * t * t
     zone = np.zeros(y.shape, np.uint8)
     body = used & (z <= cab_rear)
     zone[body & _sides(y) & (x > half - 0.25)] = 1
+    field = body & (x > half - 0.25) & (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1]) \
+        & (y >= ORANGE_BANDS[2][0]) & (y < ORANGE_BANDS[0][1])
+    zone[field] = 1
     nose = used & (z > cab_rear)
     wing = (u >= ORANGE_BANDS[0][1]) & (y + wing_droop * t * t < WING_TOP) & (x > box)
     black = wing | (_in(u, WHISKERS) & (x > door))

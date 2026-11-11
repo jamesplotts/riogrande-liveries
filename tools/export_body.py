@@ -1,5 +1,5 @@
 """Writes a game car's paintable body (the submeshes using a given material) as an OBJ with
-its texture coordinates, in the car's own frame, to preview paint maps on it in Blender.
+its texture coordinates, in the car's frame (as decals are placed), to preview paint maps on it in Blender.
 
     .venv/bin/python tools/export_body.py <pack dir> <prefab> <material substring> <out.obj>
 
@@ -69,7 +69,12 @@ def main(pack, prefab, material_key, out):
         for ch in t.m_Children:
             walk(ch.read(), m)
 
-    walk(root_transform(env, prefab), np.eye(4))
+    root = root_transform(env, prefab)
+    walk(root, np.eye(4))
+    # The game places a model at the car's origin whatever its root's own offset (the F7A's
+    # root sits at (-5.28, 0.32, 0.81)), so drop it: positions are in the car's frame.
+    p = root.m_LocalPosition
+    verts = (np.array(verts) - [p.x, p.y, p.z]).tolist() if verts else verts
     with open(out, "w") as f:
         # Unity is left-handed (X right, Y up, Z forward); write Blender's right-handed
         # Z-up frame: x, z, y with the winding reversed.

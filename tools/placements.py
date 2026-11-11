@@ -56,7 +56,7 @@ CABOOSES = {
     "ne-caboose01": ("rr/ne-caboose01", (0.0, 1.95, 3.0, 0.6), 1.42),
     "ne-caboose02": ("rr/ne-caboose02", (0.0, 1.75, 2.6, 0.6), 1.48),
     # Its windows come down to just over the road number, so under the number.
-    "ne-caboose03": ("rr/ne-caboose03", (0.0, 1.45, 2.4, 0.42), 1.48),
+    "ne-caboose03": ("rr/ne-caboose03", (0.0, 1.3, 2.4, 0.42), 1.48),
     # Under the windows, above the road numbers.
     "ne-usra-wood": ("rr/ne-usra-wood", (0.0, 1.7, 3.6, 0.5), 1.41),
 }

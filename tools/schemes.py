@@ -142,18 +142,20 @@ PROSPECTOR_ROOF = 3.72  # the grille openings' top edge; the grilles are black d
 PROSPECTOR_BORDER = 0.035  # the thin black line between the gold and the silver roof
 
 
-def _prospector_roof(zone, used, x, y, z, cab=None, edge=1.4):
+def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28):
     """The silver roof above the grilles, edged in a thin black line. On the A unit the gold
-    cab roof comes back over it: `cab` is (z at the roof's centreline, z at its sides, which is
-    the cab door's rear edge), the division running straight in from each side to a V on the centreline."""
+    cab roof comes back over it: `cab` is (z at the roof's centreline, z where it meets the
+    grille line, the cab door's rear edge). The division runs in a straight line from each grille
+    line up over the roof to a V on the centreline, measured over the roof from its top."""
     w = PROSPECTOR_BORDER
     if cab is None:
         behind, border = np.ones(y.shape, bool), np.zeros(y.shape, bool)
     else:
         centre, sides = cab
-        k = np.clip(x / edge, 0, 1)
-        division = centre - (centre - sides) * k
-        ahead = (division - z) / np.sqrt(1 + ((centre - sides) / edge) ** 2)
+        around = x + (top - y)  # across, then down: about the distance over the curved roof
+        whole = np.percentile(x[used & (np.abs(y - PROSPECTOR_ROOF) < 0.05)], 50) + top - PROSPECTOR_ROOF
+        division = centre - (centre - sides) * np.clip(around / whole, 0, 1)
+        ahead = (division - z) / np.sqrt(1 + ((centre - sides) / whole) ** 2)
         behind = ahead > 0
         border = behind & (ahead < w) & (y > PROSPECTOR_ROOF)
     border |= behind & (np.abs(y - PROSPECTOR_ROOF) < w / 2)
@@ -170,7 +172,7 @@ def prospector_b(pos, used):
     return zone
 
 
-def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.6, 3.9), slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
+def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
                  number=(6.99, 2.6), box=(0.42, 0.2)):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)

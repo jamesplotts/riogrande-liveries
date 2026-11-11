@@ -11,7 +11,7 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 
-All six schemes are offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. Cabooses, tenders and locomotives are still to come.
+Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. Cabooses, tenders and locomotives are still to come.
 
 ## Install
 

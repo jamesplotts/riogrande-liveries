@@ -64,7 +64,7 @@ def freight_black_gold_b(pos, used):
 ORANGE_BANDS = [(2.18, 2.33), (1.99, 2.12), (1.81, 1.93), (1.45, 1.60)]
 LOUVER_TRIM = (3.00, 3.72)
 # The black porthole band's top edge, where it runs on to the number boxes on the nose.
-WING_TOP = 3.03  # a touch over the trim line's bottom edge (2.98): it reads lower in game
+WING_TOP = 2.99  # level with the grille trim line's bottom edge as it reads in game
 WHISKERS = [(2.12, 2.18), (1.93, 1.99)]  # the thin black lines between the top three stripes
 # The gold field behind the A unit's cab door that the "Rio Grande" lettering sits in: the
 # three upper stripes filled in solid, half a metre behind the cab door ladder rail and rearward.

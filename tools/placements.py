@@ -81,7 +81,7 @@ LOCOS = {
     "rr/ld-f7a": ("ld-f7", (0.3, 2.85, 4.8, 0.87), 1.5),
     "rr/ld-f7b": ("ld-f7", (0.96, 2.85, 2.5, 0.46), 1.52),  # between its middle and front portholes
 }
-BROADWAY_SCRIPT = {"rr/ld-f7a": (2.95, 2.1, 3.1, 0.5)}
+BROADWAY_SCRIPT = {"rr/ld-f7a": (2.95, 2.45, 3.1, 0.5)}  # over the top three stripes (the A model sits 0.31 m higher)
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 

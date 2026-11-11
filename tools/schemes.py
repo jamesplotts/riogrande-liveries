@@ -57,13 +57,17 @@ def freight_black_gold_b(pos, used):
 
 
 # The D&RGW black and orange freight F-units, as on Broadway Limited's 5561 (F7A) and its
-# B unit: heights in metres, measured off their side views.
-# Scaled so the top stripe starts just under the portholes and the bottom one ends a little
-# above the body's lower edge, the way the reference has them.
+# B unit. Heights in metres on the F7B model, scaled off the reference and checked in game:
+# the top stripe starts just under the portholes, and the louvre trim lines sit just outside
+# the grille openings (3.04 to 3.68 m, found as gaps in the B unit's side).
 ORANGE_BANDS = [(2.25, 2.40), (2.06, 2.19), (1.88, 2.00), (1.52, 1.67)]
-BLACK_LINES = [(2.19, 2.25), (2.00, 2.06), (1.67, 1.88)]  # the gaps, black whiskers on the nose
-LOUVER_TRIM = (3.36, 3.88)  # thin orange lines under and over the model's louvre band
-WING_TOP = 3.36
+LOUVER_TRIM = (3.00, 3.72)
+# On the nose: the black wing that carries the number boxes, from the top stripe up this far,
+# and three thin black whiskers where the stripe gaps run onto the orange.
+WING_TOP = 3.01
+WHISKERS = [(2.19, 2.25), (2.00, 2.06), (1.82, 1.88)]
+# The F7A model sits higher in its own frame than the F7B: the same paint is this much higher.
+F7A_RISE = 0.31
 
 
 def _in(y, bands):
@@ -86,11 +90,12 @@ def bumblebee_b(pos, used):
     return zone
 
 
-def bumblebee_a(pos, used, cab_rear=5.5, droop_from=7.0, droop=0.7, wing_droop=1.6, door=0.35, box=0.55):
-    """A unit: as the B unit back to the cab; the cab and nose orange, with a black wing under
-    the windshield carrying the number boxes, and the stripe gaps carried onto the nose as black
-    whiskers that droop toward the front. Zone 1 is orange."""
+def bumblebee_a(pos, used, cab_rear=5.5, droop_from=7.0, droop=0.6, wing_droop=0.9, door=0.35, box=0.55):
+    """A unit: as the B unit back to the cab door; the cab and nose orange, with a black wing
+    under the windshield carrying the number boxes and narrowing toward the front, and three
+    thin black whiskers that droop toward the front. Zone 1 is orange."""
     x, y, z, half, nose_start = _frame(pos, used)
+    y = y - F7A_RISE
     tip = z[used].max()
     t = np.clip((z - droop_from) / (tip - droop_from), 0, 1)
     u = y + droop * t * t
@@ -98,8 +103,7 @@ def bumblebee_a(pos, used, cab_rear=5.5, droop_from=7.0, droop=0.7, wing_droop=1
     body = used & (z <= cab_rear)
     zone[body & _sides(y) & (x > half - 0.25)] = 1
     nose = used & (z > cab_rear)
-    # The wing's top edge comes down faster than the stripes, so it narrows to the number box.
     wing = (u >= ORANGE_BANDS[0][1]) & (y + wing_droop * t * t < WING_TOP) & (x > box)
-    black = wing | (_in(u, BLACK_LINES) & (x > door))
+    black = wing | (_in(u, WHISKERS) & (x > door))
     zone[nose & ~black] = 1
     return zone

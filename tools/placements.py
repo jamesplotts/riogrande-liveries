@@ -18,14 +18,16 @@ RIGHT = [0, 0.707106769, 0, -0.707106769]  # facing +X
 LEFT = [0, 0.707106769, 0, 0.707106769]    # facing -X
 
 # pack dir: (identifier, kind, top of side, half length of body, door half width)
+# pack dir: (identifier, sill, eave, half length of body, door half width). Sill and eave are
+# the bottom and top of the side sheathing, measured from the model's outward-facing side faces.
 BOXCARS = {
-    "xm-1937-aar-40ft": ("rr/xm-1937-aar-40ft", 4.51, 6.54, 1.0),
-    "xm-boxcar01": ("rr/xm-boxcar01", 4.54, 8.17, 1.3),
-    "xm-boxcar02": ("rr/xm-boxcar02", 4.40, 6.56, 1.0),
-    "xm-boxcar03": ("rr/xm-boxcar03", 4.29, 6.47, 1.0),
-    "xm-boxcar04": ("rr/xm-boxcar04", 4.56, 6.41, 1.0),
-    "xm-boxcar05": ("rr/xm-boxcar05", 3.90, 5.78, 0.9),
-    "xm-sou-class-su-36ft": ("rr/xm-sou-class-su-36ft", 4.10, 5.95, 0.9),
+    "xm-1937-aar-40ft": ("rr/xm-1937-aar-40ft", 0.95, 4.10, 6.54, 1.0),
+    "xm-boxcar01": ("rr/xm-boxcar01", 0.86, 4.18, 8.17, 1.3),
+    "xm-boxcar02": ("rr/xm-boxcar02", 0.97, 3.88, 6.56, 1.0),
+    "xm-boxcar03": ("rr/xm-boxcar03", 0.88, 3.69, 6.47, 1.0),
+    "xm-boxcar04": ("rr/xm-boxcar04", 0.85, 4.01, 6.41, 1.0),
+    "xm-boxcar05": ("rr/xm-boxcar05", 1.02, 3.50, 5.78, 0.9),
+    "xm-sou-class-su-36ft": ("rr/xm-sou-class-su-36ft", 0.72, 3.66, 5.95, 0.9),
 }
 # Open cars: the flying Rio Grande centred along the side, clear of the lettering.
 OPEN_CARS = {
@@ -49,7 +51,6 @@ TANKS = {
 }
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
-BODY_BOTTOM = 1.0  # boxcar side sill height, near enough on all of them
 
 
 def definition(pack):
@@ -87,16 +88,17 @@ def overlap(a, b):
     return max(dz, 0) * max(dy, 0)
 
 
-def boxcar_layout(pack, top, half, door, d):
+def boxcar_layout(sill, eave, half, door):
+    """Herald between the door and the end, in the same proportions as on the 1937 car as
+    approved in game: centred 63% of the way up the side, half the side's height tall; the
+    1948 stripes 32% of the way up."""
+    span = eave - sill
     zend, zdoor = half - 0.5, door + 0.25
     w = min(3.4, zend - zdoor)
     z = (zend + zdoor) / 2
-    clear = [r for r in rects_right(d) if r[1] > z - w / 2 and r[0] < z + w / 2]
-    lo = max([r[3] for r in clear] + [BODY_BOTTOM]) + 0.12
-    hi = top - 0.4
-    h = min(1.6, hi - lo)
-    y = min(max(top - 1.55, lo + h / 2), hi - h / 2)
-    stripes = (BODY_BOTTOM + 0.28 * (top - BODY_BOTTOM), 2 * half - 0.3)
+    h = min(1.6, 0.51 * span)
+    y = min(sill + 0.635 * span, eave - 0.3 - h / 2)
+    stripes = (sill + 0.317 * span, 2 * half - 0.3)
     return (z, y, w, h), stripes
 
 
@@ -140,9 +142,9 @@ def main():
     data_dir = os.path.join(MOD, "Data")
     placements, merges = {}, []
     boxcars, open_cars = [], []
-    for pack, (ident, top, half, door) in BOXCARS.items():
+    for pack, (ident, sill, eave, half, door) in BOXCARS.items():
         d = definition(pack)
-        herald, stripes = boxcar_layout(pack, top, half, door, d)
+        herald, stripes = boxcar_layout(sill, eave, half, door)
         if ident == "rr/xm-1937-aar-40ft":
             herald, stripes = (3.6, 2.95, 3.4, 1.6), (1.95, 12.4)  # as approved in game
         placements[ident] = {"herald": herald, "stripes": stripes}

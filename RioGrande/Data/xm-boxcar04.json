@@ -15,7 +15,7 @@
         "transform": {
           "position": [
             1.544,
-            3.357,
+            2.857,
             3.58
           ],
           "rotation": [
@@ -47,7 +47,7 @@
         "transform": {
           "position": [
             -1.544,
-            3.357,
+            2.857,
             -3.58
           ],
           "rotation": [
@@ -79,7 +79,7 @@
         "transform": {
           "position": [
             1.544,
-            1.997,
+            1.852,
             0
           ],
           "rotation": [
@@ -111,7 +111,7 @@
         "transform": {
           "position": [
             -1.544,
-            1.997,
+            1.852,
             0
           ],
           "rotation": [

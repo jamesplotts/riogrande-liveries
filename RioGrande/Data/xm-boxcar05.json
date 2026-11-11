@@ -5,7 +5,7 @@
         "kind": "Decal",
         "size": [
           3.4,
-          1.211,
+          1.265,
           0.3
         ],
         "content": "Image",
@@ -15,7 +15,7 @@
         "transform": {
           "position": [
             1.386,
-            2.895,
+            2.568,
             3.215
           ],
           "rotation": [
@@ -37,7 +37,7 @@
         "kind": "Decal",
         "size": [
           3.4,
-          1.211,
+          1.265,
           0.3
         ],
         "content": "Image",
@@ -47,7 +47,7 @@
         "transform": {
           "position": [
             -1.386,
-            2.895,
+            2.568,
             -3.215
           ],
           "rotation": [
@@ -79,7 +79,7 @@
         "transform": {
           "position": [
             1.386,
-            1.812,
+            1.806,
             0
           ],
           "rotation": [
@@ -111,7 +111,7 @@
         "transform": {
           "position": [
             -1.386,
-            1.812,
+            1.806,
             0
           ],
           "rotation": [

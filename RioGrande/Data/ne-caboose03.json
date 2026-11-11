@@ -4,8 +4,8 @@
       "rgw-herald-1": {
         "kind": "Decal",
         "size": [
-          2.5,
-          0.45,
+          2.4,
+          0.42,
           0.3
         ],
         "content": "Image",
@@ -15,8 +15,8 @@
         "transform": {
           "position": [
             1.48,
-            2.25,
-            0.42
+            1.45,
+            0.0
           ],
           "rotation": [
             0,
@@ -36,8 +36,8 @@
       "rgw-herald-2": {
         "kind": "Decal",
         "size": [
-          2.5,
-          0.45,
+          2.4,
+          0.42,
           0.3
         ],
         "content": "Image",
@@ -47,8 +47,8 @@
         "transform": {
           "position": [
             -1.48,
-            2.25,
-            -0.42
+            1.45,
+            -0.0
           ],
           "rotation": [
             0,
@@ -68,8 +68,8 @@
       "rgw-main-herald-1": {
         "kind": "Decal",
         "size": [
-          2.5,
-          0.45,
+          2.2,
+          0.34,
           0.3
         ],
         "content": "Image",
@@ -79,8 +79,8 @@
         "transform": {
           "position": [
             1.48,
-            2.25,
-            0.42
+            2.97,
+            0.0
           ],
           "rotation": [
             0,
@@ -100,8 +100,8 @@
       "rgw-main-herald-2": {
         "kind": "Decal",
         "size": [
-          2.5,
-          0.45,
+          2.2,
+          0.34,
           0.3
         ],
         "content": "Image",
@@ -111,8 +111,8 @@
         "transform": {
           "position": [
             -1.48,
-            2.25,
-            -0.42
+            2.97,
+            -0.0
           ],
           "rotation": [
             0,

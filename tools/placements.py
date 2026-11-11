@@ -55,8 +55,8 @@ TANKS = {
 CABOOSES = {
     "ne-caboose01": ("rr/ne-caboose01", (0.0, 1.95, 3.0, 0.6), 1.42),
     "ne-caboose02": ("rr/ne-caboose02", (0.0, 1.75, 2.6, 0.6), 1.48),
-    # Between its windows: one side has an extra window just off centre.
-    "ne-caboose03": ("rr/ne-caboose03", (0.42, 2.25, 2.5, 0.45), 1.48),
+    # Its windows come down to just over the road number, so under the number.
+    "ne-caboose03": ("rr/ne-caboose03", (0.0, 1.45, 2.4, 0.42), 1.48),
     # Under the windows, above the road numbers.
     "ne-usra-wood": ("rr/ne-usra-wood", (0.0, 1.7, 3.6, 0.5), 1.41),
 }
@@ -64,7 +64,7 @@ CABOOSES = {
 CABOOSE_MAIN_HERALD = {
     "ne-caboose01": (0.0, 2.45, 3.0, 0.55),
     "ne-caboose02": (0.0, 2.1, 2.6, 0.5),
-    "ne-caboose03": (0.42, 2.25, 2.5, 0.45),
+    "ne-caboose03": (0.0, 2.97, 2.2, 0.34),  # over the windows: the stripes are under the number
     "ne-usra-wood": (0.0, 2.88, 2.6, 0.36),  # the letterboard over the windows
 }
 # The Main Line cabooses' four stripes: (centre height, length). Under the windows and clear of

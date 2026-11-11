@@ -145,15 +145,15 @@ PROSPECTOR_BORDER = 0.035  # the thin black line between the gold and the silver
 def _prospector_roof(zone, used, x, y, z, cab=None, edge=1.4):
     """The silver roof above the grilles, edged in a thin black line. On the A unit the gold
     cab roof comes back over it: `cab` is (z at the roof's centreline, z at its sides, which is
-    the cab door's rear edge), the division bowing forward between them."""
+    the cab door's rear edge), the division running straight in from each side to a V on the centreline."""
     w = PROSPECTOR_BORDER
     if cab is None:
         behind, border = np.ones(y.shape, bool), np.zeros(y.shape, bool)
     else:
         centre, sides = cab
         k = np.clip(x / edge, 0, 1)
-        division = centre - (centre - sides) * k * k
-        ahead = (division - z) * np.sqrt(1 + (2 * (centre - sides) * k / edge) ** 2) ** -1
+        division = centre - (centre - sides) * k
+        ahead = (division - z) / np.sqrt(1 + ((centre - sides) / edge) ** 2)
         behind = ahead > 0
         border = behind & (ahead < w) & (y > PROSPECTOR_ROOF)
     border |= behind & (np.abs(y - PROSPECTOR_ROOF) < w / 2)

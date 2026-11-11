@@ -515,14 +515,14 @@
     {
       "identifier": "jamesplotts/rgw-f7a-freight",
       "metadata": {
-        "name": "Rio Grande Broadway Limited",
+        "name": "Rio Grande Prototype",
         "description": "Black and orange, as on Broadway Limited's D&RGW F7 models: orange stripes, orange nose and cab with black wings and whiskers",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande Broadway Limited",
+        "name": "Rio Grande Prototype",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/ld-f7a"
@@ -656,14 +656,14 @@
     {
       "identifier": "jamesplotts/rgw-f7b-freight",
       "metadata": {
-        "name": "Rio Grande Broadway Limited",
+        "name": "Rio Grande Prototype",
         "description": "Black and orange, as on Broadway Limited's D&RGW F7 models: orange stripes, orange nose and cab with black wings and whiskers",
         "tags": [],
         "credits": "jamesplotts"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Rio Grande Broadway Limited",
+        "name": "Rio Grande Prototype",
         "reportingMark": "D&RGW",
         "carIdentifiers": [
           "rr/ld-f7b"

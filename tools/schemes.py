@@ -260,24 +260,27 @@ SW1_CAB = (1.49, -4.07, 4.23)  # half-width, rear face z, top
 SW1_PITCH = 0.24  # one gold and one black stripe, measured up the side
 
 
-def _end_stripes(x, y, z, half, end, top, band, face, sign):
+def _end_stripes(x, y, z, half, end, top, band, face, sign, across_from=None):
     """Stripes on the corners of the end at `end` (sign +1 front, -1 rear), `band` back
-    along the sides and `face` in across the end face."""
+    along the sides and `face` in across the end face; above `across_from` they run right
+    across the end and its top, meeting at the centreline in Vs."""
     along = np.clip(sign * (end - z), 0, None)  # back along the side from the end
     across = np.clip(half - x, 0, None)  # in across the end face from the corner
     phase = (y + along + across) / SW1_PITCH
     stripe = (phase % 1) < 0.5
     # Not the low step boxes standing out past the end.
-    near = (along < band) & (across < face) & (sign * (z - end) < 0.03)
+    wide = (across < face) if across_from is None else (across < face) | (y > across_from)
+    near = (along < band) & wide & (sign * (z - end) < 0.03)
     return stripe & near
 
 
-def sw1_rio(pos, used, band=(0.62, 0.36), face=(0.26, 0.22)):
+def sw1_rio(pos, used, band=(0.62, 0.36), face=(0.26, 0.22), grille_top=2.92):
     x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
     hw, front, htop = SW1_HOOD
     cw, rear, ctop = SW1_CAB
     hood = z > -2.1
-    gold = hood & _end_stripes(x, y, z, hw, front, htop + 0.02, band[0], face[0], 1) & (y > 1.32)
+    gold = hood & _end_stripes(x, y, z, hw, front, htop + 0.02, band[0], face[0], 1, grille_top) & (y > 1.32)
+    gold &= ~hood | (y < htop + 0.05)  # not the bell stand on the roof
     gold |= ~hood & _end_stripes(x, y, z, cw, rear, ctop, band[1], face[1], -1) & (y > 1.32)
     zone = np.zeros(x.shape, np.uint8)
     zone[used & gold] = 3

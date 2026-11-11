@@ -93,6 +93,10 @@ PROSPECTOR_SCRIPT = {"rr/ld-f7a": (2.39, 2.10, 2.6, 0.47)}
 # style for them, so the Prospector blacks them with a decal.
 GRILLES = {"rr/ld-f7a": (-1.55, 10.80), "rr/ld-f7b": (0.0, 13.90)}
 GRILLE_Y, GRILLE_H, GRILLE_X = 3.353, 0.66, 1.55
+# The GP9's early scheme: the flying "Rio Grande" on the long hood's orange panel (tools/schemes.py
+# GP9_PANEL), on both sides at the same place, and across its short hood's orange front, under
+# the number boards. (z, y, w, h) and the hood side's X.
+GP9 = {"rr/ld-gp9": ("ld-gp9", (-4.0, 3.125, 3.2, 0.42), 0.93, (1.0, 0.22, 3.37, 7.28))}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
 
@@ -251,6 +255,12 @@ def main():
             comps["rgw-prospector-script-1"] = decal("Rio Grande Prospector Script 1", "rgwProspectorScript", [w, h, 0.3], [x, y, z], RIGHT)
             comps["rgw-prospector-script-2"] = decal("Rio Grande Prospector Script 2", "rgwProspectorScript", [w, h, 0.3], [-x, y, z], LEFT)
         tanks.append((pack, ident, None, comps))
+    for ident, (pack, (z, y, w, h), x, (nw, nh, ny, nz)) in GP9.items():
+        tanks.append((pack, ident, None, {
+            "rgw-gp9-script-1": decal("Rio Grande GP9 Script 1", "rgwGp9Script", [w, h, 0.3], [x, y, z], RIGHT),
+            "rgw-gp9-script-2": decal("Rio Grande GP9 Script 2", "rgwGp9Script", [w, h, 0.3], [-x, y, z], LEFT),
+            "rgw-gp9-nose-script": decal("Rio Grande GP9 Nose Script", "rgwGp9NoseScript", [nw, nh, 0.4], [0, ny, nz], FRONT),
+        }))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older
@@ -288,7 +298,7 @@ def main():
     with open(path) as f:
         info = json.load(f)
     packs = []
-    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()}):
+    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()} | {g[0] for g in GP9.values()}):
         with open(os.path.join(PACKS, pack, "Info.json")) as f:
             packs.append(json.load(f)["identifier"])
     info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs

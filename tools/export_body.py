@@ -1,9 +1,10 @@
 """Writes a game car's paintable body (the submeshes using a given material) as an OBJ with
 its texture coordinates, in the car's frame (as decals are placed), to preview paint maps on it in Blender.
 
-    .venv/bin/python tools/export_body.py <pack dir> <prefab> <material substring> <out.obj>
+    .venv/bin/python tools/export_body.py <pack dir> <prefab>[,<prefab>...] <material substring> <out.obj>
 
-Only the most detailed LOD is kept.
+Only the most detailed LOD is kept. Further prefabs (the GP9's hood options, which the game hangs
+on the car at its origin) are added in the same frame.
 """
 import os
 import re
@@ -69,12 +70,14 @@ def main(pack, prefab, material_key, out):
         for ch in t.m_Children:
             walk(ch.read(), m)
 
-    root = root_transform(env, prefab)
-    walk(root, np.eye(4))
-    # The game places a model at the car's origin whatever its root's own offset (the F7A's
-    # root sits at (-5.28, 0.32, 0.81)), so drop it: positions are in the car's frame.
-    p = root.m_LocalPosition
-    verts = (np.array(verts) - [p.x, p.y, p.z]).tolist() if verts else verts
+    for name in prefab.split(","):
+        root = root_transform(env, name)
+        start = len(verts)
+        walk(root, np.eye(4))
+        # The game places a model at the car's origin whatever its root's own offset (the F7A's
+        # root sits at (-5.28, 0.32, 0.81)), so drop it: positions are in the car's frame.
+        p = root.m_LocalPosition
+        verts[start:] = (np.array(verts[start:]) - [p.x, p.y, p.z]).tolist() if len(verts) > start else []
     with open(out, "w") as f:
         # Unity is left-handed (X right, Y up, Z forward); write Blender's right-handed
         # Z-up frame: x, z, y with the winding reversed.

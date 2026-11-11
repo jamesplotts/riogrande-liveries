@@ -1,0 +1,102 @@
+{
+  "definition": {
+    "components": {
+      "rgw-gp9-script-1": {
+        "kind": "Decal",
+        "size": [
+          3.2,
+          0.42,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwGp9Script",
+        "name": "Rio Grande GP9 Script 1",
+        "transform": {
+          "position": [
+            0.93,
+            3.125,
+            -4.0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-gp9-script-2": {
+        "kind": "Decal",
+        "size": [
+          3.2,
+          0.42,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwGp9Script",
+        "name": "Rio Grande GP9 Script 2",
+        "transform": {
+          "position": [
+            -0.93,
+            3.125,
+            -4.0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-gp9-nose-script": {
+        "kind": "Decal",
+        "size": [
+          1.0,
+          0.22,
+          0.4
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwGp9NoseScript",
+        "name": "Rio Grande GP9 Nose Script",
+        "transform": {
+          "position": [
+            0,
+            3.37,
+            7.28
+          ],
+          "rotation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      }
+    }
+  }
+}

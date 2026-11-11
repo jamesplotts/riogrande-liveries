@@ -903,6 +903,95 @@
           }
         }
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-gp9-black-orange",
+      "metadata": {
+        "name": "Rio Grande Black and Orange",
+        "description": "The D&RGW GP9s' first scheme, as on 5901 in 1959-61.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Black and Orange",
+        "reportingMark": "",
+        "carTypeFilter": "",
+        "carIdentifiers": [
+          "rr/ld-gp9"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "1A1A1A",
+            "color1": "F0A020",
+            "color2": "1A1A1A",
+            "color3": "1A1A1A",
+            "customize-color": "Black",
+            "customize-color1": "Orange"
+          },
+          "Renderer.gp9PaintBody": {
+            "image": "jamesplotts/rgw-gp9-early.png"
+          },
+          "Renderer.underframe": {
+            "color": "1A1A1A"
+          },
+          "Renderer.truck": {
+            "color": "1A1A1A"
+          },
+          "Renderer.grabirons": {
+            "color": "1A1A1A"
+          },
+          "Renderer.handrails": {
+            "color": "F0A020"
+          },
+          "Renderer.grabirons.endrails": {
+            "color": "1A1A1A"
+          },
+          "Renderer.pilot": {
+            "color": "1A1A1A"
+          },
+          "Renderer.bell": {
+            "color": "metallic(#101010, 0.65, 0.6)"
+          },
+          "Renderer.numberBoard": {
+            "color": "#000000"
+          },
+          "Renderer.interior": {
+            "color": "#898989"
+          },
+          "Renderer.cab": {
+            "color": "#FFFFFF"
+          },
+          "Renderer.gp9ControlStand": {
+            "color": "#FFFFFF"
+          },
+          "Renderer.body.gp9WindowTrim": {
+            "color": "1A1A1A"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.roadNumber": {
+            "color": "F0A020"
+          },
+          "Decal.roadNumber.cabNumber": {
+            "color": "F0A020"
+          },
+          "Decal.roadNumber.numberBoard": {
+            "color": "#FFFFFF"
+          },
+          "Decal.rgwGp9Script": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "1A1A1A",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwGp9NoseScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "1A1A1A"
+          }
+        },
+        "components": {}
+      }
     }
   ]
 }

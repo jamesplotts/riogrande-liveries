@@ -209,3 +209,45 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     nz, ny = number
     zone[nose & (np.abs(z - nz) < box[0]) & (np.abs(y - ny) < box[1]) & (x > 0.9)] = 2
     return zone
+
+
+# The D&RGW GP9s' first scheme (5901 at Denver in 1959 and Salt Lake City in 1961): black, with
+# three orange stripes split by thin black lines and an orange stripe along the hood's foot, two
+# thin orange lines higher up, an orange panel for the "Rio Grande" on the long hood, and an
+# orange short hood front that the black fields wrap on to and end in rounded ends. Heights in
+# metres, scaled off the photos against the hood's height. Zone 1 is orange.
+GP9_STRIPES = [(2.39, 2.51), (2.21, 2.35), (2.01, 2.16), (1.57, 1.74)]
+GP9_LINES = [(3.24, 3.30), (3.73, 3.79)]
+# The black between the orange that runs on to the short hood front: the field under the lower
+# thin line, the two thin lines between the stripes and the band above the bottom stripe.
+GP9_BLACK = [(2.51, 3.24), (2.35, 2.39), (2.16, 2.21), (1.74, 2.01)]
+GP9_PANEL = ((-5.8, -2.2), (2.85, 3.40))  # z, y of the long hood's lettering panel
+GP9_CAB = (2.70, 4.74)  # the cab's rear and front walls
+
+
+def gp9_early(pos, used, front=7.28, corner_from=1.39, face=0.47, wrap_end=0.6, face_top=3.58):
+    x, y, z, half, nose_start = _frame(pos, used)
+    zone = np.zeros(y.shape, np.uint8)
+    cab = (z > GP9_CAB[0]) & (z < GP9_CAB[1])
+    side = np.where(cab, x > 1.45, x > 0.85)
+    orange = _in(y, GP9_STRIPES + GP9_LINES)
+    (pz0, pz1), (py0, py1) = GP9_PANEL
+    orange |= (z > pz0) & (z < pz1) & (y > py0) & (y < py1)
+    zone[used & side & orange] = 1
+
+    # The short hood's front: measured around it from the centre of the face, along the face and
+    # back along the side. Forward of where the side turns, it is orange below a top edge that
+    # rises from the lower thin line to under the number boards, except for the black fields,
+    # which come round the corner and end in rounded ends.
+    hood = used & (z > GP9_CAB[1]) & (x < 0.95)
+    q = x + np.clip(front - z, 0, None)
+    top = GP9_LINES[0][1] + (face_top - GP9_LINES[0][1]) * np.clip((corner_from - q) / (corner_from - face), 0, 1)
+    black = np.zeros(y.shape, bool)
+    for lo, hi in GP9_BLACK:
+        c, r = (lo + hi) / 2, (hi - lo) / 2
+        black |= (y >= lo) & (y < hi) & (q > wrap_end + r - np.sqrt(np.clip(r * r - (y - c) ** 2, 0, None)))
+    nose = hood & (q < corner_from)
+    zone[nose] = 0
+    zone[nose & (y < top) & ~black] = 1
+    zone[nose & _in(y, GP9_STRIPES)] = 1
+    return zone

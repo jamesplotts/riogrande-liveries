@@ -251,19 +251,14 @@ def single_stripe_a(pos, used):
     return zone
 
 
-def _nose_top_silver(zone, pos, used, start=6.15, front=(7.05, 7.30), width=1.2, depth=0.18):
-    """The top of the nose silver, from the windshield's foot forward to behind the top headlight,
-    leaving a rim of gold on the nose's shoulders: the surface within `depth` of the nose top's
-    height at the centreline. Its front edge curves forward at the sides, round the headlight."""
+def _nose_top_silver(zone, pos, used, start=5.85, cut=3.2, width=1.45, lamp=(3.25, 0.36, 7.1)):
+    """The top of the nose silver: everything on it above `cut` from the windshields' foot
+    forward, which, as the nose rounds off, curves back toward the cab at the sides and leaves
+    a rim of gold along its edges; the top headlight's housing (centred `lamp[0]` up, `lamp[1]`
+    round, forward of `lamp[2]`) stays gold."""
     x, y, z, half, nose_start = _frame(pos, used)
-    centre = used & (x < 0.1) & (z > start) & (z < front[1] + 0.1)
-    bins = np.arange(start, front[1] + 0.1, 0.05)
-    tops = [y[centre & (np.abs(z - b) < 0.025)].max() if (centre & (np.abs(z - b) < 0.025)).any() else np.nan
-            for b in bins]
-    ok = ~np.isnan(tops)
-    top = np.interp(z, bins[ok], np.array(tops)[ok])
-    edge = front[0] + (front[1] - front[0]) * np.clip((x - 0.15) / 0.5, 0, 1)
-    zone[used & (z > start) & (z < edge) & (x < width) & (y > top - depth)] = 1
+    housing = (np.hypot(x, y - lamp[0]) < lamp[1]) & (z > lamp[2])
+    zone[used & (z > start) & (y > cut) & (y < 3.66) & (x < width) & ~housing] = 1
 
 
 def single_stripe_b(pos, used):

@@ -63,10 +63,10 @@
         "parent": null,
         "enabled": true
       },
-      "Left Lettering": {
+      "left-lettering": {
         "styleClass": "lettering, railroadName, rgwGameName"
       },
-      "Right Lettering": {
+      "right-lettering": {
         "styleClass": "lettering, railroadName, rgwGameName"
       }
     },

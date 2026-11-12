@@ -4,8 +4,8 @@
       "rgw-letterboard-1": {
         "kind": "Decal",
         "size": [
-          19.0,
-          0.75,
+          21.0,
+          0.9,
           0.1
         ],
         "content": "RailroadName",
@@ -35,8 +35,8 @@
       "rgw-letterboard-2": {
         "kind": "Decal",
         "size": [
-          19.0,
-          0.75,
+          21.0,
+          0.9,
           0.1
         ],
         "content": "RailroadName",

@@ -116,13 +116,13 @@ GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.0, 0.17, 3.26, 
 # (tagged rgwGameName) are blanked; the heavyweights list their components, which the game keys
 # by their names slugged ("Left Lettering" is left-lettering). identifier: (pack dir, the game's letterboard decals, our
 # length, height, y, side X): the y and X as the game's, the length close to the car's ends and
-# the height about a quarter more than the game's, for bigger letters.
+# the height about half again the game's, for bigger letters.
 PASSENGER = {
-    "rr/pb-pullman-lw-wood-19xx": ("pb-pullman-lw-wood-19xx", ("left-decal", "right-decal"), 18.0, 0.62, 3.189, 1.54),
-    "rr/pb-pullman-heavyweight-early": ("pb-pullman-heavyweight-early", ("left-lettering", "right-lettering"), 21.0, 0.9, 3.159, 1.544),
-    "rr/pbo-pullman-heavyweight-early": ("pb-pullman-heavyweight-early", ("left-lettering", "right-lettering"), 21.0, 0.9, 3.159, 1.544),
-    "rr/pb-osgbrad-lightweight-steel-1915": ("pb-osgbrad-lightweight-steel-1915", ("left-decal-lettering", "right-decal-lettering"), 22.0, 0.55, 3.25, 1.555),
-    "rr/cbs-baggage01": ("cbs-baggage01", ("lettering-1", "lettering"), 17.0, 0.45, 3.162, 1.519),
+    "rr/pb-pullman-lw-wood-19xx": ("pb-pullman-lw-wood-19xx", ("left-decal", "right-decal"), 19.0, 0.75, 3.189, 1.54),
+    "rr/pb-pullman-heavyweight-early": ("pb-pullman-heavyweight-early", ("left-lettering", "right-lettering"), 22.0, 1.08, 3.159, 1.544),
+    "rr/pbo-pullman-heavyweight-early": ("pb-pullman-heavyweight-early", ("left-lettering", "right-lettering"), 22.0, 1.08, 3.159, 1.544),
+    "rr/pb-osgbrad-lightweight-steel-1915": ("pb-osgbrad-lightweight-steel-1915", ("left-decal-lettering", "right-decal-lettering"), 23.0, 0.66, 3.25, 1.555),
+    "rr/cbs-baggage01": ("cbs-baggage01", ("lettering-1", "lettering"), 18.0, 0.54, 3.162, 1.519),
 }
 SW1 = {"rr/ld-sw1": ("ld-sw1", (0.6, 2.2, 2.3, 0.42), 1.05, (-3.06, 1.99, 0.8, 0.09), 1.5, (0.9, 0.46, 1.61, 4.88))}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.

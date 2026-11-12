@@ -179,7 +179,7 @@ namespace RioGrande
     // and come out wider than they are tall.
     internal static class FontModifiers
     {
-        public const float Wide = 1.6f;
+        public const float Wide = 1.4f;
 
         public static string Base(string family, out bool bold, out bool wide)
         {

@@ -10,6 +10,8 @@
     <GameAssembly Include="Core" />
     <GameAssembly Include="UnityEngine" />
     <GameAssembly Include="UnityEngine.CoreModule" />
+    <GameAssembly Include="Unity.TextMeshPro" />
+    <GameAssembly Include="KeyValue.Runtime" />
   </ItemGroup>
 
   <ItemGroup>

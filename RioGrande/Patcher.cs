@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Effects.Decals;
 using HarmonyLib;
 using Model.ComponentBuilders;
+using TMPro;
 using UnityEngine;
 
 namespace RioGrande
@@ -168,6 +169,50 @@ namespace RioGrande
                 __result = null;  // the decal's own content: the road number
             else if (style == null)
                 __result = "";
+        }
+    }
+
+    // Bold decal text. The game's text style has no weight, only a font family, so a family
+    // named "<family>-bold" (as our GP9 cab numbers use) draws in that family, bolded.
+    // The style's family check knows only the game's families: let a known one with the bold
+    // suffix through.
+    [HarmonyPatch(typeof(DecalComponentBuilder), "GetStyleFontFamily")]
+    internal static class BoldFontFamilyPatch
+    {
+        private static bool Prefix(RollingStock.CarStyle style, string styleClass, string decalId, ref string __result)
+        {
+            if (style == null)
+                return true;
+            var value = style.ResolveProperty("Decal", styleClass, decalId, "font-family");
+            string family = value.IsNull ? null : value.StringValue;
+            if (family == null || !family.EndsWith(BoldFontPatch.Suffix)
+                || !RollingStock.CarStyle.IsKnownFontFamily(family.Substring(0, family.Length - BoldFontPatch.Suffix.Length)))
+                return true;
+            __result = family;
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(CanvasDecalRenderer), "ApplyFontFamily")]
+    internal static class BoldFontPatch
+    {
+        public const string Suffix = "-bold";
+        private static readonly Dictionary<TMP_Text, FontStyles> Defaults = new Dictionary<TMP_Text, FontStyles>();
+
+        private static void Prefix(TMP_Text label, ref DecalTextStyle textStyle, out bool __state)
+        {
+            if (!Defaults.ContainsKey(label))
+                Defaults[label] = label.fontStyle;
+            string family = textStyle.FontFamily;
+            __state = family != null && family.EndsWith(Suffix);
+            if (__state)
+                textStyle = new DecalTextStyle(textStyle.FontSize, family.Substring(0, family.Length - Suffix.Length), textStyle.TextAlign);
+        }
+
+        private static void Postfix(TMP_Text label, bool __state)
+        {
+            // The renderer reuses its label for every decal, so set the weight each time.
+            label.fontStyle = __state ? Defaults[label] | FontStyles.Bold : Defaults[label];
         }
     }
 }

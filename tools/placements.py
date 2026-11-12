@@ -91,7 +91,7 @@ PROSPECTOR_SCRIPT = {"rr/ld-f7a": (2.39, 2.10, 2.6, 0.47)}
 # The single stripe units' "Rio Grande", low on the side and down in the gold panel that breaks
 # the stripe (tools/schemes.py SINGLE_STRIPE_FIELD), its front end just past the front
 # porthole, about a door's width behind the cab door, as on 5544.
-SINGLE_STRIPE_SCRIPT = {"rr/ld-f7a": (1.40, 1.98, 3.1, 0.56)}
+SINGLE_STRIPE_SCRIPT = {"rr/ld-f7a": (1.40, 2.07, 3.1, 0.56)}
 # The side grilles above the portholes, from the rear to just behind the cab on the A unit and
 # the full length on the B: (z centre, length). They're the same on both sides. The game has no
 # style for them, so the Prospector blacks them with a decal.

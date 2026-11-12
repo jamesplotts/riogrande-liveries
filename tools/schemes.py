@@ -154,7 +154,7 @@ def _prospector_slats(zone, used, x, y, z, unit):
     zone[used & (x > 0.6) & (y > lo) & (y < hi) & (np.abs(z - centre) < length / 2)] = 3
 
 
-def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28):
+def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28, roof_zone=1):
     """The silver roof above the grilles, edged in a thin black line. On the A unit the gold
     cab roof comes back over it: `cab` is (z at the roof's centreline, z where it meets the
     grille line, the cab door's rear edge). The division runs in a straight line from each grille
@@ -171,14 +171,14 @@ def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28):
         behind = ahead > 0
         border = behind & (ahead < w) & (y > PROSPECTOR_ROOF)
     border |= behind & (np.abs(y - PROSPECTOR_ROOF) < w / 2)
-    zone[used & behind & (y > PROSPECTOR_ROOF)] = 1
+    zone[used & behind & (y > PROSPECTOR_ROOF)] = roof_zone
     zone[used & border] = 2
 
 
-def prospector_b(pos, used, lines=PROSPECTOR_LINES):
+def prospector_b(pos, used, lines=PROSPECTOR_LINES, roof_zone=1):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
-    _prospector_roof(zone, used, x, y, z)
+    _prospector_roof(zone, used, x, y, z, roof_zone=roof_zone)
     zone[used & (y < PROSPECTOR_SILVER_TOP)] = 1
     zone[used & _in(y, lines) & (x > half - 0.25)] = 2
     _prospector_slats(zone, used, x, y, z, "b")
@@ -186,12 +186,13 @@ def prospector_b(pos, used, lines=PROSPECTOR_LINES):
 
 
 def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
-                 number=(6.99, 2.6), box=(0.42, 0.2), lines=PROSPECTOR_LINES, field=GOLD_FIELD, break_all=False):
+                 number=(6.99, 2.6), box=(0.42, 0.2), lines=PROSPECTOR_LINES, field=GOLD_FIELD, break_all=False,
+                 field_line=0.0, roof_zone=1):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     side = x > half - 0.25
     body = used & (z <= cab_rear)
-    _prospector_roof(zone, used, x, y, z, cab_roof)
+    _prospector_roof(zone, used, x, y, z, cab_roof, roof_zone=roof_zone)
     zone[body & (y < PROSPECTOR_SILVER_TOP)] = 1
     field = (z >= field[0]) & (z <= field[1])
     # The herald's field breaks the top three lines; the bottom one runs on under it (unless
@@ -199,6 +200,8 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     broken = lines if break_all else lines[:-1]
     zone[body & side & _in(y, broken) & ~field] = 2
     zone[body & side & _in(y, lines[len(broken):])] = 2
+    # A thin black line `field_line` deep along the top of the silver, under the field.
+    zone[body & side & field & (y >= PROSPECTOR_SILVER_TOP) & (y < PROSPECTOR_SILVER_TOP + field_line)] = 2
 
     nose = used & (z > cab_rear)
     p = z + np.clip(corner - x, 0, None)  # measured around the nose: along the side, then across
@@ -231,19 +234,23 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
 # deeper line in place of its four, so gold over silver split by one black stripe that runs down the nose to
 # its V on the centreline, the same silver roof and nose ends, and black grilles. Under the
 # "Rio Grande" on the A unit's sides a gold panel breaks the stripe, the script sitting down in
-# it: the panel runs a little past the script's ends (tools/placements.py SINGLE_STRIPE_SCRIPT).
+# it: the panel runs a little past the script's ends (tools/placements.py SINGLE_STRIPE_SCRIPT),
+# with a thin black line along the top of the silver under it. The roof is black where the
+# Prospector's is silver (zone 2, the stripe's black).
 # The stripe is twice the depth of a Prospector line: 0.17 m (scaled off the reference against
 # the porthole), on the silver.
 SINGLE_STRIPE = [(PROSPECTOR_SILVER_TOP, PROSPECTOR_SILVER_TOP + 0.17)]
 SINGLE_STRIPE_FIELD = (-0.20, 3.00)
+SINGLE_STRIPE_FIELD_LINE = 0.05
 
 
 def single_stripe_a(pos, used):
-    return prospector_a(pos, used, lines=SINGLE_STRIPE, field=SINGLE_STRIPE_FIELD, break_all=True)
+    return prospector_a(pos, used, lines=SINGLE_STRIPE, field=SINGLE_STRIPE_FIELD, break_all=True,
+                        field_line=SINGLE_STRIPE_FIELD_LINE, roof_zone=2)
 
 
 def single_stripe_b(pos, used):
-    return prospector_b(pos, used, lines=SINGLE_STRIPE)
+    return prospector_b(pos, used, lines=SINGLE_STRIPE, roof_zone=2)
 
 
 # The D&RGW GP9s' first scheme (5901 at Denver in 1959 and Salt Lake City in 1961): black, with

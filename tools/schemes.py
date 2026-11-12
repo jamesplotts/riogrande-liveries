@@ -186,17 +186,19 @@ def prospector_b(pos, used, lines=PROSPECTOR_LINES):
 
 
 def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
-                 number=(6.99, 2.6), box=(0.42, 0.2), lines=PROSPECTOR_LINES):
+                 number=(6.99, 2.6), box=(0.42, 0.2), lines=PROSPECTOR_LINES, field=GOLD_FIELD, break_all=False):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     side = x > half - 0.25
     body = used & (z <= cab_rear)
     _prospector_roof(zone, used, x, y, z, cab_roof)
     zone[body & (y < PROSPECTOR_SILVER_TOP)] = 1
-    field = (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1])
-    # The herald's field breaks the top three lines; the bottom one runs on under it.
-    zone[body & side & _in(y, lines[:-1]) & ~field] = 2
-    zone[body & side & _in(y, lines[-1:])] = 2
+    field = (z >= field[0]) & (z <= field[1])
+    # The herald's field breaks the top three lines; the bottom one runs on under it (unless
+    # `break_all`, when the field breaks every line).
+    broken = lines if break_all else lines[:-1]
+    zone[body & side & _in(y, broken) & ~field] = 2
+    zone[body & side & _in(y, lines[len(broken):])] = 2
 
     nose = used & (z > cab_rear)
     p = z + np.clip(corner - x, 0, None)  # measured around the nose: along the side, then across
@@ -227,12 +229,15 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
 
 # The D&RGW's later single stripe F-units (as on 5544 and its B units): the Prospector without
 # its top three lines, so gold over silver split by one black stripe that runs down the nose to
-# its V on the centreline, the same silver roof and nose ends, and black grilles.
+# its V on the centreline, the same silver roof and nose ends, and black grilles. Under the
+# "Rio Grande" on the A unit's sides a gold panel breaks the stripe, the script sitting down in
+# it: the panel runs a little past the script's ends (tools/placements.py SINGLE_STRIPE_SCRIPT).
 SINGLE_STRIPE = PROSPECTOR_LINES[-1:]
+SINGLE_STRIPE_FIELD = (-0.20, 3.00)
 
 
 def single_stripe_a(pos, used):
-    return prospector_a(pos, used, lines=SINGLE_STRIPE)
+    return prospector_a(pos, used, lines=SINGLE_STRIPE, field=SINGLE_STRIPE_FIELD, break_all=True)
 
 
 def single_stripe_b(pos, used):

@@ -133,7 +133,7 @@ def bumblebee_a(pos, used, cab_rear=4.69, lines=((7.51, 2.0), (7.38, 1.67)), str
 
 # The D&RGW "Prospector" passenger F-units (as on 5521 at Glenwood Springs): aspen gold
 # sides, silver roof and lower sides, four black lines under the portholes that run down the
-# nose to meet in a point on its centreline. Zones: 0 gold, 1 silver, 2 black.
+# nose to meet in a point on its centreline. Zones: 0 gold, 1 silver, 2 black, 3 the grilles (flat black).
 PROSPECTOR_CENTRES = [2.30, 2.10, 1.90, 1.70]
 PROSPECTOR_WIDTH = 0.09
 PROSPECTOR_LINES = [(c - PROSPECTOR_WIDTH / 2, c + PROSPECTOR_WIDTH / 2) for c in PROSPECTOR_CENTRES]
@@ -142,7 +142,8 @@ PROSPECTOR_ROOF = 3.72  # the grille openings' top edge; the grilles are black d
 PROSPECTOR_BORDER = 0.035  # the thin black line between the gold and the silver roof
 # The side grilles' openings, along the car as the black grille decals cover them
 # (tools/placements.py GRILLES: centre and length). The decals fade out on the louvres'
-# slanted slats, so the slats and the louvres set back behind them are painted black here too.
+# slanted slats, so the slats and the louvres set back behind them are painted here too, in
+# zone 3 (color3), which the scheme sets to a flat black apart from the glossy black lines.
 PROSPECTOR_GRILLES = {"a": (-1.55, 10.80), "b": (0.0, 13.90)}
 PROSPECTOR_GRILLE_Y = (3.03, 3.69)
 
@@ -150,7 +151,7 @@ PROSPECTOR_GRILLE_Y = (3.03, 3.69)
 def _prospector_slats(zone, used, x, y, z, unit):
     centre, length = PROSPECTOR_GRILLES[unit]
     lo, hi = PROSPECTOR_GRILLE_Y
-    zone[used & (x > 0.6) & (y > lo) & (y < hi) & (np.abs(z - centre) < length / 2)] = 2
+    zone[used & (x > 0.6) & (y > lo) & (y < hi) & (np.abs(z - centre) < length / 2)] = 3
 
 
 def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28):

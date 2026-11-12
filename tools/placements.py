@@ -80,7 +80,9 @@ CABOOSE_STRIPES = {
 # Locomotives: the flying Rio Grande on the side between the portholes, in place of the
 # game's railroad-name lettering. identifier: (pack dir, (z, y, w, h) on the +X side, decal X)
 LOCOS = {
-    "rr/ld-f7a": ("ld-f7", (0.3, 2.85, 4.8, 0.87), 1.5),
+    # Centred between the portholes (at -3.81 and 2.59 m, the same on both sides): the A unit
+    # isn't symmetric end to end, so its far side's herald isn't mirrored front to back.
+    "rr/ld-f7a": ("ld-f7", (-0.61, 2.85, 4.8, 0.87), 1.5),
     "rr/ld-f7b": ("ld-f7", (0.96, 2.85, 2.5, 0.46), 1.52),  # between its middle and front portholes
 }
 # In the gold field just behind the cab door ladder rail (tools/schemes.py GOLD_FIELD), on both
@@ -265,7 +267,7 @@ def main():
         placements[ident] = {"herald": herald}
         comps = {
             "rgw-herald-1": decal("Rio Grande Herald 1", "rgwHerald", [w, h, 0.3], [x, y, z], RIGHT),
-            "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, -z], LEFT),
+            "rgw-herald-2": decal("Rio Grande Herald 2", "rgwHerald", [w, h, 0.3], [-x, y, z if ident == "rr/ld-f7a" else -z], LEFT),
         }
         gz, gl = GRILLES[ident]
         comps["rgw-grilles-1"] = decal("Rio Grande Grilles 1", "rgwGrilles", [gl, GRILLE_H, 0.3], [GRILLE_X, GRILLE_Y, gz], RIGHT)

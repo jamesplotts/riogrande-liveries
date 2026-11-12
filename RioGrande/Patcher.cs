@@ -250,4 +250,25 @@ namespace RioGrande
             }
         }
     }
+
+    // The game draws decal text at about 12 pixels to a letter's height and no more than about
+    // 540 pixels across, which suits a car number but leaves a long letterboard (our passenger
+    // cars' run 15-19 m) blurred and ragged. Long decals get about PerMetre pixels to the metre,
+    // up to the text atlas's page width.
+    [HarmonyPatch(typeof(CanvasDecalRenderer), "CalculateTextureSize")]
+    internal static class LongTextResolutionPatch
+    {
+        private const float PerMetre = 110f;
+        private const int MaxWidth = 2048;  // TextAtlas.PageSize
+
+        private static void Postfix(Vector2 decalProjectorSize, ref (int width, int height) __result)
+        {
+            if (decalProjectorSize.x < 2.5f || decalProjectorSize.y <= 0f)
+                return;
+            int width = Mathf.Min(MaxWidth, Mathf.CeilToInt(decalProjectorSize.x * PerMetre));
+            if (width <= __result.width)
+                return;
+            __result = (width, Mathf.Max(8, Mathf.CeilToInt(width * decalProjectorSize.y / decalProjectorSize.x)));
+        }
+    }
 }

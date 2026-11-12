@@ -1115,7 +1115,9 @@
             "color": "F0A020"
           },
           "Decal.roadNumber.cabNumber": {
-            "color": "F0A020"
+            "color": "F0A020",
+            "font-size": "32",
+            "offset": "0 0.25"
           },
           "Decal.roadNumber.numberBoard": {
             "color": "#FFFFFF"

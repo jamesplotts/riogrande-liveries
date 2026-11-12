@@ -275,8 +275,22 @@ GP9_LINES = [(3.24, 3.30), (3.73, 3.79)]
 # The black between the orange that runs on to the short hood front: the field under the lower
 # thin line, the two thin lines between the stripes and the band above the bottom stripe.
 GP9_BLACK = [(2.51, 3.24), (2.35, 2.39), (2.16, 2.21), (1.74, 2.01)]
-GP9_PANEL = ((-5.8, -2.2), (2.85, 3.40))  # z, y of the long hood's lettering panel
+# z, y of the long hood's lettering panel: 2.9 m long, centred on the lower thin line.
+GP9_PANEL = ((-3.75, -0.85), (2.995, 3.545))
 GP9_CAB = (2.70, 4.74)  # the cab's rear and front walls
+
+
+def _texel_reach(y, used):
+    """Half of each texel's height on the body: how far past a band's edge it can still touch it."""
+    dy = np.zeros(y.shape)
+    for axis in (0, 1):
+        d = np.abs(np.diff(y, axis=axis))
+        ok = used & np.roll(used, -1, axis=axis)
+        ok = ok[:-1, :] if axis == 0 else ok[:, :-1]
+        d = np.where(ok & (d < 0.2), d, 0)  # not across a seam to another part of the body
+        pad = ((0, 1), (0, 0)) if axis == 0 else ((0, 0), (0, 1))
+        dy = np.maximum(dy, np.pad(d, pad))
+    return dy / 2
 
 
 def gp9_early(pos, used, front=7.28, corner_from=1.39, face=0.47, wrap_end=0.6, face_top=3.58):
@@ -284,7 +298,10 @@ def gp9_early(pos, used, front=7.28, corner_from=1.39, face=0.47, wrap_end=0.6, 
     zone = np.zeros(y.shape, np.uint8)
     cab = (z > GP9_CAB[0]) & (z < GP9_CAB[1])
     side = np.where(cab, x > 1.45, x > 0.85)
-    orange = _in(y, GP9_STRIPES + GP9_LINES)
+    # The thin lines are only a texel or two tall where the paint map is coarse (the middle of
+    # the long hood), so they take every texel they touch, or they break up there.
+    reach = _texel_reach(y, used)
+    orange = _in(y, GP9_STRIPES) | _in(y, [(lo - reach, hi + reach) for lo, hi in GP9_LINES])
     (pz0, pz1), (py0, py1) = GP9_PANEL
     orange |= (z > pz0) & (z < pz1) & (y > py0) & (y < py1)
     zone[used & side & orange] = 1

@@ -100,7 +100,7 @@ GRILLE_Y, GRILLE_H, GRILLE_X = 3.353, 0.66, 1.55
 # The GP9's early scheme: the flying "Rio Grande" on the long hood's orange panel (tools/schemes.py
 # GP9_PANEL), on both sides at the same place, and across its short hood's orange front, under
 # the number boards. (z, y, w, h) and the hood side's X.
-GP9 = {"rr/ld-gp9": ("ld-gp9", (-4.0, 3.125, 3.2, 0.42), 0.93, (1.0, 0.22, 3.37, 7.28))}
+GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.0, 0.22, 3.37, 7.28))}
 # The SW1 switcher scheme, after NW2 100 in 1963: the flying "Rio Grande" a little behind the
 # middle of the hood, "D&RGW" under the cab number, and the number low on the front, here on
 # the step box under the hood's front. The number's text is blank in the car's base style, so

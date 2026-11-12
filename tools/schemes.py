@@ -140,6 +140,17 @@ PROSPECTOR_LINES = [(c - PROSPECTOR_WIDTH / 2, c + PROSPECTOR_WIDTH / 2) for c i
 PROSPECTOR_SILVER_TOP = PROSPECTOR_LINES[-1][0]  # the silver runs up to the bottom line
 PROSPECTOR_ROOF = 3.72  # the grille openings' top edge; the grilles are black decals
 PROSPECTOR_BORDER = 0.035  # the thin black line between the gold and the silver roof
+# The side grilles' openings, along the car as the black grille decals cover them
+# (tools/placements.py GRILLES: centre and length). The decals fade out on the louvres'
+# slanted slats, so the slats and the louvres set back behind them are painted black here too.
+PROSPECTOR_GRILLES = {"a": (-1.55, 10.80), "b": (0.0, 13.90)}
+PROSPECTOR_GRILLE_Y = (3.03, 3.69)
+
+
+def _prospector_slats(zone, used, x, y, z, unit):
+    centre, length = PROSPECTOR_GRILLES[unit]
+    lo, hi = PROSPECTOR_GRILLE_Y
+    zone[used & (x > 0.6) & (y > lo) & (y < hi) & (np.abs(z - centre) < length / 2)] = 2
 
 
 def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28):
@@ -169,6 +180,7 @@ def prospector_b(pos, used):
     _prospector_roof(zone, used, x, y, z)
     zone[used & (y < PROSPECTOR_SILVER_TOP)] = 1
     zone[used & _in(y, PROSPECTOR_LINES) & (x > half - 0.25)] = 2
+    _prospector_slats(zone, used, x, y, z, "b")
     return zone
 
 
@@ -208,6 +220,7 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     # A black box behind each front number board.
     nz, ny = number
     zone[nose & (np.abs(z - nz) < box[0]) & (np.abs(y - ny) < box[1]) & (x > 0.9)] = 2
+    _prospector_slats(zone, used, x, y, z, "a")
     return zone
 
 

@@ -277,9 +277,11 @@ def main():
         tanks.append((pack, ident, None, {
             "rgw-gp9-script-1": decal("Rio Grande GP9 Script 1", "rgwGp9Script", [w, h, 0.3], [x, y, z], RIGHT),
             "rgw-gp9-script-2": decal("Rio Grande GP9 Script 2", "rgwGp9Script", [w, h, 0.3], [-x, y, z], LEFT),
-            "rgw-gp9-nose-script": decal("Rio Grande GP9 Nose Script", "rgwGp9NoseScript", [nw, nh, 0.4], [0, ny, nz], FRONT),
+            # The ends curve back toward their corners (0.2 m behind the face at the script's
+            # ends), so the scripts project deep enough to reach.
+            "rgw-gp9-nose-script": decal("Rio Grande GP9 Nose Script", "rgwGp9NoseScript", [nw, nh, 1.0], [0, ny, nz], FRONT),
             # The long hood's end has the short hood's front design too, script and all.
-            "rgw-gp9-rear-script": decal("Rio Grande GP9 Rear Script", "rgwGp9NoseScript", [nw, nh, 0.4], [0, ny, rz], REAR),
+            "rgw-gp9-rear-script": decal("Rio Grande GP9 Rear Script", "rgwGp9NoseScript", [nw, nh, 1.0], [0, ny, rz], REAR),
         }))
     base_styles = {}  # the car's own styles for our decals, under every scheme
     for ident, (pack, (z, y, w, h), x, (mz, my, mw, mh), cx, (nw, nh, ny, nz)) in SW1.items():

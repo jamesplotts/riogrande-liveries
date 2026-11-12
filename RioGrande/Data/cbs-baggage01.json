@@ -1,0 +1,79 @@
+{
+  "definition": {
+    "components": {
+      "rgw-letterboard-1": {
+        "kind": "Decal",
+        "size": [
+          14.0,
+          0.35,
+          0.1
+        ],
+        "content": "RailroadName",
+        "styleClass": "lettering, rgwLetterboard",
+        "name": "Rio Grande Letterboard 1",
+        "transform": {
+          "position": [
+            -1.519,
+            3.162,
+            0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-letterboard-2": {
+        "kind": "Decal",
+        "size": [
+          14.0,
+          0.35,
+          0.1
+        ],
+        "content": "RailroadName",
+        "styleClass": "lettering, rgwLetterboard",
+        "name": "Rio Grande Letterboard 2",
+        "transform": {
+          "position": [
+            1.519,
+            3.162,
+            0
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "lettering-1": {
+        "styleClass": "lettering, railroadName, rgwGameName"
+      },
+      "lettering": {
+        "styleClass": "lettering, railroadName, rgwGameName"
+      }
+    },
+    "styles": {
+      "Decal.rgwLetterboard": {
+        "text": ""
+      }
+    }
+  }
+}

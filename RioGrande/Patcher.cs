@@ -174,11 +174,12 @@ namespace RioGrande
 
     // Bold and extended decal text. The game's text style has no weight or width, only a font
     // family, so a family with modifiers after it ("serif-wide", "sans-serif-bold", both) draws
-    // in that family, bolded ("-bold"), or squashed to Wide of its height ("-wide") so that,
-    // still running the length of its decal, its letters come out wider than they are tall.
+    // in that family, bolded ("-bold"), or stretched sideways by Wide ("-wide"): laid out in
+    // 1/Wide of the decal's width and then stretched to fill it, so the letters keep their height
+    // and come out wider than they are tall.
     internal static class FontModifiers
     {
-        public const float Wide = 0.6f;
+        public const float Wide = 1.6f;
 
         public static string Base(string family, out bool bold, out bool wide)
         {
@@ -217,13 +218,13 @@ namespace RioGrande
     [HarmonyPatch(typeof(CanvasDecalRenderer), "ApplyFontFamily")]
     internal static class FontModifiersPatch
     {
-        private static readonly Dictionary<TMP_Text, (FontStyles style, Vector3 scale)> Defaults =
-            new Dictionary<TMP_Text, (FontStyles style, Vector3 scale)>();
+        private static readonly Dictionary<TMP_Text, (FontStyles style, Vector3 scale, Vector4 margin)> Defaults =
+            new Dictionary<TMP_Text, (FontStyles style, Vector3 scale, Vector4 margin)>();
 
         private static void Prefix(TMP_Text label, ref DecalTextStyle textStyle, out (bool bold, bool wide) __state)
         {
             if (!Defaults.ContainsKey(label))
-                Defaults[label] = (label.fontStyle, label.rectTransform.localScale);
+                Defaults[label] = (label.fontStyle, label.rectTransform.localScale, label.margin);
             string plain = FontModifiers.Base(textStyle.FontFamily, out bool bold, out bool wide);
             __state = (bold, wide);
             if (bold || wide)
@@ -233,9 +234,20 @@ namespace RioGrande
         private static void Postfix(TMP_Text label, (bool bold, bool wide) __state)
         {
             // The renderer reuses its label for every decal, so set these each time.
-            var (style, scale) = Defaults[label];
+            var (style, scale, margin) = Defaults[label];
             label.fontStyle = __state.bold ? style | FontStyles.Bold : style;
-            label.rectTransform.localScale = __state.wide ? new Vector3(scale.x, scale.y * FontModifiers.Wide, scale.z) : scale;
+            label.rectTransform.localScale = scale;
+            label.margin = margin;
+            if (__state.wide)
+            {
+                // Narrow the text's room by side margins, then stretch it about the label's pivot
+                // so it fills the width again: the margins split as the pivot does.
+                float width = label.rectTransform.rect.width - margin.x - margin.z;
+                float trim = width * (1f - 1f / FontModifiers.Wide);
+                float pivot = label.rectTransform.pivot.x;
+                label.margin = new Vector4(margin.x + trim * pivot, margin.y, margin.z + trim * (1f - pivot), margin.w);
+                label.rectTransform.localScale = new Vector3(scale.x * FontModifiers.Wide, scale.y, scale.z);
+            }
         }
     }
 }

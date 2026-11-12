@@ -110,6 +110,18 @@ GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.0, 0.17, 3.26, 
 # only a scheme that asks for it (RioGrande/Patcher.cs StyleTextPatch) shows it. (z, y, w, h)
 # on the hood side, the hood's X, the mark's (z, y, w, h) on the cab side, the cab's X, and the
 # front number's (w, h, y, z).
+# Passenger cars: a longer letterboard for the Rio Grande passenger scheme, whose extended
+# "DENVER & RIO GRANDE WESTERN" is too small on the game's (5 m on the wood and steel coaches, 3 m
+# on the baggage car). It shows only under that scheme; there the game's own letterboard decals
+# (tagged rgwGameName) are blanked. identifier: (pack dir, the game's letterboard decals, our
+# length, height, y, side X), the height, height and X as the game's.
+PASSENGER = {
+    "rr/pb-pullman-lw-wood-19xx": ("pb-pullman-lw-wood-19xx", ("left-decal", "right-decal"), 15.0, 0.5, 3.189, 1.54),
+    "rr/pb-pullman-heavyweight-early": ("pb-pullman-heavyweight-early", ("Left Lettering", "Right Lettering"), 19.0, 0.75, 3.159, 1.544),
+    "rr/pbo-pullman-heavyweight-early": ("pb-pullman-heavyweight-early", ("Left Lettering", "Right Lettering"), 19.0, 0.75, 3.159, 1.544),
+    "rr/pb-osgbrad-lightweight-steel-1915": ("pb-osgbrad-lightweight-steel-1915", ("left-decal-lettering", "right-decal-lettering"), 19.0, 0.43, 3.25, 1.555),
+    "rr/cbs-baggage01": ("cbs-baggage01", ("lettering-1", "lettering"), 14.0, 0.35, 3.162, 1.519),
+}
 SW1 = {"rr/ld-sw1": ("ld-sw1", (0.6, 2.2, 2.3, 0.42), 1.05, (-3.06, 1.99, 0.8, 0.09), 1.5, (0.9, 0.46, 1.61, 4.88))}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}
@@ -296,6 +308,18 @@ def main():
             "rgw-sw1-mark-1": decal("Rio Grande SW1 Mark 1", "rgwSw1Mark", [mw, mh, 0.1], [cx, my, mz], RIGHT),
             "rgw-sw1-mark-2": decal("Rio Grande SW1 Mark 2", "rgwSw1Mark", [mw, mh, 0.1], [-cx, my, mz], LEFT),
         }))
+    for ident, (pack, game, length, h, y, x) in PASSENGER.items():
+        comps = {}
+        for side, key in ((-1, "rgw-letterboard-1"), (1, "rgw-letterboard-2")):
+            board = decal("Rio Grande Letterboard " + key[-1], "lettering, rgwLetterboard", [length, h, 0.1],
+                          [side * x, y, 0], RIGHT if side > 0 else LEFT)
+            board["content"] = "RailroadName"
+            board.pop("image")
+            comps[key] = board
+        for key in game:
+            comps[key] = {"styleClass": "lettering, railroadName, rgwGameName"}
+        base_styles[ident] = {"Decal.rgwLetterboard": {"text": ""}}
+        tanks.append((pack, ident, None, comps))
     for pack, ident, d, comps in boxcars + open_cars + tanks:
         name = ident.split("/")[1]
         # Once loaded, every car's components are keyed by name (the game turns the older
@@ -335,7 +359,7 @@ def main():
     with open(path) as f:
         info = json.load(f)
     packs = []
-    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()} | {g[0] for g in GP9.values()} | {g[0] for g in SW1.values()}):
+    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()} | {g[0] for g in GP9.values()} | {g[0] for g in SW1.values()} | {g[0] for g in PASSENGER.values()}):
         with open(os.path.join(PACKS, pack, "Info.json")) as f:
             packs.append(json.load(f)["identifier"])
     info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs

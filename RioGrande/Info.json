@@ -33,9 +33,13 @@
       "rr/ne-caboose02",
       "rr/ne-caboose03",
       "rr/ne-usra-wood",
+      "rr/cbs-baggage01",
       "rr/ld-f7",
       "rr/ld-gp9",
-      "rr/ld-sw1"
+      "rr/ld-sw1",
+      "rr/pb-osgbrad-lightweight-steel-1915",
+      "rr/pb-pullman-heavyweight-early",
+      "rr/pb-pullman-lw-wood-19xx"
     ]
   }
 }

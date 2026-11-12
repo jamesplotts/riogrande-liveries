@@ -1260,8 +1260,14 @@
             "font-family": "serif-wide"
           },
           "Decal.railroadName": {
+            "text": "DENVER & RIO GRANDE WESTERN"
+          },
+          "Decal.rgwLetterboard": {
             "text": "DENVER & RIO GRANDE WESTERN",
             "customize-text": "Railroad Name"
+          },
+          "Decal.rgwGameName": {
+            "text": ""
           }
         }
       }

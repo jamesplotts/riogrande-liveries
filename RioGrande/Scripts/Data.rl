@@ -30,4 +30,9 @@ func modifyDefinitions(definitions) {
     definitions.merge("rr/ld-f7b", json.load("Data/ld-f7b.json"))
     definitions.merge("rr/ld-gp9", json.load("Data/ld-gp9.json"))
     definitions.merge("rr/ld-sw1", json.load("Data/ld-sw1.json"))
+    definitions.merge("rr/pb-pullman-lw-wood-19xx", json.load("Data/pb-pullman-lw-wood-19xx.json"))
+    definitions.merge("rr/pb-pullman-heavyweight-early", json.load("Data/pb-pullman-heavyweight-early.json"))
+    definitions.merge("rr/pbo-pullman-heavyweight-early", json.load("Data/pbo-pullman-heavyweight-early.json"))
+    definitions.merge("rr/pb-osgbrad-lightweight-steel-1915", json.load("Data/pb-osgbrad-lightweight-steel-1915.json"))
+    definitions.merge("rr/cbs-baggage01", json.load("Data/cbs-baggage01.json"))
 }

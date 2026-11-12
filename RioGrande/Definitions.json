@@ -934,13 +934,13 @@
             "color": "F2B01E"
           },
           "Renderer.sideSkirts": {
-            "color": "metallic(#C0C4C8, 0.6)"
+            "color": "161616"
           },
           "Renderer.exhausts": {
             "color": "333333"
           },
           "Renderer.underframe": {
-            "color": "metallic(#C0C4C8, 0.6)"
+            "color": "161616"
           },
           "Renderer.truck": {
             "color": "4A4C50"
@@ -1018,13 +1018,13 @@
             "color": "F2B01E"
           },
           "Renderer.sideSkirts": {
-            "color": "metallic(#C0C4C8, 0.6)"
+            "color": "161616"
           },
           "Renderer.exhausts": {
             "color": "333333"
           },
           "Renderer.underframe": {
-            "color": "metallic(#C0C4C8, 0.6)"
+            "color": "161616"
           },
           "Renderer.truck": {
             "color": "4A4C50"

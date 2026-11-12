@@ -298,6 +298,7 @@ def _texel_reach(y, used):
 # tanks color1, which stays black.
 GP9_ORANGE = 2
 GP9_ENDS = (7.28, -7.258)  # the short hood's front face and the long hood's rear face
+GP9_WALK = (2.15, 2.32)  # the height of the raised walkway's top beside the cab
 
 
 def gp9_early(pos, used, corner_from=1.39, corner=0.95, face=0.20, wrap_end=0.6, face_top=3.48):
@@ -331,7 +332,30 @@ def gp9_early(pos, used, corner_from=1.39, corner=0.95, face=0.20, wrap_end=0.6,
         zone[nose] = 0
         zone[nose & (y < top) & ~black] = GP9_ORANGE
         zone[nose & _in(y, GP9_STRIPES)] = GP9_ORANGE
+    # The tops of the raised walkway each side of the cab (at 2.2 m) are black; only the stripes'
+    # vertical faces are orange there.
+    zone[_flat(pos, used) & (y > GP9_WALK[0]) & (y < GP9_WALK[1])] = 0
     return zone
+
+
+def _flat(pos, used, slope=0.95):
+    """Texels on horizontal surfaces: the surface's normal, from how the baked position changes
+    across neighbouring texels, points (nearly) straight up or down."""
+    du = np.zeros_like(pos)
+    dv = np.zeros_like(pos)
+    du[:, :-1] = pos[:, 1:] - pos[:, :-1]
+    dv[:-1] = pos[1:] - pos[:-1]
+    ok = used.copy()
+    ok[:, :-1] &= used[:, 1:]
+    ok[:-1] &= used[1:]
+    # Not across a seam to another part of the body.
+    ok &= (np.linalg.norm(du, axis=-1) < 0.05) & (np.linalg.norm(dv, axis=-1) < 0.05)
+    n = np.cross(du, dv)
+    length = np.linalg.norm(n, axis=-1)
+    ok &= length > 1e-9
+    up = np.zeros(length.shape)
+    up[ok] = n[ok][:, 1] / length[ok]
+    return ok & (np.abs(up) > slope)
 
 
 def gp9_frame(pos, used, end=7.15, deck=1.54):

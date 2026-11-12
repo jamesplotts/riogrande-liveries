@@ -332,9 +332,9 @@ def gp9_early(pos, used, corner_from=1.39, corner=0.95, face=0.20, wrap_end=0.6,
     return zone
 
 
-def gp9_frame(pos, used, end=7.15, deck=1.6):
-    """The GP9's frame (its deck and underbody): black, the ends under the deck orange (the end
-    plates and the step wells), zone 2 like the body's orange."""
+def gp9_frame(pos, used, end=7.15, deck=1.54):
+    """The GP9's frame (its deck and underbody): black, the ends under the deck (whose top is at
+    1.55 m) orange: the end plates and the step wells, zone 2 like the body's orange."""
     x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
     zone = np.zeros(y.shape, np.uint8)
     zone[used & (np.abs(z) > end) & (y < deck)] = GP9_ORANGE

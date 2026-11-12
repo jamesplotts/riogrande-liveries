@@ -68,8 +68,8 @@
       "rgw-gp9-nose-script": {
         "kind": "Decal",
         "size": [
-          1.15,
-          0.2,
+          1.0,
+          0.17,
           0.4
         ],
         "content": "Image",
@@ -79,7 +79,7 @@
         "transform": {
           "position": [
             0,
-            3.3,
+            3.26,
             7.28
           ],
           "rotation": [
@@ -100,8 +100,8 @@
       "rgw-gp9-rear-script": {
         "kind": "Decal",
         "size": [
-          1.15,
-          0.2,
+          1.0,
+          0.17,
           0.4
         ],
         "content": "Image",
@@ -111,7 +111,7 @@
         "transform": {
           "position": [
             0,
-            3.3,
+            3.26,
             -7.258
           ],
           "rotation": [

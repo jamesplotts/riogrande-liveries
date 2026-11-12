@@ -103,7 +103,7 @@ GRILLE_Y, GRILLE_H, GRILLE_X = 3.353, 0.66, 1.55
 # the number boards, and the same on the long hood's rear end. (z, y, w, h), the hood side's X,
 # and the end scripts' (w, h, y, front z, rear z); the script's box is as wide as the picture
 # at that height, or it is cut off.
-GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.15, 0.20, 3.30, 7.28, -7.258))}
+GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.0, 0.17, 3.26, 7.28, -7.258))}
 # The SW1 switcher scheme, after NW2 100 in 1963: the flying "Rio Grande" a little behind the
 # middle of the hood, "D&RGW" under the cab number, and the number low on the front, here on
 # the step box under the hood's front. The number's text is blank in the car's base style, so

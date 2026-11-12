@@ -1088,7 +1088,7 @@
             "color": "1A1A1A"
           },
           "Renderer.pilot": {
-            "color": "1A1A1A"
+            "color": "F0A020"
           },
           "Renderer.bell": {
             "color": "metallic(#101010, 0.65, 0.6)"

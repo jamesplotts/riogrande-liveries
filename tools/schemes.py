@@ -236,7 +236,7 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
 # "Rio Grande" on the A unit's sides a gold panel breaks the stripe, the script sitting down in
 # it: the panel runs a little past the script's ends (tools/placements.py SINGLE_STRIPE_SCRIPT),
 # with a thin black line along the top of the silver under it. The roof is black where the
-# Prospector's is silver (zone 2, the stripe's black).
+# Prospector's is silver (zone 2, the stripe's black), and the top of the nose is silver.
 # The stripe is twice the depth of a Prospector line: 0.17 m (scaled off the reference against
 # the porthole), on the silver.
 SINGLE_STRIPE = [(PROSPECTOR_SILVER_TOP, PROSPECTOR_SILVER_TOP + 0.17)]
@@ -245,8 +245,25 @@ SINGLE_STRIPE_FIELD_LINE = 0.05
 
 
 def single_stripe_a(pos, used):
-    return prospector_a(pos, used, lines=SINGLE_STRIPE, field=SINGLE_STRIPE_FIELD, break_all=True,
+    zone = prospector_a(pos, used, lines=SINGLE_STRIPE, field=SINGLE_STRIPE_FIELD, break_all=True,
                         field_line=SINGLE_STRIPE_FIELD_LINE, roof_zone=2)
+    _nose_top_silver(zone, pos, used)
+    return zone
+
+
+def _nose_top_silver(zone, pos, used, start=6.15, front=(7.05, 7.30), width=1.2, depth=0.18):
+    """The top of the nose silver, from the windshield's foot forward to behind the top headlight,
+    leaving a rim of gold on the nose's shoulders: the surface within `depth` of the nose top's
+    height at the centreline. Its front edge curves forward at the sides, round the headlight."""
+    x, y, z, half, nose_start = _frame(pos, used)
+    centre = used & (x < 0.1) & (z > start) & (z < front[1] + 0.1)
+    bins = np.arange(start, front[1] + 0.1, 0.05)
+    tops = [y[centre & (np.abs(z - b) < 0.025)].max() if (centre & (np.abs(z - b) < 0.025)).any() else np.nan
+            for b in bins]
+    ok = ~np.isnan(tops)
+    top = np.interp(z, bins[ok], np.array(tops)[ok])
+    edge = front[0] + (front[1] - front[0]) * np.clip((x - 0.15) / 0.5, 0, 1)
+    zone[used & (z > start) & (z < edge) & (x < width) & (y > top - depth)] = 1
 
 
 def single_stripe_b(pos, used):

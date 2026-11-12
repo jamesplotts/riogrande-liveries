@@ -227,12 +227,14 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     return zone
 
 
-# The D&RGW's later single stripe F-units (as on 5544 and its B units): the Prospector without
-# its top three lines, so gold over silver split by one black stripe that runs down the nose to
+# The D&RGW's later single stripe F-units (as on 5544 and its B units): the Prospector with one
+# deeper line in place of its four, so gold over silver split by one black stripe that runs down the nose to
 # its V on the centreline, the same silver roof and nose ends, and black grilles. Under the
 # "Rio Grande" on the A unit's sides a gold panel breaks the stripe, the script sitting down in
 # it: the panel runs a little past the script's ends (tools/placements.py SINGLE_STRIPE_SCRIPT).
-SINGLE_STRIPE = PROSPECTOR_LINES[-1:]
+# The stripe is twice the depth of a Prospector line: 0.17 m (scaled off the reference against
+# the porthole), on the silver.
+SINGLE_STRIPE = [(PROSPECTOR_SILVER_TOP, PROSPECTOR_SILVER_TOP + 0.17)]
 SINGLE_STRIPE_FIELD = (-0.20, 3.00)
 
 

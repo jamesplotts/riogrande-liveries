@@ -303,7 +303,9 @@ GP9_ENDS = (7.28, -7.258)  # the short hood's front face and the long hood's rea
 def gp9_early(pos, used, corner_from=1.39, corner=0.95, face=0.20, wrap_end=0.6, face_top=3.48):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
-    cab = (z > GP9_CAB[0]) & (z < GP9_CAB[1])
+    # Between its walls the cab is striped only on its sides; the walls themselves (the rear one
+    # at 2.72 m, the front at 4.72 m) and their doors are striped across like the hoods.
+    cab = (z > GP9_CAB[0] + 0.06) & (z < GP9_CAB[1] - 0.06)
     side = np.where(cab, x > 1.45, x > 0.85)
     # The thin lines are only a texel or two tall where the paint map is coarse (the middle of
     # the long hood), so they take every texel they touch, or they break up there.

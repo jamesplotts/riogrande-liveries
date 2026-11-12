@@ -175,18 +175,18 @@ def _prospector_roof(zone, used, x, y, z, cab=None, top=4.28):
     zone[used & border] = 2
 
 
-def prospector_b(pos, used):
+def prospector_b(pos, used, lines=PROSPECTOR_LINES):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     _prospector_roof(zone, used, x, y, z)
     zone[used & (y < PROSPECTOR_SILVER_TOP)] = 1
-    zone[used & _in(y, PROSPECTOR_LINES) & (x > half - 0.25)] = 2
+    zone[used & _in(y, lines) & (x > half - 0.25)] = 2
     _prospector_slats(zone, used, x, y, z, "b")
     return zone
 
 
 def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6, drop=0.2, silver_end=7.15, belt=(1.40, 6.2), corner=1.2,
-                 number=(6.99, 2.6), box=(0.42, 0.2)):
+                 number=(6.99, 2.6), box=(0.42, 0.2), lines=PROSPECTOR_LINES):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     side = x > half - 0.25
@@ -195,8 +195,8 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     zone[body & (y < PROSPECTOR_SILVER_TOP)] = 1
     field = (z >= GOLD_FIELD[0]) & (z <= GOLD_FIELD[1])
     # The herald's field breaks the top three lines; the bottom one runs on under it.
-    zone[body & side & _in(y, PROSPECTOR_LINES[:3]) & ~field] = 2
-    zone[body & side & _in(y, PROSPECTOR_LINES[3:])] = 2
+    zone[body & side & _in(y, lines[:-1]) & ~field] = 2
+    zone[body & side & _in(y, lines[-1:])] = 2
 
     nose = used & (z > cab_rear)
     p = z + np.clip(corner - x, 0, None)  # measured around the nose: along the side, then across
@@ -205,7 +205,7 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     tip = np.median(p[nose & (x < 0.05) & (y < 1.7)])
     t = np.clip((p - slope_from) / (tip - slope_from), 0, 1)
     fall = drop * t * t
-    lines = _in(y + fall, PROSPECTOR_LINES)
+    on_lines = _in(y + fall, lines)
     # The silver under them runs forward between the bottom line and the pilot's black belt to
     # a rounded end on the side of the nose.
     silver_top = PROSPECTOR_SILVER_TOP - fall
@@ -217,12 +217,26 @@ def prospector_a(pos, used, cab_rear=4.69, cab_roof=(4.85, 3.9), slope_from=5.6,
     # Under the belt's height the body is silver, then black where the belt (which starts at
     # 6.45 m) is carried back over the body's sloping foot to a square end.
     zone[nose & (y < belt_top)] = np.where(z[nose & (y < belt_top)] >= belt_from, 2, 1)
-    zone[nose & lines] = 2
+    zone[nose & on_lines] = 2
     # A black box behind each front number board.
     nz, ny = number
     zone[nose & (np.abs(z - nz) < box[0]) & (np.abs(y - ny) < box[1]) & (x > 0.9)] = 2
     _prospector_slats(zone, used, x, y, z, "a")
     return zone
+
+
+# The D&RGW's later single stripe F-units (as on 5544 and its B units): the Prospector without
+# its top three lines, so gold over silver split by one black stripe that runs down the nose to
+# its V on the centreline, the same silver roof and nose ends, and black grilles.
+SINGLE_STRIPE = PROSPECTOR_LINES[-1:]
+
+
+def single_stripe_a(pos, used):
+    return prospector_a(pos, used, lines=SINGLE_STRIPE)
+
+
+def single_stripe_b(pos, used):
+    return prospector_b(pos, used, lines=SINGLE_STRIPE)
 
 
 # The D&RGW GP9s' first scheme (5901 at Denver in 1959 and Salt Lake City in 1961): black, with

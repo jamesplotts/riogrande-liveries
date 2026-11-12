@@ -172,12 +172,33 @@ namespace RioGrande
         }
     }
 
-    // Bold decal text. The game's text style has no weight, only a font family, so a family
-    // named "<family>-bold" (as our GP9 cab numbers use) draws in that family, bolded.
-    // The style's family check knows only the game's families: let a known one with the bold
-    // suffix through.
+    // Bold and extended decal text. The game's text style has no weight or width, only a font
+    // family, so a family with modifiers after it ("serif-wide", "sans-serif-bold", both) draws
+    // in that family, bolded ("-bold"), or squashed to Wide of its height ("-wide") so that,
+    // still running the length of its decal, its letters come out wider than they are tall.
+    internal static class FontModifiers
+    {
+        public const float Wide = 0.6f;
+
+        public static string Base(string family, out bool bold, out bool wide)
+        {
+            bold = wide = false;
+            if (family == null)
+                return null;
+            for (bool more = true; more;)
+            {
+                more = false;
+                if (family.EndsWith("-bold")) { bold = more = true; family = family.Substring(0, family.Length - 5); }
+                if (family.EndsWith("-wide")) { wide = more = true; family = family.Substring(0, family.Length - 5); }
+            }
+            return family;
+        }
+    }
+
+    // The style's family check knows only the game's families: let a known one with modifiers
+    // through.
     [HarmonyPatch(typeof(DecalComponentBuilder), "GetStyleFontFamily")]
-    internal static class BoldFontFamilyPatch
+    internal static class FontFamilyCheckPatch
     {
         private static bool Prefix(RollingStock.CarStyle style, string styleClass, string decalId, ref string __result)
         {
@@ -185,8 +206,8 @@ namespace RioGrande
                 return true;
             var value = style.ResolveProperty("Decal", styleClass, decalId, "font-family");
             string family = value.IsNull ? null : value.StringValue;
-            if (family == null || !family.EndsWith(BoldFontPatch.Suffix)
-                || !RollingStock.CarStyle.IsKnownFontFamily(family.Substring(0, family.Length - BoldFontPatch.Suffix.Length)))
+            string plain = FontModifiers.Base(family, out bool bold, out bool wide);
+            if (!(bold || wide) || !RollingStock.CarStyle.IsKnownFontFamily(plain))
                 return true;
             __result = family;
             return false;
@@ -194,25 +215,27 @@ namespace RioGrande
     }
 
     [HarmonyPatch(typeof(CanvasDecalRenderer), "ApplyFontFamily")]
-    internal static class BoldFontPatch
+    internal static class FontModifiersPatch
     {
-        public const string Suffix = "-bold";
-        private static readonly Dictionary<TMP_Text, FontStyles> Defaults = new Dictionary<TMP_Text, FontStyles>();
+        private static readonly Dictionary<TMP_Text, (FontStyles style, Vector3 scale)> Defaults =
+            new Dictionary<TMP_Text, (FontStyles style, Vector3 scale)>();
 
-        private static void Prefix(TMP_Text label, ref DecalTextStyle textStyle, out bool __state)
+        private static void Prefix(TMP_Text label, ref DecalTextStyle textStyle, out (bool bold, bool wide) __state)
         {
             if (!Defaults.ContainsKey(label))
-                Defaults[label] = label.fontStyle;
-            string family = textStyle.FontFamily;
-            __state = family != null && family.EndsWith(Suffix);
-            if (__state)
-                textStyle = new DecalTextStyle(textStyle.FontSize, family.Substring(0, family.Length - Suffix.Length), textStyle.TextAlign);
+                Defaults[label] = (label.fontStyle, label.rectTransform.localScale);
+            string plain = FontModifiers.Base(textStyle.FontFamily, out bool bold, out bool wide);
+            __state = (bold, wide);
+            if (bold || wide)
+                textStyle = new DecalTextStyle(textStyle.FontSize, plain, textStyle.TextAlign);
         }
 
-        private static void Postfix(TMP_Text label, bool __state)
+        private static void Postfix(TMP_Text label, (bool bold, bool wide) __state)
         {
-            // The renderer reuses its label for every decal, so set the weight each time.
-            label.fontStyle = __state ? Defaults[label] | FontStyles.Bold : Defaults[label];
+            // The renderer reuses its label for every decal, so set these each time.
+            var (style, scale) = Defaults[label];
+            label.fontStyle = __state.bold ? style | FontStyles.Bold : style;
+            label.rectTransform.localScale = __state.wide ? new Vector3(scale.x, scale.y * FontModifiers.Wide, scale.z) : scale;
         }
     }
 }

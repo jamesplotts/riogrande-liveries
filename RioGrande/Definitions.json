@@ -1256,10 +1256,11 @@
           },
           "Decal.lettering": {
             "color": "FFFFFF",
-            "customize-color": "Lettering"
+            "customize-color": "Lettering",
+            "font-family": "serif-wide"
           },
           "Decal.railroadName": {
-            "text": "RIO GRANDE",
+            "text": "DENVER & RIO GRANDE WESTERN",
             "customize-text": "Railroad Name"
           }
         }

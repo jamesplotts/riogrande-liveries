@@ -1231,6 +1231,39 @@
         },
         "components": {}
       }
+    },
+    {
+      "identifier": "jamesplotts/rgw-passenger",
+      "metadata": {
+        "name": "Rio Grande",
+        "description": "Rio Grande passenger cars: dark maroon with a black roof and white lettering",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande",
+        "reportingMark": "*",
+        "carTypeFilter": "P*,CBS",
+        "styles": {
+          "Renderer.body": {
+            "color": "361C24",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "141414",
+            "customize-color": "Roof"
+          },
+          "Decal.lettering": {
+            "color": "FFFFFF",
+            "customize-color": "Lettering"
+          },
+          "Decal.railroadName": {
+            "text": "RIO GRANDE",
+            "customize-text": "Railroad Name"
+          }
+        }
+      }
     }
   ]
 }

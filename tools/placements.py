@@ -17,6 +17,7 @@ PACKS = os.path.expanduser("~/.local/share/Steam/steamapps/common/Railroader/Rai
 RIGHT = [0, 0.707106769, 0, -0.707106769]  # facing +X
 LEFT = [0, 0.707106769, 0, 0.707106769]    # facing -X
 FRONT = [0, 1, 0, 0]                       # facing +Z
+REAR = [0, 0, 0, 1]                        # facing -Z
 
 # pack dir: (identifier, kind, top of side, half length of body, door half width)
 # pack dir: (identifier, sill, eave, half length of body, door half width). Sill and eave are
@@ -99,8 +100,10 @@ GRILLES = {"rr/ld-f7a": (-1.55, 10.80), "rr/ld-f7b": (0.0, 13.90)}
 GRILLE_Y, GRILLE_H, GRILLE_X = 3.353, 0.66, 1.55
 # The GP9's early scheme: the flying "Rio Grande" on the long hood's orange panel (tools/schemes.py
 # GP9_PANEL), on both sides at the same place, and across its short hood's orange front, under
-# the number boards. (z, y, w, h) and the hood side's X.
-GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.0, 0.22, 3.37, 7.28))}
+# the number boards, and the same on the long hood's rear end. (z, y, w, h), the hood side's X,
+# and the end scripts' (w, h, y, front z, rear z); the script's box is as wide as the picture
+# at that height, or it is cut off.
+GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.15, 0.20, 3.30, 7.28, -7.258))}
 # The SW1 switcher scheme, after NW2 100 in 1963: the flying "Rio Grande" a little behind the
 # middle of the hood, "D&RGW" under the cab number, and the number low on the front, here on
 # the step box under the hood's front. The number's text is blank in the car's base style, so
@@ -270,11 +273,13 @@ def main():
             comps["rgw-single-stripe-script-1"] = decal("Rio Grande Single Stripe Script 1", "rgwSingleStripeScript", [w, h, 0.3], [x, y, z], RIGHT)
             comps["rgw-single-stripe-script-2"] = decal("Rio Grande Single Stripe Script 2", "rgwSingleStripeScript", [w, h, 0.3], [-x, y, z], LEFT)
         tanks.append((pack, ident, None, comps))
-    for ident, (pack, (z, y, w, h), x, (nw, nh, ny, nz)) in GP9.items():
+    for ident, (pack, (z, y, w, h), x, (nw, nh, ny, nz, rz)) in GP9.items():
         tanks.append((pack, ident, None, {
             "rgw-gp9-script-1": decal("Rio Grande GP9 Script 1", "rgwGp9Script", [w, h, 0.3], [x, y, z], RIGHT),
             "rgw-gp9-script-2": decal("Rio Grande GP9 Script 2", "rgwGp9Script", [w, h, 0.3], [-x, y, z], LEFT),
             "rgw-gp9-nose-script": decal("Rio Grande GP9 Nose Script", "rgwGp9NoseScript", [nw, nh, 0.4], [0, ny, nz], FRONT),
+            # The long hood's end has the short hood's front design too, script and all.
+            "rgw-gp9-rear-script": decal("Rio Grande GP9 Rear Script", "rgwGp9NoseScript", [nw, nh, 0.4], [0, ny, rz], REAR),
         }))
     base_styles = {}  # the car's own styles for our decals, under every scheme
     for ident, (pack, (z, y, w, h), x, (mz, my, mw, mh), cx, (nw, nh, ny, nz)) in SW1.items():

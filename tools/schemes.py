@@ -293,7 +293,14 @@ def _texel_reach(y, used):
     return dy / 2
 
 
-def gp9_early(pos, used, front=7.28, corner_from=1.39, face=0.47, wrap_end=0.6, face_top=3.58):
+# The GP9's orange is zone 2 (color2), not 1: with the game's Rio Grande frame map in use (so that
+# its frame and end plates take our frame map, RioGrande.dll), the GP9 script paints the fuel
+# tanks color1, which stays black.
+GP9_ORANGE = 2
+GP9_ENDS = (7.28, -7.258)  # the short hood's front face and the long hood's rear face
+
+
+def gp9_early(pos, used, corner_from=1.39, corner=0.95, face=0.20, wrap_end=0.6, face_top=3.48):
     x, y, z, half, nose_start = _frame(pos, used)
     zone = np.zeros(y.shape, np.uint8)
     cab = (z > GP9_CAB[0]) & (z < GP9_CAB[1])
@@ -304,23 +311,33 @@ def gp9_early(pos, used, front=7.28, corner_from=1.39, face=0.47, wrap_end=0.6, 
     orange = _in(y, GP9_STRIPES) | _in(y, [(lo - reach, hi + reach) for lo, hi in GP9_LINES])
     (pz0, pz1), (py0, py1) = GP9_PANEL
     orange |= (z > pz0) & (z < pz1) & (y > py0) & (y < py1)
-    zone[used & side & orange] = 1
+    zone[used & side & orange] = GP9_ORANGE
 
-    # The short hood's front: measured around it from the centre of the face, along the face and
-    # back along the side. Forward of where the side turns, it is orange below a top edge that
-    # rises from the lower thin line to under the number boards, except for the black fields,
-    # which come round the corner and end in rounded ends.
-    hood = used & (z > GP9_CAB[1]) & (x < 0.95)
-    q = x + np.clip(front - z, 0, None)
-    top = GP9_LINES[0][1] + (face_top - GP9_LINES[0][1]) * np.clip((corner_from - q) / (corner_from - face), 0, 1)
-    black = np.zeros(y.shape, bool)
-    for lo, hi in GP9_BLACK:
-        c, r = (lo + hi) / 2, (hi - lo) / 2
-        black |= (y >= lo) & (y < hi) & (q > wrap_end + r - np.sqrt(np.clip(r * r - (y - c) ** 2, 0, None)))
-    nose = hood & (q < corner_from)
-    zone[nose] = 0
-    zone[nose & (y < top) & ~black] = 1
-    zone[nose & _in(y, GP9_STRIPES)] = 1
+    # Both hood ends, the same: measured around the end from the centre of its face, along the
+    # face and back along the side (to `corner_from`, round the corner). There it is orange below
+    # a top edge that runs straight from under the number board's inner end (`face` out, at
+    # `face_top`) down to the lower thin line at the corner (`corner` out), except for the black fields, which come round the corner
+    # and end in rounded ends.
+    top = GP9_LINES[0][1] + (face_top - GP9_LINES[0][1]) * np.clip((corner - x) / (corner - face), 0, 1)
+    for end, hood in ((GP9_ENDS[0], z > GP9_CAB[1]), (GP9_ENDS[1], z < GP9_PANEL[0][0])):
+        q = x + np.clip(abs(end) - np.abs(z), 0, None)
+        black = np.zeros(y.shape, bool)
+        for lo, hi in GP9_BLACK:
+            c, r = (lo + hi) / 2, (hi - lo) / 2
+            black |= (y >= lo) & (y < hi) & (q > wrap_end + r - np.sqrt(np.clip(r * r - (y - c) ** 2, 0, None)))
+        nose = used & hood & (x < 0.95) & (q < corner_from)
+        zone[nose] = 0
+        zone[nose & (y < top) & ~black] = GP9_ORANGE
+        zone[nose & _in(y, GP9_STRIPES)] = GP9_ORANGE
+    return zone
+
+
+def gp9_frame(pos, used, end=7.15, deck=1.6):
+    """The GP9's frame (its deck and underbody): black, the ends under the deck orange (the end
+    plates and the step wells), zone 2 like the body's orange."""
+    x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
+    zone = np.zeros(y.shape, np.uint8)
+    zone[used & (np.abs(z) > end) & (y < deck)] = GP9_ORANGE
     return zone
 
 

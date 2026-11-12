@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Effects.Decals;
 using HarmonyLib;
 using Model.ComponentBuilders;
@@ -110,8 +111,30 @@ namespace RioGrande
 
         private static System.Reflection.MethodBase TargetMethod() => AccessTools.Method(NativeMaterialType, "setTexture");
 
-        private static bool Prefix(object __instance, string name, string assetRef)
+        // A game paint map that one of our schemes names only to put the paint script on the path
+        // that uses a map at all, served by ours instead for that scheme: the GP9 script paints its
+        // frame and underbody with a map only when it is the game's Rio Grande one.
+        private static readonly Dictionary<(string style, string map), string> SchemeMaps =
+            new Dictionary<(string style, string map), string>
+            {
+                [("jamesplotts/rgw-gp9-black-orange", "./paintmap-Frame-RIO")] = "jamesplotts/rgw-gp9-frame.png",
+            };
+        private static readonly System.Reflection.PropertyInfo ComponentHostProperty =
+            AccessTools.Property(typeof(Model.Car), "ComponentHost");
+
+        private static string StyleOf(GameObject owner)
         {
+            Model.Car car = owner != null ? owner.GetComponentInParent<Model.Car>() : null;
+            object host = car != null ? ComponentHostProperty?.GetValue(car) : null;
+            var source = host == null ? null : AccessTools.Property(host.GetType(), "StyleSource")?.GetValue(host) as Model.StyleSource;
+            return source?.Style?.Identifier;
+        }
+
+        private static bool Prefix(object __instance, string name, ref string assetRef)
+        {
+            if (assetRef != null && assetRef.StartsWith("./")
+                && SchemeMaps.TryGetValue((StyleOf(OwnerField(__instance)), assetRef), out string ours))
+                assetRef = ours;
             Texture2D texture = DecalImages.Find(assetRef);
             if (texture == null || string.IsNullOrEmpty(name))
                 return true;

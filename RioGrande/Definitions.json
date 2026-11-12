@@ -1063,11 +1063,11 @@
         "styles": {
           "Renderer.body": {
             "color": "1A1A1A",
-            "color1": "F0A020",
-            "color2": "1A1A1A",
+            "color1": "1A1A1A",
+            "color2": "F0A020",
             "color3": "1A1A1A",
             "customize-color": "Black",
-            "customize-color1": "Orange"
+            "customize-color2": "Orange"
           },
           "Renderer.gp9PaintBody": {
             "image": "jamesplotts/rgw-gp9-early.png"
@@ -1130,6 +1130,9 @@
           "Decal.rgwGp9NoseScript": {
             "image": "jamesplotts/rgw-1939-flying.png",
             "color": "1A1A1A"
+          },
+          "Renderer.gp9PaintFrame": {
+            "image": "./paintmap-Frame-RIO"
           }
         },
         "components": {}

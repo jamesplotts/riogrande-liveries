@@ -68,8 +68,8 @@
       "rgw-gp9-nose-script": {
         "kind": "Decal",
         "size": [
-          1.0,
-          0.22,
+          1.15,
+          0.2,
           0.4
         ],
         "content": "Image",
@@ -79,7 +79,7 @@
         "transform": {
           "position": [
             0,
-            3.37,
+            3.3,
             7.28
           ],
           "rotation": [
@@ -87,6 +87,38 @@
             1,
             0,
             0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-gp9-rear-script": {
+        "kind": "Decal",
+        "size": [
+          1.15,
+          0.2,
+          0.4
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwGp9NoseScript",
+        "name": "Rio Grande GP9 Rear Script",
+        "transform": {
+          "position": [
+            0,
+            3.3,
+            -7.258
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
           ],
           "scale": [
             1,

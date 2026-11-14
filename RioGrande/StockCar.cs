@@ -9,14 +9,19 @@ using UnityEngine;
 
 namespace RioGrande
 {
-    // The D&RGW 39000-series stock car (built 1937), modelled from its folio diagram
-    // (blender/stockcar.py). It is defined on the game's 1937 AAR 40 ft boxcar for the end
-    // gear; the boxcar's own meshes are switched off and the stock car body is hung on the car
+    // The D&RGW stock cars, single deck (39000 series, built 1937) and double deck (36000
+    // series, 1939-40), modelled from their folio diagrams (blender/stockcar.py). Each is defined
+    // on the game's 1937 AAR 40 ft boxcar for the end gear; the boxcar's own meshes are switched off and the stock car body is hung on the car
     // in their place, painted from the car's scheme by style class: "body", "roof", "frame".
     // The lettering is the car definition's own decals, which project onto this mesh.
     internal static class StockCar
     {
-        public const string Identifier = "jamesplotts/rgw-stock-car";
+        // Car identifier → its model in Models/.
+        public static readonly Dictionary<string, string> Models = new Dictionary<string, string>
+        {
+            ["jamesplotts/rgw-stock-car"] = "stockcar",
+            ["jamesplotts/rgw-stock-car-double"] = "stockcar-double",
+        };
 
         private static readonly Dictionary<string, (string styleClass, Color colour)> Paints =
             new Dictionary<string, (string styleClass, Color colour)>
@@ -31,20 +36,22 @@ namespace RioGrande
         private static readonly System.Reflection.PropertyInfo ComponentHostProperty =
             AccessTools.Property(typeof(Car), "ComponentHost");
 
-        private static string _path;
-        private static ObjMesh _mesh;
+        private static string _directory;
+        private static readonly Dictionary<string, ObjMesh> Meshes = new Dictionary<string, ObjMesh>();
 
         public static void Load(string modDirectory)
         {
-            _path = Path.Combine(modDirectory, "Models", "stockcar.obj");
+            _directory = Path.Combine(modDirectory, "Models");
         }
 
         public static void Fit(Car car)
         {
-            if (_mesh == null)
+            string name = Models[car.DefinitionInfo.Identifier];
+            if (!Meshes.TryGetValue(name, out ObjMesh mesh))
             {
-                _mesh = ObjMesh.Read(_path, "RGW Stock Car");
-                ModEntry.Log?.Info($"RioGrande: loaded the stock car ({_mesh.Mesh.vertexCount} vertices).");
+                mesh = ObjMesh.Read(Path.Combine(_directory, name + ".obj"), "RGW " + name);
+                Meshes[name] = mesh;
+                ModEntry.Log?.Info($"RioGrande: loaded {name} ({mesh.Mesh.vertexCount} vertices).");
             }
             Renderer[] boxcar = BodyRenderers(car) ?? new Renderer[0];
             Material template = boxcar.Select(r => r.sharedMaterial).FirstOrDefault(m => m != null && m.HasProperty("_BaseColor"));
@@ -62,17 +69,17 @@ namespace RioGrande
             go.SetActive(false);
             go.layer = layer;
             go.transform.SetParent(car.BodyTransform, false);
-            go.AddComponent<MeshFilter>().sharedMesh = _mesh.Mesh;
-            var materials = new Material[_mesh.Materials.Count];
+            go.AddComponent<MeshFilter>().sharedMesh = mesh.Mesh;
+            var materials = new Material[mesh.Materials.Count];
             var classes = new string[materials.Length];
             for (int i = 0; i < materials.Length; i++)
             {
-                var m = new Material(template) { name = "RGW Stock Car " + _mesh.Materials[i] };
+                var m = new Material(template) { name = "RGW Stock Car " + mesh.Materials[i] };
                 // The mesh carries no texture coordinates: plain paint, no paint map or textures.
                 m.DisableKeyword("_PAINTMAP_ENABLE");
                 foreach (int id in m.GetTexturePropertyNameIDs())
                     m.SetTexture(id, null);
-                (string styleClass, Color colour) paint = Paints.TryGetValue(_mesh.Materials[i], out var p) ? p : ("body", Color.gray);
+                (string styleClass, Color colour) paint = Paints.TryGetValue(mesh.Materials[i], out var p) ? p : ("body", Color.gray);
                 m.SetColor("_BaseColor", paint.colour);
                 materials[i] = m;
                 classes[i] = paint.styleClass;
@@ -99,7 +106,7 @@ namespace RioGrande
         private static void Postfix(Car __instance)
         {
             if (__instance == null || __instance.BodyTransform == null
-                || __instance.DefinitionInfo.Identifier != StockCar.Identifier)
+                || !StockCar.Models.ContainsKey(__instance.DefinitionInfo.Identifier))
                 return;
             try
             {

@@ -1,15 +1,21 @@
-"""Builds the D&RGW 39000-series stock car (built 1937) from its folio diagram (D&RGW Freight
-Car and Caboose Folio, F-65, page 61), for Railroader.
+"""Builds the D&RGW stock cars from their folio diagrams (D&RGW Freight Car and Caboose Folio),
+for Railroader:
 
-    blender -b -P stockcar.py -- <out_dir>
+    blender -b -P stockcar.py -- <out_dir> [single|double]
+
+single: the 39000-39099 stock cars (built 1937, F-65, page 61): 39'-5" over end sills, 41'-0"
+    over the roof, 9'-6" over the eaves, 8'-9 3/8" over the side sills, top of floor 3'-8 3/4",
+    eaves 12'-11", 13'-4" overall, door opening 5'-0" x 8'-1", slatted ends with V braces.
+double: the 36000-36099 double deck stock cars (built 1939-40, F-60, page 58): 37'-0 5/8" over
+    end sills, 39'-0 1/4" over the roof, 9'-8 1/4" over the eaves, 9'-0 1/2" over the side sills,
+    top of floor 3'-5 5/8", top deck 8'-4 3/8", eaves 12'-5 5/16", 13'-5" overall, doors 5'-0"
+    wide, 3'-10" (lower) and 3'-5 3/4" (upper) high, Murphy two-piece (corrugated steel) ends.
 
 Metres, +Y forward (the B end, with the hand brake), +Z up, rail top at z = 0, the car centred
-on its origin. Diagram dimensions: 39'-5" over end sills, 41'-0" over the roof, 9'-6" over the
-eaves, 8'-9 3/8" over the side sills, top of floor 3'-8 3/4", eaves 12'-11", 13'-4" overall,
-door opening 5'-0" x 8'-1". The side posts, braces and lettering boards are placed as scaled
-off the side view (the car is symmetrical about its middle); the end posts and V braces off the
-end view. Writes stockcar.obj with a material per paint area (paint_body, roof, frame) and
-preview renders.
+on its origin. The side posts, braces and lettering boards are placed as scaled off each side
+view (the cars are symmetrical about their middles), the end details off the end views. Writes
+stockcar.obj or stockcar-double.obj with a material per paint area (paint_body, roof, frame),
+and preview renders.
 """
 import math
 import os
@@ -18,33 +24,50 @@ import sys
 import bpy
 from mathutils import Vector
 
-OUT = sys.argv[sys.argv.index("--") + 1]
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+OUT = ARGS[0]
+VARIANT = ARGS[1] if len(ARGS) > 1 else "single"
 os.makedirs(OUT, exist_ok=True)
 
-FT = 0.3048
-END_SILL = 39 * FT + 5 * 0.0254          # over end sills
-HALF = END_SILL / 2                      # 6.007
-ROOF_HALF_LEN = 41 * FT / 2              # 6.25
-EAVE_HALF = 9.5 * FT / 2                 # 1.448
-SILL_HALF = (8 * FT + 9.375 * 0.0254) / 2  # 1.339
-FLOOR = 3 * FT + 8.75 * 0.0254           # 1.137
-EAVE = 12 * FT + 11 * 0.0254             # 3.937
-TOP = 13 * FT + 4 * 0.0254               # 4.064 (running board)
-DOOR_HALF = 2.5 * FT                     # the opening, 5'-0" wide
-DOOR_TOP = FLOOR + 8 * FT + 1 * 0.0254   # 8'-1" high
-
-PLATE = 3.50          # top of the slatted side, under the side plate
-SLAT_PLANE = (1.27, 1.32)   # slats, just inside the posts
-POST_PLANE = (1.30, 1.40)   # posts and braces, outside the slats
-BOARD_PLANE = (1.40, 1.43)  # lettering boards, outermost
+FT, IN = 0.3048, 0.0254
 SLAT, PITCH = 0.115, 0.155  # slat depth and spacing up the side
 POST_W = 0.13
-POSTS = [0.79, 2.65, 4.48, 5.93]   # each side of the middle; 0.79 the door posts, 5.93 the corners
-# Braces: (top y, bottom y) for the panels on the +Y half; the -Y half mirrors them.
-BRACES = [(2.65, 0.79), (4.48, 2.65), (4.48, 5.93)]
-# Lettering boards on the +X side, as the diagram's side view: (y0, y1, z0, z1). The -X side
-# has them mirrored end for end.
-BOARDS = [(-4.56, -1.38, 1.91, 2.25), (-3.73, -2.25, 1.54, 1.71), (2.58, 5.23, 2.68, 3.05)]
+CARS = {
+    "single": dict(
+        end_sill=39 * FT + 5 * IN, roof_len=41 * FT, eaves=9.5 * FT, sills=8 * FT + 9.375 * IN,
+        floor=3 * FT + 8.75 * IN, eave=12 * FT + 11 * IN, top=13 * FT + 4 * IN, plate=3.50,
+        deck=None, doors=[(3 * FT + 8.75 * IN, 3 * FT + 8.75 * IN + 8 * FT + 1 * IN)],
+        trucks=(29 * FT + 4.75 * IN) / 2, out=0.0,
+        # Each side of the middle: the door posts, two more, the corners. Braces: (top y, bottom y)
+        # on the +Y half; the -Y half mirrors them. Lettering boards on the +X side (y0, y1, z0,
+        # z1); the -X side has them mirrored end for end.
+        posts=[0.79, 2.65, 4.48, 5.93], braces=[(2.65, 0.79), (4.48, 2.65), (4.48, 5.93)],
+        boards=[(-4.56, -1.38, 1.91, 2.25), (-3.73, -2.25, 1.54, 1.71), (2.58, 5.23, 2.68, 3.05)],
+        grabs=(-5.75, -5.15, (1.5, 1.9)), ladder=(5.40, 5.82), brake=(None, 2.60), steel_ends=False),
+    "double": dict(
+        end_sill=37 * FT + 0.625 * IN, roof_len=39 * FT + 0.25 * IN, eaves=9 * FT + 8.25 * IN,
+        sills=9 * FT + 0.5 * IN, floor=3 * FT + 5.625 * IN, eave=12 * FT + 5.3125 * IN,
+        top=13 * FT + 5 * IN, plate=3.62, deck=8 * FT + 4.375 * IN,
+        doors=[(3 * FT + 5.625 * IN, 3 * FT + 5.625 * IN + 3 * FT + 10 * IN),
+               (8 * FT + 4.375 * IN, 8 * FT + 4.375 * IN + 3 * FT + 5.75 * IN)],
+        trucks=(27 * FT + 3 * IN) / 2, out=0.04,
+        posts=[0.80, 2.52, 4.22, 5.60], braces=[(2.52, 0.80), (4.22, 2.52), (4.22, 5.60)],
+        boards=[(-4.41, -1.30, 1.97, 2.29), (-3.61, -2.10, 1.59, 1.81), (2.46, 4.89, 2.69, 3.02)],
+        grabs=(-5.40, -4.75, (1.51, 1.84)), ladder=(4.96, 5.44), brake=(None, 2.80), steel_ends=True),
+}
+C = CARS[VARIANT]
+HALF = C["end_sill"] / 2
+ROOF_HALF_LEN = C["roof_len"] / 2
+EAVE_HALF = C["eaves"] / 2
+SILL_HALF = C["sills"] / 2
+FLOOR, EAVE, TOP, PLATE = C["floor"], C["eave"], C["top"], C["plate"]
+DOOR_HALF = 2.5 * FT  # the openings, 5'-0" wide
+O = C["out"]          # the double deck car is that much wider over its sides
+SLAT_PLANE = (1.27 + O, 1.32 + O)   # slats, just inside the posts
+POST_PLANE = (1.30 + O, 1.40 + O)   # posts and braces, outside the slats
+BOARD_PLANE = (1.40 + O, 1.43 + O)  # lettering boards, outermost
+DOOR_PLANE = (1.40 + O, 1.45 + O)   # the sliding doors, over the openings
+POSTS, BRACES, BOARDS = C["posts"], C["braces"], C["boards"]
 
 parts = {"paint_body": [], "roof": [], "frame": []}
 
@@ -97,13 +120,16 @@ def slat_levels(z0, z1):
 
 def underframe():
     # Side and end sills, the floor, the centre sill and the body bolsters (on the trucks'
-    # bolsters at 0.99 m, the game's Andrews trucks).
+    # bolsters, 0.99 m on the game's Andrews trucks and 1.01 m on its Bettendorfs).
     for s in (1, -1):
         box("frame", *sorted((s * (SILL_HALF - 0.12), s * SILL_HALF)), -HALF, HALF, 0.86, FLOOR)
         box("frame", -SILL_HALF - 0.02, SILL_HALF + 0.02, *sorted((s * (HALF - 0.08), s * HALF)), 0.85, FLOOR)
-        box("frame", -1.2, 1.2, s * 4.48 - 0.2, s * 4.48 + 0.2, 0.99, FLOOR - 0.06)
+        box("frame", -1.2, 1.2, s * C["trucks"] - 0.2, s * C["trucks"] + 0.2, 1.0, FLOOR - 0.05)
     box("frame", -SILL_HALF + 0.12, SILL_HALF - 0.12, -HALF + 0.08, HALF - 0.08, FLOOR - 0.07, FLOOR)
     box("frame", -0.22, 0.22, -HALF, HALF, 0.74, FLOOR - 0.07)
+    if C["deck"]:
+        # The permanent upper deck, seen through the slats.
+        box("frame", -SLAT_PLANE[0], SLAT_PLANE[0], -HALF + 0.1, HALF - 0.1, C["deck"] - 0.06, C["deck"])
 
 
 def side(s):
@@ -111,13 +137,18 @@ def side(s):
     def x(plane):
         a, b = plane
         return sorted((s * a, s * b))
-    # Slats between the corner posts, gapped at the door opening.
+    # Slats between the corner posts, gapped at the door openings.
+    doors = C["doors"]
     for z0, z1 in slat_levels(FLOOR, PLATE):
-        box("paint_body", *x(SLAT_PLANE), -HALF + 0.08, -DOOR_HALF, z0, z1)
-        box("paint_body", *x(SLAT_PLANE), DOOR_HALF, HALF - 0.08, z0, z1)
+        open_here = any(d0 <= z0 and z1 <= d1 for d0, d1 in doors)
+        if open_here:
+            box("paint_body", *x(SLAT_PLANE), -HALF + 0.08, -DOOR_HALF, z0, z1)
+            box("paint_body", *x(SLAT_PLANE), DOOR_HALF, HALF - 0.08, z0, z1)
+        else:
+            box("paint_body", *x(SLAT_PLANE), -HALF + 0.08, HALF - 0.08, z0, z1)
     # Side plate and the solid fascia up to the eaves.
-    box("paint_body", *x((1.27, 1.40)), -HALF, HALF, PLATE, PLATE + 0.12)
-    box("paint_body", *x((1.30, 1.38)), -HALF, HALF, PLATE + 0.12, EAVE - 0.02)
+    box("paint_body", *x((SLAT_PLANE[0], POST_PLANE[1])), -HALF, HALF, PLATE, PLATE + 0.12)
+    box("paint_body", *x((POST_PLANE[0], POST_PLANE[1] - 0.02)), -HALF, HALF, PLATE + 0.12, EAVE - 0.02)
     # Posts, from the side sill to the plate.
     for p in POSTS:
         for sign in (1, -1):
@@ -133,44 +164,60 @@ def side(s):
         if s < 0:
             y0, y1 = -y1, -y0
         box("paint_body", *x(BOARD_PLANE), y0, y1, z0, z1)
-    # The sliding door, closed over the opening: a frame round slats, hung from a track.
-    dx = x((1.40, 1.45))
-    box("paint_body", *dx, -DOOR_HALF - 0.06, -DOOR_HALF + 0.06, FLOOR, DOOR_TOP)
-    box("paint_body", *dx, DOOR_HALF - 0.06, DOOR_HALF + 0.06, FLOOR, DOOR_TOP)
-    box("paint_body", *dx, -DOOR_HALF, DOOR_HALF, DOOR_TOP - 0.10, DOOR_TOP)
-    box("paint_body", *dx, -DOOR_HALF, DOOR_HALF, FLOOR, FLOOR + 0.10)
-    for z0, z1 in slat_levels(FLOOR + 0.10, DOOR_TOP - 0.10):
-        box("paint_body", *x((1.41, 1.44)), -DOOR_HALF, DOOR_HALF, z0, z1)
-    box("frame", *x((1.40, 1.47)), -DOOR_HALF - 0.2, DOOR_HALF + 1.7, DOOR_TOP + 0.02, DOOR_TOP + 0.08)
+    # The sliding doors, closed over their openings: a frame round slats, each hung from a track.
+    dx = x(DOOR_PLANE)
+    for d0, d1 in doors:
+        box("paint_body", *dx, -DOOR_HALF - 0.06, -DOOR_HALF + 0.06, d0, d1)
+        box("paint_body", *dx, DOOR_HALF - 0.06, DOOR_HALF + 0.06, d0, d1)
+        box("paint_body", *dx, -DOOR_HALF, DOOR_HALF, d1 - 0.10, d1)
+        box("paint_body", *dx, -DOOR_HALF, DOOR_HALF, d0, d0 + 0.10)
+        for z0, z1 in slat_levels(d0 + 0.10, d1 - 0.10):
+            box("paint_body", *x((DOOR_PLANE[0] + 0.01, DOOR_PLANE[1] - 0.01)), -DOOR_HALF, DOOR_HALF, z0, z1)
+        box("frame", *x((DOOR_PLANE[0], DOOR_PLANE[1] + 0.02)), -DOOR_HALF - 0.2, DOOR_HALF + 1.7, d1 + 0.02, d1 + 0.08)
     # Grab irons at the A end, a ladder at the B end.
-    gx = x((1.40, 1.46))
-    for z in (1.5, 1.9):
-        box("frame", *gx, -5.75, -5.15, z, z + 0.03)
-    for yy in (5.40, 5.82):
-        box("frame", *gx, yy, yy + 0.04, 0.95, 3.55)
-    for z in [1.2 + 0.4 * i for i in range(6)]:
-        box("frame", *gx, 5.40, 5.86, z, z + 0.03)
+    gx = x((POST_PLANE[1], POST_PLANE[1] + 0.06))
+    g0, g1, gz = C["grabs"]
+    for z in gz:
+        box("frame", *gx, g0, g1, z, z + 0.03)
+    l0, l1 = C["ladder"]
+    for yy in (l0, l1):
+        box("frame", *gx, yy, yy + 0.04, 0.95, PLATE + 0.05)
+    for z in [1.2 + 0.4 * i for i in range(int((PLATE - 1.2) / 0.4) + 1)]:
+        box("frame", *gx, l0, l1 + 0.04, z, z + 0.03)
 
 
 def end(s):
     """One end: s = +1 the B end (+Y), -1 the A end."""
     def y(a, b):
         return sorted((s * a, s * b))
-    for z0, z1 in slat_levels(FLOOR, PLATE):
-        box("paint_body", -1.27, 1.27, *y(HALF - 0.06, HALF - 0.02), z0, z1)
-    box("paint_body", -1.40, 1.40, *y(HALF - 0.08, HALF), PLATE, EAVE - 0.02)
-    # Corner and centre posts, and the V braces from the top corners to the centre posts' feet.
-    for xx in (-1.33, 1.33, -0.40, 0.40):
-        box("paint_body", xx - 0.08, xx + 0.08, *y(HALF - 0.02, HALF + 0.06), 0.88, PLATE + 0.05)
-    for sign in (1, -1):
-        beam_xz("paint_body", *y(HALF - 0.02, HALF + 0.06), (sign * 1.22, PLATE - 0.05), (sign * 0.42, FLOOR - 0.05), POST_W)
+    corner = SLAT_PLANE[1] + 0.01
+    if C["steel_ends"]:
+        # Murphy two-piece steel end: a plate pressed with horizontal corrugations.
+        box("paint_body", -POST_PLANE[1], POST_PLANE[1], *y(HALF - 0.06, HALF - 0.02), FLOOR - 0.1, EAVE - 0.02)
+        z = FLOOR + 0.08
+        while z < PLATE - 0.05:
+            box("paint_body", -POST_PLANE[1] + 0.12, POST_PLANE[1] - 0.12, *y(HALF - 0.02, HALF + 0.02), z, z + 0.09)
+            z += 0.19
+        for xx in (-corner, corner):
+            box("paint_body", xx - 0.08, xx + 0.08, *y(HALF - 0.02, HALF + 0.04), 0.88, PLATE + 0.05)
+    else:
+        for z0, z1 in slat_levels(FLOOR, PLATE):
+            box("paint_body", -SLAT_PLANE[0], SLAT_PLANE[0], *y(HALF - 0.06, HALF - 0.02), z0, z1)
+        box("paint_body", -POST_PLANE[1], POST_PLANE[1], *y(HALF - 0.08, HALF), PLATE, EAVE - 0.02)
+        # Corner and centre posts, and the V braces from the top corners to the centre posts' feet.
+        for xx in (-corner, corner, -0.40, 0.40):
+            box("paint_body", xx - 0.08, xx + 0.08, *y(HALF - 0.02, HALF + 0.06), 0.88, PLATE + 0.05)
+        for sign in (1, -1):
+            beam_xz("paint_body", *y(HALF - 0.02, HALF + 0.06), (sign * 1.22, PLATE - 0.05), (sign * 0.42, FLOOR - 0.05), POST_W)
     if s > 0:
         # Hand brake: staff, wheel and step, toward the -X side of the B end.
-        box("frame", -0.66, -0.62, HALF + 0.10, HALF + 0.14, 1.0, PLATE + 0.10)
-        bpy.ops.mesh.primitive_torus_add(location=(-0.64, HALF + 0.16, PLATE + 0.10), rotation=(math.pi / 2, 0, 0),
+        wheel = EAVE - 0.05 if C["steel_ends"] else PLATE + 0.10
+        box("frame", -0.66, -0.62, HALF + 0.10, HALF + 0.14, 1.0, wheel)
+        bpy.ops.mesh.primitive_torus_add(location=(-0.64, HALF + 0.16, wheel), rotation=(math.pi / 2, 0, 0),
                                          major_radius=0.27, minor_radius=0.02, major_segments=24, minor_segments=6)
         parts["frame"].append(bpy.context.active_object)
-        box("frame", -0.95, -0.35, HALF + 0.06, HALF + 0.30, 2.60, 2.64)
+        step = C["brake"][1]
+        box("frame", -0.95, -0.35, HALF + 0.06, HALF + 0.30, step, step + 0.04)
 
 
 def roof():
@@ -224,7 +271,8 @@ def build():
     hi = Vector([max(v.co[i] for v in car.data.vertices) for i in range(3)])
     print("CAR length", round(hi.y - lo.y, 3), "width", round(hi.x - lo.x, 3), "height", round(hi.z, 3),
           "tris", sum(len(p.vertices) - 2 for p in car.data.polygons))
-    bpy.ops.wm.obj_export(filepath=os.path.join(OUT, "stockcar.obj"), export_selected_objects=True,
+    name = "stockcar" if VARIANT == "single" else "stockcar-double"
+    bpy.ops.wm.obj_export(filepath=os.path.join(OUT, name + ".obj"), export_selected_objects=True,
                           export_materials=True, export_uv=False, export_normals=True,
                           forward_axis="Y", up_axis="Z", export_triangulated_mesh=True, apply_transform=False)
     return car
@@ -256,7 +304,7 @@ def preview(car):
         cam.location = loc
         cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
         s.camera = cam
-        s.render.filepath = os.path.join(OUT, "stockcar-" + name + ".png")
+        s.render.filepath = os.path.join(OUT, VARIANT + "-" + name + ".png")
         bpy.ops.render.render(write_still=True)
 
 

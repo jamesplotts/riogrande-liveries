@@ -126,8 +126,8 @@ PASSENGER = {
     "rr/pb-osgbrad-lightweight-steel-1915": ("pb-osgbrad-lightweight-steel-1915", ("left-decal-lettering", "right-decal-lettering"), 23.0, 0.66, 3.25, 1.555),
     "rr/cbs-baggage01": ("cbs-baggage01", ("lettering-1", "lettering"), 18.0, 0.54, 3.162, 1.519),
 }
-# Packs our own cars use (the stock car, tools/stockcar_def.py, rides on Andrews trucks).
-EXTRA_PACKS = ["truck.andrews.type-a"]
+# Packs our own cars use (the stock cars, tools/stockcar_def.py, ride on Andrews and Bettendorf trucks).
+EXTRA_PACKS = ["truck.andrews.type-a", "truck.bettendorf.conventional"]
 SW1 = {"rr/ld-sw1": ("ld-sw1", (0.6, 2.2, 2.3, 0.42), 1.05, (-3.06, 1.99, 0.8, 0.09), 1.5, (0.9, 0.46, 1.61, 4.88))}
 # Covered hoppers lettered in the Action Road era: (z, y, w, h) on the +X side.
 ACTION_ROAD = {"hmr-hopper03": (0.9, 2.7, 4.2, 1.45)}

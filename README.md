@@ -27,6 +27,10 @@ Each colour (body, roof, lettering, herald, stripes) can still be changed in the
 
 Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. The tank cars and cabooses have their own schemes. The EMD F7A and F7B have two locomotive schemes (below). Tenders and other locomotives are still to come.
 
+## D&RGW 39000 stock car
+
+A new car: the Rio Grande's 40 ft stock car of 1937 (39000-39099), modelled from its diagram in the D&RGW freight car folio (F-65): slatted sides with outside posts and diagonal braces, V-braced ends, sliding slatted door, Murphy roof with running board, on Andrews trucks. Its **Rio Grande** scheme is black with the flying "Rio Grande" and "D & R G W" and the number in white on its lettering boards, after a photo of narrow gauge stock car 5706. It is typed as a boxcar (XM) so it gets freight in the game, which has no stock car loads.
+
 ## Install
 
 Needs Preferences > Features > Experimental > *Allow Unsafe DLL Mods* (the mod carries a small DLL that loads the herald pictures). Unzip into `Documents/Railroader/Mods`, restart, and enable *Rio Grande Liveries* under Mods.

@@ -14,6 +14,7 @@ namespace RioGrande
             Log = context.Log;
             HarmonyResolver.Install(context.ModDirectory);
             DecalImages.Load(context.ModDirectory);
+            StockCar.Load(context.ModDirectory);
             Patcher.Patch(context.ModIdentifier);
         }
 

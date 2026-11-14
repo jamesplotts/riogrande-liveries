@@ -26,6 +26,5 @@
     <ModContent Include="$(MSBuildProjectDirectory)/Scripts/*.rl" Dest="Scripts/" />
     <ModContent Include="$(MSBuildProjectDirectory)/Data/*.json" Dest="Data/" />
     <ModContent Include="$(MSBuildProjectDirectory)/Images/*.png" Dest="Images/" />
-    <ModContent Include="$(MSBuildProjectDirectory)/Models/*.obj" Dest="Models/" />
   </ItemGroup>
 </Project>

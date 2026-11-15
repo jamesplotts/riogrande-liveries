@@ -2,7 +2,8 @@
 
 Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **Paint Scheme** list in a car's Customize window:
 
-- **Rio Grande 1926 Scenic Line**: boxcar red, the tricolor Royal Gorge Route herald.
+- **Rio Grande 1926 Scenic Line**: boxcar red, the Royal Gorge Route herald stencilled in white.
+- **Rio Grande 1926 Scenic Line (painted herald)**: the same, with the herald painted blue, red and white.
 - **Rio Grande 1936 Royal Gorge & Moffat Tunnel**: boxcar red, the 1936 herald naming both routes.
 - **Rio Grande 1939 Flying**: boxcar red, the leaning "flying" Rio Grande in white.
 - **Rio Grande 1948 Main Line**: aspen gold with a silver roof, three black waist stripes, the Main Line Thru the Rockies emblem.
@@ -13,7 +14,7 @@ Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **
 - **Rio Grande Main Line Caboose**: aspen gold, four black stripes along the sides and the flying Rio Grande in black (all four cabooses).
 - **Rio Grande Tank Car (Black)**: black tank, white lettering, the flying Rio Grande on the tank (the three tank cars).
 
-Locomotives (F7A and F7B):
+Locomotives (the F7A and F7B unless named):
 
 - **Rio Grande Prototype**: black and orange, after Broadway Limited's D&RGW F7A 5561 and its B unit: orange stripes along the sides, an orange nose and cab with black wings around the number boxes and black whiskers, and "Rio Grande" in black over the stripes on the A unit.
 - **Rio Grande Prospector**: aspen gold, silver roof and lower sides, black grilles, four black lines that curve down the nose to meet in Vs on its centreline, "Rio Grande" in black behind the cab and on the nose, an orange pilot; after a photo of 5521 at Glenwood Springs.
@@ -25,7 +26,7 @@ Locomotives (F7A and F7B):
 
 Each colour (body, roof, lettering, herald, stripes) can still be changed in the Customize window.
 
-Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. The tank cars and cabooses have their own schemes. The EMD F7A and F7B have two locomotive schemes (below). Tenders and other locomotives are still to come.
+Every scheme is offered on every boxcar in the game (the 1937 AAR 40ft, 50ft steel, 42ft AAR steel frame, 41ft USRA steel, 41ft ribbed, 35ft wooden and the Southern 36ft). The two flying Rio Grande schemes are also offered on the gondolas and open and covered hoppers. The tank cars and cabooses have their own schemes. The locomotive schemes are listed above. Steam locomotives and tenders are still to come.
 
 The Rio Grande's own cars (the 1937 stock car and the 1939-40 double deck stock car) are in the separate **Rio Grande Rolling Stock** mod.
 

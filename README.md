@@ -1,5 +1,7 @@
 # Rio Grande Liveries
 
+Download it from [Nexus Mods](https://www.nexusmods.com/railroader/mods/2296) or the [Releases](https://github.com/jamesplotts/riogrande-liveries/releases) page.
+
 Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **Paint Scheme** list in a car's Customize window:
 
 - **Rio Grande 1926 Scenic Line**: boxcar red, the Royal Gorge Route herald stencilled in white.

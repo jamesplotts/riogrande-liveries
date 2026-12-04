@@ -1140,6 +1140,92 @@
       }
     },
     {
+      "identifier": "jamesplotts/rgw-sd7-black-orange",
+      "metadata": {
+        "name": "Rio Grande Black and Orange",
+        "description": "The D&RGW SD7s' first scheme (5300-5304), matching the GP9 Black and Orange livery.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande Black and Orange",
+        "reportingMark": "",
+        "carTypeFilter": "",
+        "carIdentifiers": [
+          "rr/ld-sd7"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "1A1A1A",
+            "color1": "1A1A1A",
+            "color2": "F0A020",
+            "color3": "1A1A1A",
+            "customize-color": "Black",
+            "customize-color2": "Orange"
+          },
+          "Renderer.bodyColorable1": {
+            "image": "jamesplotts/rgw-sd7-body1.png"
+          },
+          "Renderer.bodyColorable2": {
+            "image": "jamesplotts/rgw-sd7-body2.png"
+          },
+          "Renderer.underframe": {
+            "color": "F0A020"
+          },
+          "Renderer.fuelTank": {
+            "color": "1A1A1A"
+          },
+          "Renderer.truck": {
+            "color": "1A1A1A"
+          },
+          "Renderer.grabIrons": {
+            "color": "1A1A1A"
+          },
+          "Renderer.sd7RoofGrabirons": {
+            "color": "1A1A1A"
+          },
+          "Renderer.handrails": {
+            "color": "F0A020"
+          },
+          "Renderer.sd7Bell": {
+            "color": "metallic(#101010, 0.65, 0.6)"
+          },
+          "Renderer.numberBoard": {
+            "color": "#000000"
+          },
+          "Renderer.interior": {
+            "color": "#898989"
+          },
+          "Renderer.sd7ControlStand": {
+            "color": "#FFFFFF"
+          },
+          "Decal.railroadName": {
+            "text": ""
+          },
+          "Decal.roadNumber": {
+            "color": "#FFFFFF"
+          },
+          "Decal.roadNumber.cab": {
+            "color": "F0A020",
+            "font-size": "32",
+            "offset": "0 0.20",
+            "font-family": "sans-serif-bold"
+          },
+          "Decal.rgwSd7Script": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "1A1A1A",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwSd7NoseScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "1A1A1A"
+          }
+        },
+        "components": {}
+      }
+    },
+    {
       "identifier": "jamesplotts/rgw-sw1-switcher",
       "metadata": {
         "name": "Rio Grande Switcher",

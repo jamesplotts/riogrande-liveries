@@ -1,0 +1,134 @@
+{
+  "definition": {
+    "components": {
+      "rgw-sd7-script-1": {
+        "kind": "Decal",
+        "size": [
+          3.2,
+          0.42,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSd7Script",
+        "name": "Rio Grande SD7 Script 1",
+        "transform": {
+          "position": [
+            0.92,
+            3.19,
+            -2.3
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            -0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-sd7-script-2": {
+        "kind": "Decal",
+        "size": [
+          3.2,
+          0.42,
+          0.3
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSd7Script",
+        "name": "Rio Grande SD7 Script 2",
+        "transform": {
+          "position": [
+            -0.92,
+            3.19,
+            -2.3
+          ],
+          "rotation": [
+            0,
+            0.707106769,
+            0,
+            0.707106769
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-sd7-nose-script": {
+        "kind": "Decal",
+        "size": [
+          0.96,
+          0.16,
+          1.0
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSd7NoseScript",
+        "name": "Rio Grande SD7 Nose Script",
+        "transform": {
+          "position": [
+            0,
+            3.23,
+            8.31
+          ],
+          "rotation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      },
+      "rgw-sd7-rear-script": {
+        "kind": "Decal",
+        "size": [
+          0.96,
+          0.16,
+          1.0
+        ],
+        "content": "Image",
+        "image": null,
+        "styleClass": "rgwSd7NoseScript",
+        "name": "Rio Grande SD7 Rear Script",
+        "transform": {
+          "position": [
+            0,
+            3.23,
+            -8.31
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parent": null,
+        "enabled": true
+      }
+    }
+  }
+}

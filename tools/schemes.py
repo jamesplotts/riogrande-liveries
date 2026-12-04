@@ -367,6 +367,63 @@ def gp9_frame(pos, used, end=7.15, deck=1.54):
     return zone
 
 
+# The D&RGW SD7s' first scheme (5300-5304, delivered May 1953), matching the GP9's Black and
+# Orange scheme: black with three orange stripes split by thin black lines, an orange stripe
+# along the hood's foot above the 1.60 m deck, two thin orange lines higher up, an orange panel
+# for "Rio Grande" on the long hood, and orange hood ends with rounded black wraps. Both
+# BodyColorable1 (long hood, cab, frame sill) and BodyColorable2 (short hood, battery boxes,
+# ladders, details) take the same coordinate rule. Zone 2 is orange; zone 1 is black (used on
+# BodyColorable1-Underbody below the walkway, whose zone 0 takes the orange underframe colour).
+SD7_STRIPES = [(2.35, 2.46), (2.18, 2.31), (2.00, 2.13), (1.61, 1.76)]
+SD7_LINES = [(3.16, 3.22), (3.63, 3.69)]
+SD7_BLACK = [(2.46, 3.16), (2.31, 2.35), (2.13, 2.18), (1.76, 2.00)]
+# z, y of the long hood's lettering panel: 3.1 m long, centred on the long hood and the lower
+# thin line, clear of the rear radiator overhang (z < -4.0) and winterization duct (z < -6.4).
+SD7_PANEL = ((-3.85, -0.75), (2.92, 3.46))
+SD7_CAB = (3.76, 5.77)  # the cab's rear and front walls
+SD7_ENDS = (8.31, -8.31)  # the short hood's front face and the long hood's rear face
+SD7_ORANGE = 2
+SD7_WALK = (1.56, 2.32)  # horizontal walkway deck and raised battery-box tops stay black
+
+
+def sd7_early(pos, used, corner_from=1.39, corner=0.95, face=0.20, wrap_end=0.6, face_top=3.43):
+    x, y, z, half, nose_start = _frame(pos, used)
+    zone = np.zeros(y.shape, np.uint8)
+    # Between its walls the cab is striped only on its outer sides (excluding the protruding
+    # sunshades past x=1.54); the walls themselves (rear at 3.76 m, front at 5.75 m) and their
+    # doors are striped across like the hoods.
+    cab = (z > SD7_CAB[0] + 0.06) & (z < SD7_CAB[1] - 0.06)
+    side = np.where(cab, (x > 1.44) & (x < 1.54), x > 0.85)
+    reach = _texel_reach(y, used)
+    orange = _in(y, SD7_STRIPES) | _in(y, [(lo - reach, hi + reach) for lo, hi in SD7_LINES])
+    (pz0, pz1), (py0, py1) = SD7_PANEL
+    orange |= (z > pz0) & (z < pz1) & (y > py0) & (y < py1)
+    zone[used & side & orange] = SD7_ORANGE
+
+    # Both hood ends, the same as on the GP9: orange below a top edge running straight from
+    # under the number boards (`face` out, at `face_top`) down to the lower thin line at the
+    # corner (`corner` out), with the black fields wrapping round the corners in rounded ends.
+    top = SD7_LINES[0][1] + (face_top - SD7_LINES[0][1]) * np.clip((corner - x) / (corner - face), 0, 1)
+    for end, hood in ((SD7_ENDS[0], z > SD7_CAB[1]), (SD7_ENDS[1], z < SD7_PANEL[0][0])):
+        q = x + np.clip(abs(end) - np.abs(z), 0, None)
+        black = np.zeros(y.shape, bool)
+        for lo, hi in SD7_BLACK:
+            c, r = (lo + hi) / 2, (hi - lo) / 2
+            black |= (y >= lo) & (y < hi) & (q > wrap_end + r - np.sqrt(np.clip(r * r - (y - c) ** 2, 0, None)))
+        nose = used & hood & (x < 1.05) & (q < corner_from) & (y >= SD7_STRIPES[-1][0])
+        zone[nose] = 0
+        zone[nose & (y < top) & ~black] = SD7_ORANGE
+        zone[nose & _in(y, SD7_STRIPES)] = SD7_ORANGE
+
+    # Horizontal walkway tread and raised battery-box tops stay black; only their vertical faces
+    # take the stripes.
+    zone[_flat(pos, used) & (y > SD7_WALK[0]) & (y < SD7_WALK[1])] = 0
+    # Everything below the 1.60 m walkway deck (including BodyColorable1-Underbody, whose zone 0
+    # takes the orange Renderer.underframe colour) goes in zone 1 (black).
+    zone[used & (y < 1.60)] = 1
+    return zone
+
+
 # SW1 switcher stripes, after NW2 100 in 1963: gold diagonals wrapping the hood's front
 # corners and the cab's rear corners, falling away from each end at 45 degrees.
 SW1_HOOD = (1.04, 4.31, 3.46)  # half-width, front face z, top

@@ -3,6 +3,7 @@
   "version": "__VERSION__",
   "name": "Rio Grande Liveries",
   "author": "jamesplotts",
+  "url": "https://www.nexusmods.com/railroader/mods/2296",
   "description": "Denver & Rio Grande Western paint schemes in the Customize window: plain Rio Grande, Moffat Tunnel Route and Royal Gorge Route, with heralds.",
   "assemblies": [
     "RioGrande.dll"
@@ -36,6 +37,7 @@
       "rr/cbs-baggage01",
       "rr/ld-f7",
       "rr/ld-gp9",
+      "rr/ld-sd7",
       "rr/ld-sw1",
       "rr/pb-osgbrad-lightweight-steel-1915",
       "rr/pb-pullman-heavyweight-early",

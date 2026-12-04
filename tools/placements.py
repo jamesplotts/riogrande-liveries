@@ -106,6 +106,9 @@ GRILLE_Y, GRILLE_H, GRILLE_X = 3.353, 0.66, 1.55
 # and the end scripts' (w, h, y, front z, rear z); the script's box is as wide as the picture
 # at that height, or it is cut off.
 GP9 = {"rr/ld-gp9": ("ld-gp9", (-2.3, 3.27, 3.2, 0.42), 0.93, (1.0, 0.17, 3.26, 7.28, -7.258))}
+# The SD7's early scheme: same layout as the GP9, scaled to the SD7's hood (tools/schemes.py
+# SD7_PANEL) and ends.
+SD7 = {"rr/ld-sd7": ("ld-sd7", (-2.3, 3.19, 3.2, 0.42), 0.92, (0.96, 0.16, 3.23, 8.31, -8.31))}
 # The SW1 switcher scheme, after NW2 100 in 1963: the flying "Rio Grande" a little behind the
 # middle of the hood, "D&RGW" under the cab number, and the number low on the front, here on
 # the step box under the hood's front. The number's text is blank in the car's base style, so
@@ -299,6 +302,13 @@ def main():
             # The long hood's end has the short hood's front design too, script and all.
             "rgw-gp9-rear-script": decal("Rio Grande GP9 Rear Script", "rgwGp9NoseScript", [nw, nh, 1.0], [0, ny, rz], REAR),
         }))
+    for ident, (pack, (z, y, w, h), x, (nw, nh, ny, nz, rz)) in SD7.items():
+        tanks.append((pack, ident, None, {
+            "rgw-sd7-script-1": decal("Rio Grande SD7 Script 1", "rgwSd7Script", [w, h, 0.3], [x, y, z], RIGHT),
+            "rgw-sd7-script-2": decal("Rio Grande SD7 Script 2", "rgwSd7Script", [w, h, 0.3], [-x, y, z], LEFT),
+            "rgw-sd7-nose-script": decal("Rio Grande SD7 Nose Script", "rgwSd7NoseScript", [nw, nh, 1.0], [0, ny, nz], FRONT),
+            "rgw-sd7-rear-script": decal("Rio Grande SD7 Rear Script", "rgwSd7NoseScript", [nw, nh, 1.0], [0, ny, rz], REAR),
+        }))
     base_styles = {}  # the car's own styles for our decals, under every scheme
     for ident, (pack, (z, y, w, h), x, (mz, my, mw, mh), cx, (nw, nh, ny, nz)) in SW1.items():
         number = decal("Rio Grande Front Number", "rgwFrontNumber", [nw, nh, 0.2], [0, ny, nz], FRONT)
@@ -363,7 +373,7 @@ def main():
     with open(path) as f:
         info = json.load(f)
     packs = []
-    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()} | {g[0] for g in GP9.values()} | {g[0] for g in SW1.values()} | {g[0] for g in PASSENGER.values()}):
+    for pack in list(BOXCARS) + list(OPEN_CARS) + list(TANKS) + list(CABOOSES) + sorted({p for p, _, _ in LOCOS.values()} | {g[0] for g in GP9.values()} | {g[0] for g in SD7.values()} | {g[0] for g in SW1.values()} | {g[0] for g in PASSENGER.values()}):
         with open(os.path.join(PACKS, pack, "Info.json")) as f:
             packs.append(json.load(f)["identifier"])
     info["dependencies"]["required"] = ["rr/game >=0.6.0"] + packs

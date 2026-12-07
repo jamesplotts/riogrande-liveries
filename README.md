@@ -1,6 +1,8 @@
 # Rio Grande Liveries
 
-Download it from [Nexus Mods](https://www.nexusmods.com/railroader/mods/2296) or the [Releases](https://github.com/jamesplotts/riogrande-liveries/releases) page.
+Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=riogrande-liveries
+
+Download it from the [Releases](https://github.com/jamesplotts/riogrande-liveries/releases) page.
 
 Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **Paint Scheme** list in a car's Customize window:
 

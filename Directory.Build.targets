@@ -32,7 +32,7 @@
     <Message Importance="high" Text="RioGrande deployed to $(ModDevDir)" />
   </Target>
 
-  <!-- Release: bin/RioGrande/ plus bin/RioGrande_<version>.zip for Nexus/GitHub. -->
+  <!-- Release: bin/RioGrande/ plus bin/RioGrande_<version>.zip for GitHub Releases. -->
   <Target Name="PackageRelease" AfterTargets="RenderManifest" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
       <PackRoot>$(MSBuildThisFileDirectory)bin/</PackRoot>

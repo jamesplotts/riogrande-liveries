@@ -1,5 +1,7 @@
 # Rio Grande Liveries
 
+**Download:** [railroadermods.com/mod/riogrande-liveries](https://railroadermods.com/mod/riogrande-liveries) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
+
 Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=riogrande-liveries
 
 Download it from the [Releases](https://github.com/jamesplotts/riogrande-liveries/releases) page.
@@ -44,7 +46,6 @@ Needs Preferences > Features > Experimental > *Allow Unsafe DLL Mods* (the mod c
 - `Scripts/Data.rl` + `Data/*.json`: add empty herald and stripe decals to each car. They show nothing under any other scheme. `tools/placements.py` lays them out from side views of the game's own car models (`tools/sideview.py`).
 - `Images/`: the heralds and stripes, drawn white so each scheme tints them (`tools/heralds.py` draws them).
 - `RioGrande.dll`: the game only loads decal pictures from Unity asset bundles, so this hands it the PNGs instead.
-
 
 ## Sources
 

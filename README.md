@@ -2,8 +2,6 @@
 
 **Download:** [railroadermods.com/mod/riogrande-liveries](https://railroadermods.com/mod/riogrande-liveries) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
 
-Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=riogrande-liveries
-
 Download it from the [Releases](https://github.com/jamesplotts/riogrande-liveries/releases) page.
 
 Denver & Rio Grande Western paint schemes for Railroader 0.6, picked from the **Paint Scheme** list in a car's Customize window:
